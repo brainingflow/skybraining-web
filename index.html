@@ -200,6 +200,7 @@
   #why{background:var(--indigo);overflow:hidden;padding-top:clamp(40px,5vw,64px);}
   #why::before{content:"";position:absolute;right:-90px;top:-180px;width:320px;height:320px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(22,176,168,.22),transparent 70%);}
   .why-stars{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;}
+  .insight>.wrap{position:relative;}
   #why .wrap{position:relative;}
   #why .eyebrow{color:#5fd6cf;}
   #why .sec-title{color:#fff;}
@@ -465,6 +466,7 @@
 
 <!-- INSIGHT -->
 <section class="insight">
+  <canvas class="why-stars" aria-hidden="true"></canvas>
   <div class="wrap"><h2>你不用<span class="grad">更用功</span>，<br>只要讓大腦<span class="grad">學會怎麼學</span>。</h2>
       <figure class="ins-shot">
         <picture>
@@ -741,50 +743,124 @@
 </script>
 <script>
 (()=>{
-  const sec=document.getElementById('why'),cv=sec&&sec.querySelector('.why-stars');
-  if(!cv||!cv.getContext)return;
-  const ctx=cv.getContext('2d'),rm=matchMedia('(prefers-reduced-motion: reduce)');
-  const COLORS=['#ffffff','#ffe2aa'];
-  let W=0,H=0,stars=[],raf=0,last=0,vis=false;
+  // .insight 與 #why 各一張 canvas，座標都以 .insight 頂端為 0、共用同一時間軸，流沙才會跨區連續
+  const sA=document.querySelector('.insight'),sB=document.getElementById('why');
+  const cA=sA&&sA.querySelector('.why-stars'),cB=sB&&sB.querySelector('.why-stars');
+  if(!cA||!cB||!cA.getContext)return;
+  const Ls=[{s:sA,cv:cA,x:cA.getContext('2d'),top:0,h:0},{s:sB,cv:cB,x:cB.getContext('2d'),top:0,h:0}];
+  const rm=matchMedia('(prefers-reduced-motion: reduce)');
+  const SAND=['#F3C262','#FFD36A','#ffe2aa','#E0A93F'];
+  const CFG={sandDesk:15,sandMob:10,starDesk:34,starMob:18,sandAlpha:1,starAlpha:1,speed:1,dimText:.28};
+  const TH=.36,CS=Math.cos(TH),SN=Math.sin(TH);
+  let W=0,H=0,mob=false,sand=[],stars=[],dim=[],aMin=0,aLen=1,raf=0,last=0,vA=false,vB=false,frames=0,pend=0;
+  const T0=performance.now();
+  function rng(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  function sprite(rays){
+    const S=64,m=S/2,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');
+    if(rays){
+      for(const v of [0,1]){const lg=v?g.createLinearGradient(m,0,m,S):g.createLinearGradient(0,m,S,m);
+        lg.addColorStop(0,'rgba(255,226,170,0)');lg.addColorStop(.5,'rgba(255,236,196,.95)');lg.addColorStop(1,'rgba(255,226,170,0)');
+        g.fillStyle=lg;v?g.fillRect(m-.9,0,1.8,S):g.fillRect(0,m-.9,S,1.8);}
+    }else{
+      const rg=g.createRadialGradient(m,m,0,m,m,m);
+      rg.addColorStop(0,'rgba(255,244,214,1)');rg.addColorStop(.13,'rgba(255,211,106,.95)');rg.addColorStop(.32,'rgba(243,194,98,.3)');rg.addColorStop(1,'rgba(243,194,98,0)');
+      g.fillStyle=rg;g.fillRect(0,0,S,S);
+    }
+    return c;
+  }
+  const GLOW=sprite(0),RAYS=sprite(1);
+  function box(el,o){const r=el.getBoundingClientRect();return{x0:r.left-o.left,y0:r.top-o.top,x1:r.right-o.left,y1:r.bottom-o.top};}
+  function dimAt(x,y){
+    let f=1;
+    for(const d of dim){const dx=Math.max(d.x0-x,0,x-d.x1),dy=Math.max(d.y0-y,0,y-d.y1),q=Math.hypot(dx,dy);
+      if(q<32){const k=CFG.dimText+(1-CFG.dimText)*q/32;if(k<f)f=k;}}
+    return f;
+  }
   function build(){
-    const w=sec.clientWidth,h=sec.clientHeight;
-    if(!w||!h||(w===W&&Math.abs(h-H)<40&&stars.length))return;
-    W=w;H=h;
+    pend=0;
+    const o=sA.getBoundingClientRect(),ob=sB.getBoundingClientRect(),w=sA.clientWidth;
+    const hA=sA.offsetHeight,hB=sB.offsetHeight,topB=Math.round(ob.top-o.top);
+    if(!w||!hA||!hB)return;
+    const nh=topB+hB;
+    if(w===W&&nh===H&&Ls[0].h===hA)return;
+    W=w;H=nh;mob=w<760;
     const d=Math.min(window.devicePixelRatio||1,2);
-    cv.width=Math.round(w*d);cv.height=Math.round(h*d);
-    ctx.setTransform(d,0,0,d,0,0);
-    // 手機省電：每顆星分到的面積較大，總數也封頂
-    const n=Math.min(1400,Math.round(w*h/(w<600?1500:900)));
+    Ls[0].top=0;Ls[0].h=hA;Ls[1].top=topB;Ls[1].h=hB;
+    for(const L of Ls){L.cv.width=Math.round(W*d);L.cv.height=Math.round(L.h*d);L.x.setTransform(d,0,0,d,0,0);}
+    dim=[...sA.querySelectorAll('h2,figcaption'),...sB.querySelectorAll('.sec-head')].map(e=>box(e,o));
+    const block=dim.concat([...sA.querySelectorAll('.ins-shot img'),...sB.querySelectorAll('.step-img')].map(e=>box(e,o)));
+    // 沙粒用「沿流向 a／垂直流向 u」座標存，a 隨時間前進、u 固定，一縷縷的沙帶才不會散掉
+    aMin=-24;aLen=W*CS+H*SN+48;const uMin=-W*SN-24,uLen=W*SN+H*CS+48;
+    const R=rng(943),P=mob?170:250,ph=R()*6.283;
+    const n=Math.round(aLen*uLen*(mob?CFG.sandMob:CFG.sandDesk)/1e5);
+    sand=[];
+    while(sand.length<n){
+      const u=uMin+R()*uLen,band=Math.pow(.5+.5*Math.sin(u/P*6.283+ph),3);
+      if(R()>.22+.78*band)continue;
+      const big=R();
+      sand.push({a:aMin+R()*aLen,u,v:(.012+R()*.016)*CFG.speed,r:big>.82?1.25+R()*.55:.6+R()*.65,al:.3+R()*.55,
+        c:R()<.55?0:R()<.5?1:R()<.6?2:3,wa:5+R()*11,wk:.004+R()*.004,wp:R()*6.283,tl:2+R()*4});
+    }
+    const ns=Math.max(4,Math.round((mob?CFG.starMob:CFG.starDesk)*H/Math.max(innerHeight,500)));
     stars=[];
-    for(let i=0;i<n;i++){
-      const big=Math.random()>.85;
-      stars.push({x:Math.random()*w,y:Math.random()*h,s:big?1.1+Math.random()*.7:.6+Math.random()*.5,
-        a:.3+Math.random()*.6,p:3000+Math.random()*5000,o:Math.random()*6.283,c:Math.random()<.18?1:0});
+    for(let i=0,tries=0;i<ns&&tries<ns*60;tries++){
+      const x=10+R()*(W-20),y=10+R()*(H-20);
+      if(block.some(b=>x>b.x0-14&&x<b.x1+14&&y>b.y0-14&&y<b.y1+14))continue;
+      if(stars.some(s=>Math.abs(s.x-x)<40&&Math.abs(s.y-y)<40))continue;
+      stars.push({x,y,D:2.4+R()*2.6,p:2000+R()*3000,o:R()*6.283,al:.55+R()*.45,cross:R()<.2});i++;
     }
-    stars.sort((a,b)=>a.c-b.c);
-    draw(performance.now());
+    draw(rm.matches?0:performance.now()-T0,true);
   }
-  function draw(t){
-    ctx.clearRect(0,0,W,H);
-    let c=-1;
-    for(const st of stars){
-      if(st.c!==c){c=st.c;ctx.fillStyle=COLORS[c];}
-      const k=rm.matches?.75:.15+.85*(.5+.5*Math.sin(t/st.p*6.283+st.o));
-      ctx.globalAlpha=st.a*k;
-      if(st.s>1){ctx.beginPath();ctx.arc(st.x,st.y,st.s/2,0,6.283);ctx.fill();}
-      else ctx.fillRect(st.x,st.y,st.s,st.s);
+  function sched(){if(!pend)pend=requestAnimationFrame(build);}
+  function onLayers(y,pad,fn){for(const L of Ls)if(y+pad>=L.top&&y-pad<=L.top+L.h)fn(L.x,y-L.top);}
+  function lum(s,t){
+    if(rm.matches)return s.o<3.14?.6:0;
+    const k=Math.sin(t/s.p*6.283+s.o);return k>0?Math.pow(k,1.6):0;
+  }
+  function draw(t,full){
+    if(!W)return;
+    let v0=0,v1=H;
+    if(!full){const top=sA.getBoundingClientRect().top;v0=Math.max(0,-top-40);v1=Math.min(H,-top+innerHeight+40);if(v1<=v0)return;}
+    for(const L of Ls){const y0=Math.max(v0,L.top)-L.top,y1=Math.min(v1,L.top+L.h)-L.top;if(y1>y0)L.x.clearRect(0,y0,W,y1-y0);}
+    for(const g of sand){
+      let a=g.a+(rm.matches?0:g.v*t);a=aMin+((a-aMin)%aLen+aLen)%aLen;
+      const w=g.wa*Math.sin(a*g.wk+t*.0005+g.wp);
+      const x=a*CS-(g.u+w)*SN,y=a*SN+(g.u+w)*CS;
+      if(x<-6||x>W+6||y<v0||y>v1)continue;
+      const al=g.al*CFG.sandAlpha*dimAt(x,y);
+      onLayers(y,8,(c,ly)=>{
+        c.fillStyle=c.strokeStyle=SAND[g.c];
+        c.globalAlpha=al*.35;c.lineWidth=g.r*.7;c.beginPath();c.moveTo(x-CS*g.tl,ly-SN*g.tl);c.lineTo(x,ly);c.stroke();
+        c.globalAlpha=al;
+        if(g.r<1.1)c.fillRect(x-g.r/2,ly-g.r/2,g.r,g.r);else{c.beginPath();c.arc(x,ly,g.r/2,0,6.283);c.fill();}
+      });
     }
-    ctx.globalAlpha=1;
+    for(const s of stars){
+      if(s.y<v0-30||s.y>v1+30)continue;
+      const k=lum(s,t);if(k<.02)continue;
+      const al=k*s.al*CFG.starAlpha,G=s.D*4.2,Rr=s.D*(5+3*k);
+      onLayers(s.y,Rr,(c,ly)=>{
+        c.globalAlpha=al;c.drawImage(GLOW,s.x-G/2,ly-G/2,G,G);
+        if(s.cross){c.globalAlpha=al*.85;c.drawImage(RAYS,s.x-Rr/2,ly-Rr/2,Rr,Rr);}
+      });
+    }
+    for(const L of Ls)L.x.globalAlpha=1;
   }
-  // 緩慢閃爍不需要 60fps，約 15fps 重畫就夠順，省電
-  function loop(t){raf=requestAnimationFrame(loop);if(t-last<66)return;last=t;draw(t);}
-  function start(){if(!raf&&vis&&!rm.matches&&!document.hidden)raf=requestAnimationFrame(loop);}
+  // 緩慢流動 30fps 就夠順，省電
+  function loop(t){raf=requestAnimationFrame(loop);if(t-last<32)return;last=t;frames++;draw(t-T0,false);}
+  function start(){if(!raf&&(vA||vB)&&!rm.matches&&!document.hidden)raf=requestAnimationFrame(loop);}
   function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}}
-  new IntersectionObserver(es=>{vis=es[0].isIntersecting;vis?start():stop();}).observe(sec);
+  const io=new IntersectionObserver(es=>{for(const e of es){if(e.target===sA)vA=e.isIntersecting;else vB=e.isIntersecting;}(vA||vB)?start():stop();});
+  io.observe(sA);io.observe(sB);
   document.addEventListener('visibilitychange',()=>{document.hidden?stop():start();});
-  const onRm=()=>{stop();draw(performance.now());start();};
+  const onRm=()=>{stop();draw(rm.matches?0:performance.now()-T0,true);start();};
   rm.addEventListener?rm.addEventListener('change',onRm):rm.addListener(onRm);
-  window.ResizeObserver?new ResizeObserver(build).observe(sec):window.addEventListener('resize',build);
+  if(window.ResizeObserver){const ro=new ResizeObserver(sched);ro.observe(sA);ro.observe(sB);}else window.addEventListener('resize',sched);
+  // 除錯用讀數（驗證腳本讀，不輸出 console）
+  sB._gf=()=>{const top=sA.getBoundingClientRect().top,v0=-top,v1=v0+innerHeight,t=performance.now()-T0;let vs=0,lit=0;
+    for(const g of sand){let a=g.a+(rm.matches?0:g.v*t);a=aMin+((a-aMin)%aLen+aLen)%aLen;const w=g.wa*Math.sin(a*g.wk+t*.0005+g.wp),x=a*CS-(g.u+w)*SN,y=a*SN+(g.u+w)*CS;if(x>=0&&x<=W&&y>=v0&&y<=v1)vs++;}
+    for(const s of stars)if(s.y>=v0&&s.y<=v1&&lum(s,t)>.15)lit++;
+    return{frames,running:!!raf,W,H,sand:sand.length,stars:stars.length,visSand:vs,litStars:lit,visArea:W*Math.max(0,Math.min(v1,H)-Math.max(v0,0))};};
   build();
 })();
 </script>
