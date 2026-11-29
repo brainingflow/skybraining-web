@@ -93,6 +93,15 @@
       return location.origin + u.pathname + u.search + u.hash;
     }catch(e){ return null; }
   };
+  // 失敗畫面的登入鈕也要帶回原頁（例如掃碼結帳頁）；takeNext 讀完就清掉，所以只讀一次存起來
+  let nextUrl;
+  const getNext = ()=>{ if(nextUrl === undefined) nextUrl = takeNext(); return nextUrl; };
+  const loginHref = ()=>{
+    const n = getNext();
+    if(!n) return 'login.html';
+    const u = new URL(n);
+    return 'login.html?next=' + encodeURIComponent(u.pathname + u.search + u.hash);
+  };
 
   const show = (title, msg, cls, actionsHtml)=>{
     $('sp').style.display='none';
@@ -123,7 +132,7 @@
       const { data:{ session } } = await supabase.auth.getSession();
       if(!session){
         show('請先登入', '綁定 LINE 之前要先用 Email 或 Google 登入，這樣系統才知道要把 LINE 綁到誰身上。', 'err',
-             `<a class="btn" href="login.html">前往登入</a>`);
+             `<a class="btn" href="${loginHref()}">前往登入</a>`);
         return;
       }
       headers['Authorization'] = 'Bearer ' + session.access_token;
@@ -154,13 +163,13 @@
       const { error } = await supabase.auth.verifyOtp({ token_hash: r.token_hash, type:'magiclink' });
       if(error){
         show('登入沒有成功', '請改用 Email 或 Google 登入：'+error.message, 'err',
-             `<a class="btn" href="login.html">前往登入</a>`);
+             `<a class="btn" href="${loginHref()}">前往登入</a>`);
         return;
       }
       // 沒綁過的 LINE 由 line-auth 當場建會員並回 is_new，這次算註冊不算登入
       const isNew = r.is_new === true;
       show(isNew ? '註冊完成 ✓' : '登入成功 ✓', `會員編號 <b>${r.member_no||''}</b>，正在帶你進會員中心…`, 'ok', '');
-      const next = takeNext();
+      const next = getNext();
       Promise.all([wait(900), track(isNew ? 'sign_up' : 'login')]).then(()=>{ location.href = next || 'member.html'; });
       return;
     }
@@ -169,20 +178,20 @@
     if(reason === 'not_bound'){
       show('這個 LINE 還沒有綁定會員',
            '請先用 <b>Email 或 Google</b> 登入，到會員中心的「使用者帳號」按一次「連結 LINE」。綁定過之後，以後就能直接用 LINE 登入了。',
-           'err', `<a class="btn" href="login.html">用 Email／Google 登入</a>`);
+           'err', `<a class="btn" href="${loginHref()}">用 Email／Google 登入</a>`);
     }else if(reason === 'email_taken'){
       show('你已經有會員帳號了',
            '你 LINE 帳號的 Email 已經註冊過會員。請先用 <b>Email 或 Google</b> 登入，到會員中心的「使用者帳號」按一次「連結 LINE」，以後就能直接用 LINE 登入。',
-           'err', `<a class="btn" href="login.html">用 Email／Google 登入</a>`);
+           'err', `<a class="btn" href="${loginHref()}">用 Email／Google 登入</a>`);
     }else if(reason === 'not_configured'){
       show('LINE 登入還在設定中', 'LINE 的頻道資訊還沒設定完成，目前請先用 Email 或 Google 登入。', 'err',
-           `<a class="btn" href="login.html">前往登入</a>`);
+           `<a class="btn" href="${loginHref()}">前往登入</a>`);
     }else if(reason === 'no_email'){
       show('這個帳號沒有 Email', '請改用 Email 或 Google 登入後，再到會員中心重新綁定一次 LINE。', 'err',
-           `<a class="btn" href="login.html">前往登入</a>`);
+           `<a class="btn" href="${loginHref()}">前往登入</a>`);
     }else{
       show('處理失敗', '代碼：'+reason+'<div class="small">再試一次通常就好了；一直失敗請用 Email 或 Google 登入。</div>', 'err',
-           `<a class="btn" href="login.html">前往登入</a><a class="btn ghost" href="member.html#account">回會員中心</a>`);
+           `<a class="btn" href="${loginHref()}">前往登入</a><a class="btn ghost" href="member.html#account">回會員中心</a>`);
     }
   })();
 </script>
