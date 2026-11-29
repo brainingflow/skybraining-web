@@ -28,6 +28,18 @@
   ],
   "headers": [
     {
+      "source": "/wedding",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noimageindex" }
+      ]
+    },
+    {
+      "source": "/wedding/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noimageindex" }
+      ]
+    },
+    {
       "source": "/lessons/(.*)",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
@@ -58,6 +70,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/wedding", "destination": "/wedding/index.html" },
     { "source": "/:page([A-Za-z0-9_-]+)", "destination": "/:page.html" }
   ]
 }

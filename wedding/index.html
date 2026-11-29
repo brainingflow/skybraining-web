@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FAF6EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M16 28S3 20 3 11a6.5 6.5 0 0 1 13-1 6.5 6.5 0 0 1 13 1c0 9-13 17-13 17z%27 fill=%27%23B8955A%27/%3E%3C/svg%3E">
+<title>黃麟翔 ＆ 吳亭儀｜婚禮邀請 2027.03.20</title>
+<meta name="description" content="誠摯邀請你，2027 年 3 月 20 日（六）一起見證麟翔與亭儀的婚禮。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://skybraining.com/wedding">
+<meta property="og:title" content="黃麟翔 &amp; 吳亭儀　我們要結婚了">
+<meta property="og:description" content="2027.03.20（六）10:00 觀禮・12:00 宴客｜寒軒和平　誠摯邀請你，一起見證">
+<meta property="og:image" content="https://skybraining.com/wedding/img/wedding-invitation-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="黃麟翔與吳亭儀的合照，2027.03.20 婚禮邀請">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/wedding/img/couple-qun-kwa-sm.webp" imagesrcset="/wedding/img/couple-qun-kwa-sm.webp 600w, /wedding/img/couple-qun-kwa-lg.webp 915w" imagesizes="(min-width: 900px) 420px, 80vw" fetchpriority="high">
+<style>
+:root{
+  --cream:#FAF6EE; --cream-2:#F3ECDD; --paper:#FFFDF8;
+  --gold:#B8955A; --gold-d:#8C6B34; --gold-l:#E4D2A6;
+  --sage:#8F9F82; --sage-d:#5F6F55; --sage-dd:#3F4C39;
+  --ink:#4A4038; --ink-2:#6B5F53;
+  --foil:linear-gradient(115deg,#8c6b34 0%,#c9a45c 18%,#f6e7b8 34%,#b8924a 50%,#ecd59c 66%,#a07d3e 82%,#e7cf94 100%);
+  --foil-d:linear-gradient(115deg,#7a5a26 0%,#a8823f 30%,#caa660 50%,#9a7538 70%,#b8924a 100%);
+  --serif:"Noto Serif TC","Songti TC",serif; --sans:"Noto Sans TC",system-ui,sans-serif;
+  --latin:"Cormorant Garamond",Georgia,serif; --script:"Great Vibes",cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;overflow-x:hidden}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+.foil{background:var(--foil);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.foil-d{background-image:var(--foil-d)}
+.shine{animation:shine 7s ease-in-out infinite}
+@keyframes shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.script{font-family:var(--script);font-weight:400;letter-spacing:.01em;line-height:1.1}
+.latin{font-family:var(--latin);letter-spacing:.18em;text-transform:uppercase}
+
+/* 頁面兩側的細金框，桌機才有 */
+.frame{display:none}
+@media (min-width:900px){
+  .frame{display:block;position:fixed;inset:14px;border:1px solid rgba(184,149,90,.45);pointer-events:none;z-index:50}
+  .frame::after{content:"";position:absolute;inset:5px;border:1px solid rgba(184,149,90,.22)}
+}
+
+section{position:relative;padding:72px 22px}
+.wrap{max-width:760px;margin:0 auto;text-align:center}
+.eyebrow{font-family:var(--script);font-size:34px;color:var(--gold);line-height:1}
+.h2{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:.14em;margin-top:6px;color:var(--ink)}
+.sub{color:var(--ink-2);font-size:15px;margin-top:6px}
+
+/* ===== 裝飾圖（GPT 水彩，已依紙色去底成透明 webp，兩種底色都不會出現方塊邊） ===== */
+.deco-hero,.deco-footer{position:absolute;left:0;right:0;pointer-events:none;z-index:0}
+.deco-hero{top:0;bottom:0}
+.deco-hero img,.deco-footer img,.deco-divider img,.deco-emblem img,.deco-corner img{display:block;width:100%;height:auto}
+.deco-hero .dc{position:absolute;width:clamp(140px,38vw,330px)}
+.deco-hero .dc.tl{left:0;top:0}
+.deco-hero .dc.tr{right:0;top:0}
+.deco-hero .dc.bl,.deco-hero .dc.br{bottom:0;display:none}
+.deco-hero .dc.bl{left:0}
+.deco-hero .dc.br{right:0}
+@media (min-width:900px){.deco-hero .dc.bl,.deco-hero .dc.br{display:block;width:clamp(200px,22vw,300px)}}
+.deco-footer{bottom:0;width:min(100%,900px);margin:0 auto}
+.deco-divider{display:block;width:min(420px,86%);margin:0 auto;pointer-events:none}
+.deco-emblem{width:clamp(150px,42vw,180px);margin:0 auto 10px}
+.deco-corner{position:absolute;pointer-events:none;z-index:0}
+.letter-body{position:relative;z-index:1}
+.letter .deco-corner{width:96px;left:-12px;top:-14px}
+/* 這幾塊原本貼著原圖邊緣，放在頁面中間會露出直線切邊，用遮罩把貼邊那兩側淡出 */
+.letter .deco-corner img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%),linear-gradient(180deg,transparent,#000 24%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 24%),linear-gradient(180deg,transparent,#000 24%);mask-composite:intersect}
+.card .deco-corner.tr img{-webkit-mask-image:linear-gradient(270deg,transparent,#000 24%),linear-gradient(180deg,transparent,#000 24%);-webkit-mask-composite:source-in;mask-image:linear-gradient(270deg,transparent,#000 24%),linear-gradient(180deg,transparent,#000 24%);mask-composite:intersect}
+.card .deco-corner.bl img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%),linear-gradient(0deg,transparent,#000 24%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 24%),linear-gradient(0deg,transparent,#000 24%);mask-composite:intersect}
+.deco-footer img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.card>form,.card>.done{position:relative;z-index:1}
+.card .deco-corner.tr{width:92px;right:-14px;top:-18px}
+.card .deco-corner.bl{width:120px;left:-18px;bottom:-20px;display:none}
+@media (min-width:900px){.letter .deco-corner{width:120px;left:-22px;top:-24px}.card .deco-corner.tr{width:128px;right:-24px;top:-26px}.card .deco-corner.bl{display:block}}
+.sway{transform-origin:0 0;animation:sway 9s ease-in-out infinite}
+/* 兩角都往頁面內側擺，才不會擺出畫面外 */
+.dc.tl .sway{--sw:-1.2deg}
+.dc.tr .sway{transform-origin:100% 0}
+@keyframes sway{0%,100%{rotate:0deg}50%{rotate:var(--sw,1.2deg)}}
+
+/* ===== ① 主視覺 ===== */
+.hero{min-height:100svh;padding:64px 20px 56px;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:radial-gradient(120% 70% at 50% 18%,#fffaf0 0%,var(--cream) 55%,var(--cream-2) 100%)}
+#spark{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.hero-in{position:relative;z-index:2;display:grid;gap:26px;justify-items:center;text-align:center;width:100%;max-width:1040px}
+.hero .eyebrow{font-size:40px}
+.arch{position:relative;width:min(80vw,400px);aspect-ratio:3/4}
+.arch::before,.arch::after{content:"";position:absolute;border-radius:999px 999px 14px 14px;pointer-events:none}
+.arch::before{inset:-12px;border:1.5px solid transparent;background:var(--foil) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.arch::after{inset:-22px;border:1px solid rgba(184,149,90,.4)}
+.arch .halo{position:absolute;inset:-18% -22%;background:radial-gradient(closest-side,rgba(236,213,156,.55),rgba(236,213,156,0));z-index:-1;pointer-events:none}
+.arch .ph-img{width:100%;height:100%;border-radius:999px 999px 10px 10px;overflow:hidden;box-shadow:0 24px 50px -24px rgba(74,64,56,.45),0 0 0 6px var(--paper)}
+.arch img{width:100%;height:100%;object-fit:cover}
+.arch .gem{position:absolute;left:50%;top:-31px;translate:-50% 0;width:18px;height:18px;rotate:45deg;background:var(--foil);box-shadow:0 0 0 4px var(--cream)}
+.names{font-family:var(--serif);font-weight:700;font-size:clamp(34px,9.6vw,56px);letter-spacing:.12em;line-height:1.25}
+.names .amp{display:block;font-family:var(--script);font-weight:400;font-size:.95em;letter-spacing:0;margin:-2px 0 -6px;color:var(--gold)}
+.date-line{display:flex;align-items:center;gap:14px;justify-content:center;font-family:var(--latin);font-size:22px;letter-spacing:.22em;color:var(--gold-d);font-weight:600}
+.date-line::before,.date-line::after{content:"";width:46px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.date-line::after{transform:scaleX(-1)}
+.invite{font-family:var(--serif);font-size:17px;letter-spacing:.12em;color:var(--ink)}
+.invite small{display:block;font-size:14px;color:var(--ink-2);letter-spacing:.1em;margin-top:4px}
+.scroll-cue{margin-top:6px;width:24px;height:38px;border:1.5px solid var(--gold);border-radius:14px;position:relative}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--gold);animation:cue 2s ease-in-out infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+@media (min-width:900px){
+  .hero-in{grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+  .arch{width:460px;justify-self:end}
+  .names{font-size:64px}
+  .hero-text{display:grid;gap:22px;justify-items:center}
+}
+.hero-text{display:grid;gap:18px;justify-items:center}
+@media (min-width:900px){.scroll-cue{display:none}}
+
+/* ===== ② 經文 ===== */
+.verse{background:linear-gradient(180deg,var(--cream) 0%,#F5F1E6 100%)}
+.verse blockquote{font-family:var(--serif);font-size:21px;line-height:2.05;letter-spacing:.08em;color:var(--sage-dd);max-width:30em;margin:14px auto 0}
+.verse cite{display:block;margin-top:14px;font-style:normal;font-family:var(--serif);font-size:15px;letter-spacing:.2em;color:var(--gold-d)}
+.verse .tag{font-family:var(--latin);font-style:italic;font-size:15px;letter-spacing:.24em;color:var(--sage-d);margin-top:22px}
+
+/* ===== ③ 倒數 ===== */
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:460px;margin:26px auto 0}
+.cbox{position:relative;padding:14px 0 10px;background:var(--paper);border-radius:12px;box-shadow:0 10px 24px -16px rgba(74,64,56,.4)}
+.cbox::before{content:"";position:absolute;inset:4px;border:1px solid rgba(184,149,90,.45);border-radius:9px}
+.cnum{font-family:var(--latin);font-weight:600;font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}
+.clab{font-size:13px;color:var(--ink-2);letter-spacing:.1em}
+.count-done{margin-top:22px;font-family:var(--serif);font-size:18px;color:var(--gold-d)}
+
+/* ===== ④ 流程 ===== */
+.flow{background:var(--cream-2)}
+.timeline{position:relative;max-width:420px;margin:30px auto 0;text-align:left;padding-left:40px}
+.timeline::before{content:"";position:absolute;left:14px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--gold-l),var(--gold),var(--gold-l))}
+.tl{position:relative;padding:0 0 30px}
+.tl:last-child{padding-bottom:0}
+.tl::before{content:"";position:absolute;left:-33px;top:8px;width:14px;height:14px;rotate:45deg;background:var(--foil);box-shadow:0 0 0 5px var(--cream-2)}
+.tl-time{font-family:var(--latin);font-weight:600;font-size:30px;line-height:1.1;letter-spacing:.06em}
+.tl-name{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:.16em;margin-top:2px}
+.tl-desc{color:var(--ink-2);font-size:15px}
+
+/* ===== ⑤ 相簿（翻頁） ===== */
+.album{background:radial-gradient(90% 60% at 50% 40%,#F7F2E8,var(--cream))}
+.book-stage{--pw:min(76vw,320px);position:relative;margin:34px auto 0;width:var(--pw);height:calc(var(--pw) * 4 / 3);perspective:1800px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.book-stage.single{clip-path:inset(-80px 0 -80px 0)}
+.book-stage.spread{width:calc(var(--pw) * 2)}
+.book{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.65,.05,.36,1)}
+.book-stage.spread .book.closed-front{transform:translateX(-25%)}
+.book-stage.spread .book.closed-back{transform:translateX(25%)}
+.sheet{position:absolute;top:0;left:0;width:var(--pw);height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.65,.05,.36,1)}
+.book-stage.spread .sheet{left:50%}
+.sheet.flipped{transform:rotateY(-180deg)}
+.no-anim .sheet,.no-anim .book{transition:none!important}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border-radius:2px 10px 10px 2px;background:var(--paper);box-shadow:0 18px 40px -22px rgba(60,50,40,.55)}
+.face.back{transform:rotateY(180deg);border-radius:10px 2px 2px 10px}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(90,70,40,.16),rgba(90,70,40,0) 9%,rgba(255,255,255,0) 92%,rgba(90,70,40,.05))}
+.face.back::after{background:linear-gradient(270deg,rgba(90,70,40,.16),rgba(90,70,40,0) 9%)}
+.pg-photo{padding:7% 8% 0;display:flex;flex-direction:column;align-items:center;height:100%;background:linear-gradient(160deg,#FFFDF8,#F8F2E6)}
+.pg-photo .pf{position:relative;height:78%;width:auto;aspect-ratio:3/4;max-width:100%;padding:5px;background:var(--foil);border-radius:4px}
+.pg-photo .pf img{width:100%;height:100%;object-fit:cover;border-radius:2px;outline:3px solid var(--paper);outline-offset:-3px}
+.pg-photo .cap{margin-top:auto;padding:6px 0 4%;text-align:center}
+.pg-photo .cap .script{font-size:24px;color:var(--gold)}
+.pg-photo .cap .zh{font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink-2)}
+.pg-photo .no{position:absolute;bottom:3%;font-family:var(--latin);font-size:12px;color:var(--gold);letter-spacing:.1em}
+.face.front .pg-photo .no{right:6%}
+.face.back .pg-photo .no{left:6%}
+.pg-cover{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:12%;
+  background:radial-gradient(120% 90% at 30% 20%,#7d8c71,#5a6a51 55%,#46553f);color:#f4ead2}
+.pg-cover::before{content:"";position:absolute;inset:6%;border:1.5px solid transparent;border-radius:6px;background:var(--foil) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.pg-cover::after{content:"";position:absolute;inset:8.5%;border:1px solid rgba(233,211,154,.4);border-radius:4px}
+.pg-cover .script{font-size:30px;background:none;color:#EBD7A2;-webkit-text-fill-color:#EBD7A2;text-shadow:0 1px 6px rgba(0,0,0,.25)}
+.pg-cover .cn{font-family:var(--serif);font-weight:700;font-size:24px;letter-spacing:.14em;line-height:1.5}
+.pg-cover .dt{font-family:var(--latin);font-weight:600;letter-spacing:.24em;font-size:15px}
+.pg-cover svg{width:64px;height:64px}
+.pg-cover .hint{font-size:12px;letter-spacing:.14em;color:rgba(244,234,210,.75);margin-top:8px}
+.pg-blank{height:100%;background:linear-gradient(160deg,#FFFDF8,#F4EDDF)}
+.book-ui{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:26px}
+.book-btn{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--gold);background:var(--paper);color:var(--gold-d);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .2s}
+.book-btn:hover{background:#fff6e2}
+.book-btn:disabled{opacity:.35;cursor:default}
+.book-btn:focus-visible,.att input:focus-visible+span,.chip input:focus-visible+span,.btn:focus-visible{outline:2px solid var(--sage-d);outline-offset:3px}
+.book-count{min-width:84px;font-family:var(--latin);font-size:18px;letter-spacing:.12em;color:var(--ink-2)}
+.book-tip{font-size:14px;color:var(--ink-2);margin-top:10px}
+
+/* ===== ⑥ 地點 ===== */
+.venues{display:grid;gap:18px;margin:30px auto 0;max-width:480px;text-align:center}
+.venue{position:relative;padding:26px 24px 24px;background:var(--paper);border-radius:16px;box-shadow:0 14px 34px -22px rgba(74,64,56,.45)}
+.venue::before{content:"";position:absolute;inset:6px;border:1px solid rgba(184,149,90,.4);border-radius:12px;pointer-events:none}
+.venue .vtimes{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.venue .vt{display:inline-flex;align-items:baseline;gap:8px}
+.venue .vdot{width:7px;height:7px;rotate:45deg;background:var(--foil)}
+.venue .vsame{margin-top:10px;font-family:var(--serif);font-size:15px;letter-spacing:.16em;color:var(--gold-d)}
+.venue .vsame::before,.venue .vsame::after{content:"";display:inline-block;width:26px;height:1px;background:var(--gold-l);vertical-align:middle;margin:0 10px}
+.venue .vtime{font-family:var(--latin);font-weight:600;font-size:28px;line-height:1}
+.venue .vname{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:.14em}
+.venue .place{font-family:var(--serif);font-size:26px;font-weight:600;margin-top:16px;padding-top:16px;border-top:1px solid var(--gold-l);letter-spacing:.08em;color:var(--sage-dd)}
+.venue .addr{color:var(--ink-2);font-size:15px;margin-top:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;font-weight:500;letter-spacing:.1em}
+.btn-line{margin-top:16px;border:1.5px solid var(--gold);color:var(--gold-d);background:transparent;width:100%}
+.btn-line:hover{background:#fff6e2}
+
+/* ===== ⑦ 回覆表單 ===== */
+.rsvp{background:linear-gradient(180deg,var(--cream-2),var(--cream))}
+.card{position:relative;max-width:560px;margin:30px auto 0;padding:30px 22px;background:var(--paper);border-radius:20px;text-align:left;box-shadow:0 24px 50px -30px rgba(74,64,56,.5)}
+.card::before{content:"";position:absolute;inset:7px;border:1px solid rgba(184,149,90,.45);border-radius:15px;pointer-events:none}
+fieldset{border:0;min-width:0}
+.q{margin-bottom:24px}
+.q>legend,.lab{display:block;font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:.06em;margin-bottom:10px;color:var(--ink)}
+.lab .req{color:#A2553A;font-size:13px;margin-left:6px;font-family:var(--sans);font-weight:500}
+.lab .opt{color:var(--ink-2);font-size:13px;margin-left:6px;font-family:var(--sans);font-weight:400}
+.att-grid{display:grid;gap:10px}
+@media (min-width:520px){.att-grid{grid-template-columns:1fr 1fr}}
+.att{position:relative;display:block;cursor:pointer}
+.att input,.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.att span{display:flex;flex-direction:column;justify-content:center;min-height:70px;padding:12px 16px 12px 46px;border:1.5px solid #E2D6BC;border-radius:14px;background:#FFFEFB;transition:border-color .2s,background .2s,box-shadow .2s;position:relative}
+.att span::before{content:"";position:absolute;left:16px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;border:1.5px solid var(--gold)}
+.att b{font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:.06em}
+.att i{font-style:normal;font-size:14px;color:var(--ink-2);line-height:1.5}
+.att input:checked+span{border-color:var(--gold);background:#FFF8E8;box-shadow:0 0 0 3px rgba(184,149,90,.18)}
+.att input:checked+span::before{background:radial-gradient(circle,var(--gold-d) 0 42%,transparent 46%)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border:1.5px solid #E2D6BC;border-radius:999px;background:#FFFEFB;font-size:15px}
+.chip input:checked+span{border-color:var(--sage-d);background:#EEF1E8;color:var(--sage-dd)}
+input[type=text],input[type=tel],select,textarea{width:100%;min-height:50px;padding:10px 14px;border:1.5px solid #E2D6BC;border-radius:12px;background:#FFFEFB;font-size:16px;transition:border-color .2s}
+textarea{min-height:110px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,149,90,.18)}
+select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold-d) 50%),linear-gradient(135deg,var(--gold-d) 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 15px) 22px;background-size:5px 5px;background-repeat:no-repeat}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.row .f{min-width:0}
+.f-full{margin-bottom:24px}
+.reveal-row{animation:rowin .35s ease}
+@keyframes rowin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.err{color:#A2553A;font-size:14px;margin-top:6px;min-height:0}
+.err:empty{display:none}
+.invalid{border-color:#C9876C!important}
+.btn-gold{width:100%;min-height:56px;font-size:18px;font-family:var(--serif);font-weight:600;letter-spacing:.24em;color:#fff;background:var(--foil);background-size:200% 100%;box-shadow:0 12px 26px -14px rgba(140,107,52,.8);text-shadow:0 1px 2px rgba(90,60,20,.45);transition:background-position .6s}
+.btn-gold:hover{background-position:100% 0}
+.btn-gold[disabled]{opacity:.7;cursor:progress}
+.deadline{text-align:center;font-size:13px;color:var(--ink-2);margin-top:12px;letter-spacing:.08em}
+#err-submit{text-align:center;margin-top:10px}
+.privacy{text-align:center;font-size:12px;color:var(--ink-2);margin-top:4px;letter-spacing:.04em}
+.done{text-align:center}
+.done .seal{width:76px;height:76px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:var(--foil);color:#fff;font-size:34px;box-shadow:0 0 0 6px var(--paper),0 0 0 7px rgba(184,149,90,.5)}
+.done h3{font-family:var(--serif);font-weight:700;font-size:24px;letter-spacing:.14em}
+.done .who{color:var(--ink-2);margin-top:4px}
+.done dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;max-width:340px;margin:20px auto 0;text-align:left;padding:16px 18px;border-top:1px solid var(--gold-l);border-bottom:1px solid var(--gold-l)}
+.done dt{color:var(--ink-2);font-size:14px;white-space:nowrap}
+.done dd{font-family:var(--serif);font-weight:600}
+.done .plus{font-family:var(--sans);font-weight:400;color:var(--gold-d);margin:0 2px}
+.done .msg{margin:18px auto 0;max-width:360px;font-family:var(--serif);color:var(--sage-dd);white-space:pre-wrap}
+.done .btn-line{max-width:240px}
+
+/* ===== ⑧ 頁尾 ===== */
+footer{position:relative;padding:80px 22px max(150px,calc(min(100vw,900px)*.27));text-align:center;background:var(--cream);overflow:hidden}
+footer .thanks{font-family:var(--serif);font-size:19px;letter-spacing:.14em;line-height:2}
+footer .fn{font-family:var(--serif);font-weight:700;font-size:26px;letter-spacing:.16em;margin-top:18px}
+footer .fd{font-family:var(--latin);font-weight:600;letter-spacing:.24em;color:var(--gold-d);margin-top:4px}
+footer .script{font-size:38px;color:var(--gold);margin-top:16px}
+
+/* ===== 一封信 ===== */
+.letter-sec{padding-top:24px}
+.letter{position:relative;max-width:560px;margin:46px auto 0;padding:54px 22px 40px;text-align:left;border-radius:6px;
+  background:radial-gradient(120% 60% at 50% 0%,rgba(255,255,255,.9),rgba(255,255,255,0) 60%),radial-gradient(80% 50% at 100% 100%,rgba(228,210,166,.28),rgba(228,210,166,0)),linear-gradient(170deg,#FFFDF7,#F7EFDF);box-shadow:0 26px 50px -30px rgba(74,64,56,.55),0 2px 0 rgba(255,255,255,.8) inset;transform-origin:50% 0}
+.letter::before{content:"";position:absolute;inset:9px;border:1.5px solid transparent;border-radius:3px;background:var(--foil) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.letter::after{content:"";position:absolute;inset:14px;border:1px solid rgba(184,149,90,.28);border-radius:2px;pointer-events:none}
+.letter .seal{position:absolute;left:50%;top:-30px;translate:-50% 0;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#f3e2b0,#c9a45c 45%,#8c6b34 100%);box-shadow:0 6px 14px -6px rgba(90,60,20,.7),0 0 0 4px var(--cream)}
+.letter .seal svg{width:26px;height:26px}
+.letter-body{position:relative;font-family:var(--serif);font-size:17px;line-height:2.1;letter-spacing:.06em;color:var(--ink)}
+.letter-body p{margin:0 0 1.2em}
+.letter-body p:last-child{margin-bottom:0}
+.letter-body .hi{display:block;text-align:center;font-weight:700;font-size:23px;letter-spacing:.12em;line-height:1.6;margin:.2em 0 .5em;background:var(--foil-d);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.letter-body p:last-child .hi{margin:.6em 0 0}
+.letter-body .num{font-weight:700;font-size:1.12em;color:var(--gold-d);font-variant-numeric:lining-nums;padding:0 1px}
+.letter-body .lp{margin:0 0 1.2em}
+.letter-body .lp:last-child{margin-bottom:0}
+.letter-body .ln{display:block;text-wrap:pretty}
+.letter-body .ln.hi{text-wrap:balance}
+.letter-body .lp:last-child .hi{margin:.6em 0 .1em}
+.letter-body .closing{display:block;text-align:center;font-weight:600;font-size:18px;letter-spacing:.1em;line-height:1.8;color:var(--gold-d)}
+.letter-body .emo{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;font-weight:400;letter-spacing:0;padding-left:.12em}
+/* 信裡的生活照：整張不裁，白邊相片＋細金線、微傾斜 */
+.letter-photo{margin:.4em -6px .2em;padding:7px 7px 9px;background:#fff;border-radius:4px;rotate:var(--tilt,0deg);
+  box-shadow:0 0 0 1px rgba(184,149,90,.5),0 16px 28px -18px rgba(74,64,56,.6),0 3px 8px -4px rgba(74,64,56,.25)}
+.letter-photo img{display:block;width:100%;height:auto;border-radius:2px}
+.lp > .letter-photo:only-child{margin:.9em -6px 1.6em}
+.ln + .letter-photo{margin-top:.55em}
+.letter-photo.tall{width:82%;margin-left:auto;margin-right:auto}
+@media (max-width:899px){.letter{padding-left:22px;padding-right:22px}}
+@media (min-width:900px){.letter-photo{margin-left:0;margin-right:0}.lp > .letter-photo:only-child{margin:1em 0 1.7em}.letter-photo.tall{width:64%}.letter-body .closing{font-size:19px}}
+.letter.rv{opacity:0;transform:perspective(900px) rotateX(-14deg) translateY(18px)}
+.letter.rv.in{opacity:1;transform:none;transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+@media (min-width:900px){.letter{padding:64px 56px 48px}.letter-body{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.letter.rv{opacity:1;transform:none;transition:none}}
+
+/* 進場 */
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .shine,.sway,.scroll-cue::after,.reveal-row{animation:none}
+  .sheet,.book{transition-duration:.01s!important}
+  #spark{display:none}
+}
+@media (max-width:360px){.cnum{font-size:28px}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gfoil" gradientUnits="userSpaceOnUse" x1="60" y1="50" x2="140" y2="150"><stop offset="0" stop-color="#9c7a3c"/><stop offset=".35" stop-color="#e9d39a"/><stop offset=".55" stop-color="#b8924a"/><stop offset="1" stop-color="#f3e2b0"/></linearGradient></defs><symbol id="s-corner" viewBox="0 0 260 200"><path d="M10,10 Q90,30 240,20" fill="none" stroke="#7f8f72" stroke-width="1.4"/><ellipse cx="33.2" cy="7.4" rx="8.1" ry="6.7" transform="rotate(-44.1 33.2 7.4)" fill="#8f9f82" fill-opacity="0.80" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="30.4" cy="22" rx="8.1" ry="6.7" transform="rotate(65.9 30.4 22)" fill="#8f9f82" fill-opacity="0.45" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="50.8" cy="10.4" rx="7.7" ry="6.4" transform="rotate(-46.6 50.8 10.4)" fill="#8f9f82" fill-opacity="0.45" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="48.7" cy="24.6" rx="7.7" ry="6.4" transform="rotate(63.4 48.7 24.6)" fill="#8f9f82" fill-opacity="0.80" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="69.8" cy="13" rx="7.4" ry="6.1" transform="rotate(-48.9 69.8 13)" fill="#8f9f82" fill-opacity="0.80" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="68.3" cy="26.6" rx="7.4" ry="6.1" transform="rotate(61.1 68.3 26.6)" fill="#8f9f82" fill-opacity="0.45" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="90.2" cy="15" rx="7" ry="5.7" transform="rotate(-50.9 90.2 15)" fill="#8f9f82" fill-opacity="0.45" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="89.3" cy="28" rx="7" ry="5.7" transform="rotate(59.1 89.3 28)" fill="#8f9f82" fill-opacity="0.80" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="112.1" cy="16.5" rx="6.6" ry="5.4" transform="rotate(-52.6 112.1 16.5)" fill="#8f9f82" fill-opacity="0.80" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="111.6" cy="28.9" rx="6.6" ry="5.4" transform="rotate(57.4 111.6 28.9)" fill="#8f9f82" fill-opacity="0.45" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="135.4" cy="17.4" rx="6.2" ry="5.1" transform="rotate(-54.1 135.4 17.4)" fill="#8f9f82" fill-opacity="0.45" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="135.2" cy="29.2" rx="6.2" ry="5.1" transform="rotate(55.9 135.2 29.2)" fill="#8f9f82" fill-opacity="0.80" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="160.2" cy="17.7" rx="5.8" ry="4.8" transform="rotate(-55.5 160.2 17.7)" fill="#8f9f82" fill-opacity="0.80" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="160.3" cy="28.9" rx="5.8" ry="4.8" transform="rotate(54.5 160.3 28.9)" fill="#8f9f82" fill-opacity="0.45" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="186.3" cy="17.4" rx="5.4" ry="4.5" transform="rotate(-56.7 186.3 17.4)" fill="#8f9f82" fill-opacity="0.45" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="186.7" cy="28" rx="5.4" ry="4.5" transform="rotate(53.3 186.7 28)" fill="#8f9f82" fill-opacity="0.80" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="213.9" cy="16.6" rx="5.1" ry="4.2" transform="rotate(-57.9 213.9 16.6)" fill="#8f9f82" fill-opacity="0.80" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="214.4" cy="26.5" rx="5.1" ry="4.2" transform="rotate(52.1 214.4 26.5)" fill="#8f9f82" fill-opacity="0.45" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><path d="M10,10 Q40,80 30,190" fill="none" stroke="#7f8f72" stroke-width="1.4"/><ellipse cx="25.5" cy="30.7" rx="8" ry="6.6" transform="rotate(16.7 25.5 30.7)" fill="#8f9f82" fill-opacity="0.80" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="11.5" cy="35.4" rx="8" ry="6.6" transform="rotate(126.7 11.5 35.4)" fill="#8f9f82" fill-opacity="0.45" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="30.5" cy="50.6" rx="7.5" ry="6.2" transform="rotate(21.1 30.5 50.6)" fill="#8f9f82" fill-opacity="0.45" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="16.9" cy="53.9" rx="7.5" ry="6.2" transform="rotate(131.1 16.9 53.9)" fill="#8f9f82" fill-opacity="0.80" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="34.2" cy="71.6" rx="7.1" ry="5.8" transform="rotate(25.1 34.2 71.6)" fill="#8f9f82" fill-opacity="0.80" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="21.2" cy="73.8" rx="7.1" ry="5.8" transform="rotate(135.1 21.2 73.8)" fill="#8f9f82" fill-opacity="0.45" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="36.6" cy="93.7" rx="6.6" ry="5.4" transform="rotate(28.8 36.6 93.7)" fill="#8f9f82" fill-opacity="0.45" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="24.3" cy="95" rx="6.6" ry="5.4" transform="rotate(138.8 24.3 95)" fill="#8f9f82" fill-opacity="0.80" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="37.9" cy="116.9" rx="6.1" ry="5" transform="rotate(32.1 37.9 116.9)" fill="#8f9f82" fill-opacity="0.80" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="26.3" cy="117.5" rx="6.1" ry="5" transform="rotate(142.1 26.3 117.5)" fill="#8f9f82" fill-opacity="0.45" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="37.9" cy="141.3" rx="5.6" ry="4.6" transform="rotate(35.1 37.9 141.3)" fill="#8f9f82" fill-opacity="0.45" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="27.1" cy="141.3" rx="5.6" ry="4.6" transform="rotate(145.1 27.1 141.3)" fill="#8f9f82" fill-opacity="0.80" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="36.7" cy="166.9" rx="5.2" ry="4.2" transform="rotate(37.8 36.7 166.9)" fill="#8f9f82" fill-opacity="0.80" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="26.7" cy="166.4" rx="5.2" ry="4.2" transform="rotate(147.8 26.7 166.4)" fill="#8f9f82" fill-opacity="0.45" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><path d="M20,20 Q110,70 190,120" fill="none" stroke="#7f8f72" stroke-width="1.4"/><ellipse cx="55.7" cy="29.4" rx="10.3" ry="3.2" transform="rotate(-25.5 55.7 29.4)" fill="#8f9f82" fill-opacity="0.80" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="46.6" cy="45.5" rx="10.3" ry="3.2" transform="rotate(84.5 46.6 45.5)" fill="#8f9f82" fill-opacity="0.45" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="80.2" cy="44.1" rx="9.6" ry="3" transform="rotate(-25.1 80.2 44.1)" fill="#8f9f82" fill-opacity="0.45" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="71.6" cy="59.1" rx="9.6" ry="3" transform="rotate(84.9 71.6 59.1)" fill="#8f9f82" fill-opacity="0.80" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="104.3" cy="58.7" rx="8.9" ry="2.7" transform="rotate(-24.7 104.3 58.7)" fill="#8f9f82" fill-opacity="0.80" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="96.1" cy="72.7" rx="8.9" ry="2.7" transform="rotate(85.3 96.1 72.7)" fill="#8f9f82" fill-opacity="0.45" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="128" cy="73.4" rx="8.2" ry="2.5" transform="rotate(-24.3 128 73.4)" fill="#8f9f82" fill-opacity="0.45" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="120.3" cy="86.3" rx="8.2" ry="2.5" transform="rotate(85.7 120.3 86.3)" fill="#8f9f82" fill-opacity="0.80" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="151.2" cy="88" rx="7.5" ry="2.3" transform="rotate(-23.9 151.2 88)" fill="#8f9f82" fill-opacity="0.80" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="144" cy="99.9" rx="7.5" ry="2.3" transform="rotate(86.1 144 99.9)" fill="#8f9f82" fill-opacity="0.45" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="174.1" cy="102.6" rx="6.8" ry="2.1" transform="rotate(-23.4 174.1 102.6)" fill="#8f9f82" fill-opacity="0.45" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="167.4" cy="113.5" rx="6.8" ry="2.1" transform="rotate(86.6 167.4 113.5)" fill="#8f9f82" fill-opacity="0.80" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><path d="M6 40 Q 6 6 40 6" fill="none" stroke="#c2a265" stroke-width="1.2"/><circle cx="58" cy="44" r="2.2" fill="#c9aa6a"/><circle cx="96" cy="60" r="1.6" fill="#c9aa6a"/><circle cx="44" cy="96" r="1.8" fill="#c9aa6a"/></symbol><symbol id="s-branch" viewBox="0 0 300 50"><line x1="0" y1="25" x2="110" y2="25" stroke="#c2a265" stroke-width="1"/><line x1="190" y1="25" x2="300" y2="25" stroke="#c2a265" stroke-width="1"/><path d="M115,30 Q150,14 186,24" fill="none" stroke="#7f8f72" stroke-width="1.4"/><ellipse cx="129.9" cy="14.7" rx="10.2" ry="3.1" transform="rotate(-73.2 129.9 14.7)" fill="#8f9f82" fill-opacity="0.80" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="135.6" cy="32.1" rx="10.2" ry="3.1" transform="rotate(36.8 135.6 32.1)" fill="#8f9f82" fill-opacity="0.45" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="142.6" cy="12.7" rx="9.3" ry="2.9" transform="rotate(-66.5 142.6 12.7)" fill="#8f9f82" fill-opacity="0.45" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="146" cy="29.3" rx="9.3" ry="2.9" transform="rotate(43.5 146 29.3)" fill="#8f9f82" fill-opacity="0.80" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="155.1" cy="12.3" rx="8.5" ry="2.6" transform="rotate(-59.6 155.1 12.3)" fill="#8f9f82" fill-opacity="0.80" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="156.3" cy="27.8" rx="8.5" ry="2.6" transform="rotate(50.4 156.3 27.8)" fill="#8f9f82" fill-opacity="0.45" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="167.4" cy="13.3" rx="7.7" ry="2.4" transform="rotate(-52.7 167.4 13.3)" fill="#8f9f82" fill-opacity="0.45" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="166.8" cy="27.5" rx="7.7" ry="2.4" transform="rotate(57.3 166.8 27.5)" fill="#8f9f82" fill-opacity="0.80" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="179.5" cy="15.7" rx="6.9" ry="2.1" transform="rotate(-45.8 179.5 15.7)" fill="#8f9f82" fill-opacity="0.80" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="177.5" cy="28.5" rx="6.9" ry="2.1" transform="rotate(64.2 177.5 28.5)" fill="#8f9f82" fill-opacity="0.45" stroke="#6f805f" stroke-opacity=".35" stroke-width=".6"/><path d="M150 18 l3 7 -3 7 -3 -7z" fill="#c2a265"/></symbol><symbol id="s-emblem" viewBox="0 0 200 200"><path d="M87.8 168.9 L101.2 170 L114.6 168.5 L127.4 164.4 L139.1 158 L149.5 149.5 L158 139.1 L164.4 127.4 L168.5 114.6 L170 101.2 L168.9 87.8 L165.4 74.9 L159.4 62.9" fill="none" stroke="#7f8f72" stroke-width="1.3"/><ellipse cx="96.7" cy="162.9" rx="9" ry="3" transform="rotate(209 96.7 162.9)" fill="#8f9f82" fill-opacity="0.8"/><ellipse cx="96" cy="176.9" rx="9" ry="3" transform="rotate(149 96 176.9)" fill="#8f9f82" fill-opacity="0.55"/><ellipse cx="108.8" cy="162.4" rx="9" ry="3" transform="rotate(198 108.8 162.4)" fill="#8f9f82" fill-opacity="0.8"/><ellipse cx="110.7" cy="176.3" rx="9" ry="3" transform="rotate(138 110.7 176.3)" fill="#8f9f82" fill-opacity="0.55"/><ellipse cx="120.5" cy="159.6" rx="9" ry="3" transform="rotate(187 120.5 159.6)" fill="#8f9f82" fill-opacity="0.8"/><ellipse cx="125.1" cy="172.8" rx="9" ry="3" transform="rotate(127 125.1 172.8)" fill="#8f9f82" fill-opacity="0.55"/><ellipse cx="131.5" cy="154.6" rx="9" ry="3" transform="rotate(176 131.5 154.6)" fill="#8f9f82" fill-opacity="0.8"/><ellipse cx="138.5" cy="166.7" rx="9" ry="3" transform="rotate(116 138.5 166.7)" fill="#8f9f82" fill-opacity="0.55"/><ellipse cx="141.3" cy="147.5" rx="9" ry="3" transform="rotate(165 141.3 147.5)" fill="#8f9f82" fill-opacity="0.8"/><ellipse cx="150.5" cy="158.1" rx="9" ry="3" transform="rotate(105 150.5 158.1)" fill="#8f9f82" fill-opacity="0.55"/><ellipse cx="149.6" cy="138.8" rx="9" ry="3" transform="rotate(154 149.6 138.8)" fill="#8f9f82" fill-opacity="0.8"/><ellipse cx="160.7" cy="147.4" rx="9" ry="3" transform="rotate(94 160.7 147.4)" fill="#8f9f82" fill-opacity="0.55"/><ellipse cx="156.1" cy="128.6" rx="9" ry="3" transform="rotate(143 156.1 128.6)" fill="#8f9f82" fill-opacity="0.8"/><ellipse cx="168.6" cy="135" rx="9" ry="3" transform="rotate(83 168.6 135)" fill="#8f9f82" fill-opacity="0.55"/><ellipse cx="160.6" cy="117.4" rx="9" ry="3" transform="rotate(132 160.6 117.4)" fill="#8f9f82" fill-opacity="0.8"/><ellipse cx="174" cy="121.2" rx="9" ry="3" transform="rotate(72 174 121.2)" fill="#8f9f82" fill-opacity="0.55"/><ellipse cx="162.8" cy="105.5" rx="9" ry="3" transform="rotate(121 162.8 105.5)" fill="#8f9f82" fill-opacity="0.8"/><ellipse cx="176.7" cy="106.7" rx="9" ry="3" transform="rotate(61 176.7 106.7)" fill="#8f9f82" fill-opacity="0.55"/><ellipse cx="162.7" cy="93.4" rx="9" ry="3" transform="rotate(110 162.7 93.4)" fill="#8f9f82" fill-opacity="0.8"/><ellipse cx="176.6" cy="92" rx="9" ry="3" transform="rotate(50 176.6 92)" fill="#8f9f82" fill-opacity="0.55"/><ellipse cx="160.2" cy="81.6" rx="9" ry="3" transform="rotate(99 160.2 81.6)" fill="#8f9f82" fill-opacity="0.8"/><ellipse cx="173.6" cy="77.5" rx="9" ry="3" transform="rotate(39 173.6 77.5)" fill="#8f9f82" fill-opacity="0.55"/><ellipse cx="155.6" cy="70.4" rx="9" ry="3" transform="rotate(88 155.6 70.4)" fill="#8f9f82" fill-opacity="0.8"/><ellipse cx="168" cy="63.9" rx="9" ry="3" transform="rotate(28 168 63.9)" fill="#8f9f82" fill-opacity="0.55"/><path d="M87.8 168.9 L74.9 165.4 L62.9 159.4 L52.3 151.2 L43.4 141.1 L36.6 129.6 L32.1 116.9 L30.1 103.7 L30.7 90.3 L33.8 77.2 L39.4 65 L47.2 54.1 L56.9 44.8" fill="none" stroke="#7f8f72" stroke-width="1.3"/><ellipse cx="81.6" cy="160.2" rx="9" ry="3" transform="rotate(171 81.6 160.2)" fill="#8f9f82" fill-opacity="0.8"/><ellipse cx="77.5" cy="173.6" rx="9" ry="3" transform="rotate(231 77.5 173.6)" fill="#8f9f82" fill-opacity="0.55"/><ellipse cx="70.4" cy="155.6" rx="9" ry="3" transform="rotate(182 70.4 155.6)" fill="#8f9f82" fill-opacity="0.8"/><ellipse cx="63.9" cy="168" rx="9" ry="3" transform="rotate(242 63.9 168)" fill="#8f9f82" fill-opacity="0.55"/><ellipse cx="60.4" cy="149" rx="9" ry="3" transform="rotate(193 60.4 149)" fill="#8f9f82" fill-opacity="0.8"/><ellipse cx="51.5" cy="159.8" rx="9" ry="3" transform="rotate(253 51.5 159.8)" fill="#8f9f82" fill-opacity="0.55"/><ellipse cx="51.7" cy="140.5" rx="9" ry="3" transform="rotate(204 51.7 140.5)" fill="#8f9f82" fill-opacity="0.8"/><ellipse cx="41" cy="149.5" rx="9" ry="3" transform="rotate(264 41 149.5)" fill="#8f9f82" fill-opacity="0.55"/><ellipse cx="44.9" cy="130.5" rx="9" ry="3" transform="rotate(215 44.9 130.5)" fill="#8f9f82" fill-opacity="0.8"/><ellipse cx="32.7" cy="137.3" rx="9" ry="3" transform="rotate(275 32.7 137.3)" fill="#8f9f82" fill-opacity="0.55"/><ellipse cx="40.1" cy="119.5" rx="9" ry="3" transform="rotate(226 40.1 119.5)" fill="#8f9f82" fill-opacity="0.8"/><ellipse cx="26.8" cy="123.8" rx="9" ry="3" transform="rotate(286 26.8 123.8)" fill="#8f9f82" fill-opacity="0.55"/><ellipse cx="37.5" cy="107.7" rx="9" ry="3" transform="rotate(237 37.5 107.7)" fill="#8f9f82" fill-opacity="0.8"/><ellipse cx="23.6" cy="109.4" rx="9" ry="3" transform="rotate(297 23.6 109.4)" fill="#8f9f82" fill-opacity="0.55"/><ellipse cx="37.2" cy="95.6" rx="9" ry="3" transform="rotate(248 37.2 95.6)" fill="#8f9f82" fill-opacity="0.8"/><ellipse cx="23.2" cy="94.6" rx="9" ry="3" transform="rotate(308 23.2 94.6)" fill="#8f9f82" fill-opacity="0.55"/><ellipse cx="39.1" cy="83.7" rx="9" ry="3" transform="rotate(259 39.1 83.7)" fill="#8f9f82" fill-opacity="0.8"/><ellipse cx="25.6" cy="80.1" rx="9" ry="3" transform="rotate(319 25.6 80.1)" fill="#8f9f82" fill-opacity="0.55"/><ellipse cx="43.4" cy="72.4" rx="9" ry="3" transform="rotate(270 43.4 72.4)" fill="#8f9f82" fill-opacity="0.8"/><ellipse cx="30.8" cy="66.2" rx="9" ry="3" transform="rotate(330 30.8 66.2)" fill="#8f9f82" fill-opacity="0.55"/><ellipse cx="49.7" cy="62.1" rx="9" ry="3" transform="rotate(281 49.7 62.1)" fill="#8f9f82" fill-opacity="0.8"/><ellipse cx="38.5" cy="53.7" rx="9" ry="3" transform="rotate(341 38.5 53.7)" fill="#8f9f82" fill-opacity="0.55"/><ellipse cx="57.8" cy="53.2" rx="9" ry="3" transform="rotate(292 57.8 53.2)" fill="#8f9f82" fill-opacity="0.8"/><ellipse cx="48.5" cy="42.8" rx="9" ry="3" transform="rotate(352 48.5 42.8)" fill="#8f9f82" fill-opacity="0.55"/><g stroke="url(#gfoil)" stroke-width="5" stroke-linecap="round"><line x1="100" y1="58" x2="100" y2="142"/><line x1="78" y1="82" x2="122" y2="82"/></g><circle cx="100" cy="100" r="86" fill="none" stroke="#c2a265" stroke-width=".8" stroke-dasharray="1 5"/></symbol></svg>
+<div class="frame" aria-hidden="true"></div>
+
+<header class="hero" id="top">
+  <div class="deco-hero" aria-hidden="true">
+    <div class="dc tl"><img class="sway" src="/wedding/img/deco-hero-corner-left.webp" width="545" height="530" alt="" decoding="async"></div>
+    <div class="dc tr"><img class="sway" src="/wedding/img/deco-hero-corner-right.webp" width="486" height="520" alt="" decoding="async"></div>
+    <div class="dc bl"><img src="/wedding/img/deco-corner-bottom-left.webp" width="500" height="518" alt="" loading="lazy" decoding="async"></div>
+    <div class="dc br"><img src="/wedding/img/deco-corner-bottom-right.webp" width="496" height="548" alt="" loading="lazy" decoding="async"></div>
+  </div>
+  <canvas id="spark" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <div class="arch rv">
+      <span class="halo" aria-hidden="true"></span><span class="gem" aria-hidden="true"></span>
+      <div class="ph-img">
+        <img src="/wedding/img/couple-qun-kwa-sm.webp" srcset="/wedding/img/couple-qun-kwa-sm.webp 600w, /wedding/img/couple-qun-kwa-lg.webp 915w" sizes="(min-width: 900px) 420px, 80vw" width="915" height="1220" alt="新郎麟翔與新娘亭儀穿著紅金龍鳳褂的合照" fetchpriority="high">
+      </div>
+    </div>
+    <div class="hero-text rv">
+      <p class="eyebrow">We're getting married</p>
+      <h1 class="names"><span class="foil shine">黃麟翔</span><span class="amp" aria-hidden="true">&amp;</span><span class="sr-amp" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">與</span><span class="foil shine">吳亭儀</span></h1>
+      <p class="date-line">2027.03.20 SAT</p>
+      <p class="invite">誠摯邀請你，一起見證<small>2027 年 3 月 20 日（星期六）</small></p>
+      <a class="scroll-cue" href="#verse" aria-label="往下看邀請內容"></a>
+    </div>
+  </div>
+</header>
+
+<section class="verse" id="verse">
+  <div class="wrap rv">
+    <div class="deco-emblem" aria-hidden="true"><img src="/wedding/img/deco-emblem-cross-wreath.webp" width="420" height="384" alt="" loading="lazy" decoding="async"></div>
+    <blockquote>如今常存的有信，有望，有愛這三樣，其中最大的是愛。</blockquote>
+    <cite>—— 哥林多前書 13:13</cite>
+    <p class="tag">Grace · Love · Blessing</p>
+  </div>
+</section>
+
+<div class="deco-divider" aria-hidden="true"><img src="/wedding/img/deco-divider-branch.webp" width="800" height="98" alt="" loading="lazy" decoding="async"></div>
+
+<section class="countdown">
+  <div class="wrap rv">
+    <p class="eyebrow">Save the Date</p>
+    <h2 class="h2">婚禮倒數</h2>
+    <div class="count" id="count" role="timer" aria-label="距離婚禮的倒數">
+      <div class="cbox"><div class="cnum foil foil-d" id="cd-d">--</div><div class="clab">天</div></div>
+      <div class="cbox"><div class="cnum foil foil-d" id="cd-h">--</div><div class="clab">時</div></div>
+      <div class="cbox"><div class="cnum foil foil-d" id="cd-m">--</div><div class="clab">分</div></div>
+      <div class="cbox"><div class="cnum foil foil-d" id="cd-s">--</div><div class="clab">秒</div></div>
+    </div>
+    <p class="count-done" id="count-done" hidden>就是今天，謝謝你來到這裡</p>
+  </div>
+</section>
+
+<section class="letter-sec" id="letter">
+  <div class="wrap">
+    <div class="rv"><p class="eyebrow">A Letter</p>
+    <h2 class="h2">給你的一封信</h2></div>
+    <article class="letter rv" aria-label="給你的一封信">
+      <span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z" fill="#FFF8E6" fill-opacity=".92"/></svg></span>
+      <span class="deco-corner" aria-hidden="true"><img src="/wedding/img/deco-hero-corner-left.webp" width="545" height="530" alt="" loading="lazy" decoding="async"></span>
+      <div class="letter-body" id="letterBody"></div>
+    </article>
+  </div>
+</section>
+
+<section class="flow">
+  <div class="wrap rv">
+    <p class="eyebrow">The Day</p>
+    <h2 class="h2">當日流程</h2>
+    <p class="sub">2027 年 3 月 20 日（星期六）</p>
+    <div class="timeline">
+      <div class="tl"><div class="tl-time foil foil-d">10:00</div><div class="tl-name">觀禮</div><div class="tl-desc">婚禮儀式，請在 10:00 前到場</div></div>
+      <div class="tl"><div class="tl-time foil foil-d">12:00</div><div class="tl-name">宴客</div><div class="tl-desc">午宴入席，一起舉杯</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="album" id="album">
+  <div class="wrap rv">
+    <p class="eyebrow">Our Moments</p>
+    <h2 class="h2">我們的相簿</h2>
+    <div class="book-stage single" id="bookStage" tabindex="0" role="region" aria-roledescription="翻頁相簿" aria-label="照片相簿，可左右滑動或用箭頭翻頁">
+      <div class="book" id="book"></div>
+    </div>
+    <div class="book-ui">
+      <button class="book-btn" id="bookPrev" type="button" aria-label="上一頁">&#8249;</button>
+      <span class="book-count" id="bookCount" aria-live="polite"></span>
+      <button class="book-btn" id="bookNext" type="button" aria-label="下一頁">&#8250;</button>
+    </div>
+    <p class="book-tip">左右滑動或點箭頭翻頁</p>
+  </div>
+</section>
+
+<div class="deco-divider" aria-hidden="true"><img src="/wedding/img/deco-divider-branch.webp" width="800" height="98" alt="" loading="lazy" decoding="async"></div>
+
+<section class="where" id="where">
+  <div class="wrap rv">
+    <p class="eyebrow">Where</p>
+    <h2 class="h2">婚禮地點</h2>
+    <div class="venues">
+      <article class="venue" id="venue">
+        <div class="vtimes"><span class="vt"><span class="vtime foil foil-d">10:00</span><span class="vname">觀禮</span></span><span class="vdot" aria-hidden="true"></span><span class="vt"><span class="vtime foil foil-d">12:00</span><span class="vname">宴客</span></span></div>
+        <p class="vsame">觀禮與宴客，都在這裡</p>
+        <p class="place">寒軒和平</p>
+        <p class="addr">高雄市苓雅區林西里和平一路33號1樓</p>
+        <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%AB%98%E9%9B%84%E5%B8%82%E8%8B%93%E9%9B%85%E5%8D%80%E6%9E%97%E8%A5%BF%E9%87%8C%E5%92%8C%E5%B9%B3%E4%B8%80%E8%B7%AF33%E8%99%9F1%E6%A8%93" target="_blank" rel="noopener">開啟 Google 地圖</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="rsvp" id="rsvp">
+  <div class="wrap rv">
+    <p class="eyebrow">R.S.V.P.</p>
+    <h2 class="h2">出席回覆</h2>
+    <p class="sub">期待那天見到你，請在 2027/03/06 前告訴我們</p>
+    <div class="card">
+      <span class="deco-corner tr" aria-hidden="true"><img src="/wedding/img/deco-hero-corner-right.webp" width="486" height="520" alt="" loading="lazy" decoding="async"></span>
+      <span class="deco-corner bl" aria-hidden="true"><img src="/wedding/img/deco-corner-bottom-left.webp" width="500" height="518" alt="" loading="lazy" decoding="async"></span>
+      <form id="rsvpForm" novalidate>
+        <fieldset class="q" id="q-attend">
+          <legend>你會參加哪一段？</legend>
+          <div class="att-grid">
+            <label class="att"><input type="radio" name="attend" value="both"><span><b>觀禮＋宴客</b><i>10:00 到場，一起到中午</i></span></label>
+            <label class="att"><input type="radio" name="attend" value="ceremony"><span><b>只參加觀禮</b><i>10:00 儀式</i></span></label>
+            <label class="att"><input type="radio" name="attend" value="reception"><span><b>只參加宴客</b><i>12:00 入席</i></span></label>
+            <label class="att"><input type="radio" name="attend" value="decline"><span><b>不克出席</b><i>獻上祝福</i></span></label>
+          </div>
+          <p class="err" id="err-attend" role="alert"></p>
+        </fieldset>
+
+        <div class="f-full">
+          <label class="lab" for="f-name">姓名<span class="req">必填</span></label>
+          <input type="text" id="f-name" name="name" autocomplete="name" maxlength="40" aria-describedby="err-name">
+          <p class="err" id="err-name" role="alert"></p>
+        </div>
+
+        <fieldset class="q" id="q-relation">
+          <legend>你是誰的親友？</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="relation" value="groom"><span>麟翔親友</span></label>
+            <label class="chip"><input type="radio" name="relation" value="bride"><span>亭儀親友</span></label>
+            <label class="chip"><input type="radio" name="relation" value="mutual"><span>共同好友</span></label>
+            <label class="chip"><input type="radio" name="relation" value="church"><span>教會好友</span></label>
+          </div>
+          <p class="err" id="err-relation" role="alert"></p>
+        </fieldset>
+
+        <div class="row" id="row-guests">
+          <div class="f">
+            <label class="lab" for="f-guests">出席人數<span class="opt">含自己</span></label>
+            <select id="f-guests" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+          </div>
+          <div class="f">
+            <label class="lab" for="f-phone">手機</label>
+            <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="09xx-xxx-xxx">
+          </div>
+        </div>
+
+        <div class="row" id="row-meal" hidden>
+          <div class="f">
+            <label class="lab" for="f-veg">素食幾位</label>
+            <select id="f-veg" name="veg" aria-describedby="err-veg"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
+          </div>
+          <div class="f">
+            <label class="lab" for="f-chair">兒童座椅幾張</label>
+            <select id="f-chair" name="chair"><option>0</option><option>1</option><option>2</option></select>
+          </div>
+          <p class="err" id="err-veg" role="alert" style="grid-column:1/-1;margin-top:-4px"></p>
+        </div>
+
+        <div class="f-full">
+          <label class="lab" for="f-msg">想對新人說的話<span class="opt">選填</span></label>
+          <textarea id="f-msg" name="message" maxlength="500" placeholder="寫下你的祝福"></textarea>
+        </div>
+
+        <button class="btn btn-gold" type="submit" id="rsvpSubmit">送出回覆</button>
+        <p class="err" id="err-submit" role="alert"></p>
+        <p class="deadline">回覆截止 2027/03/06</p>
+        <p class="privacy">你填的資料只用在這場婚禮的座位與餐點安排</p>
+      </form>
+
+      <div class="done" id="rsvpDone" hidden tabindex="-1">
+        <div class="seal" aria-hidden="true">&#10003;</div>
+        <h3>收到了，謝謝你！</h3>
+        <p class="who" id="doneWho"></p>
+        <dl id="doneList"></dl>
+        <p class="msg" id="doneMsg" hidden></p>
+        <button class="btn btn-line" type="button" id="rsvpEdit">修改回覆</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="rv">
+    <p class="thanks">謝謝你，把這一天留給我們<br>期待那天與你相見</p>
+    <p class="fn"><span class="foil foil-d">黃麟翔 ＆ 吳亭儀</span></p>
+    <p class="fd">2027.03.20</p>
+    <p class="script">With Love</p>
+  </div>
+  <div class="deco-footer" aria-hidden="true"><img src="/wedding/img/deco-footer-bouquet.webp" width="1100" height="318" alt="" loading="lazy" decoding="async"></div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// 進場淡入
+var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+// 倒數：婚禮 2027-03-20 10:00 台灣時間
+var T = Date.UTC(2027, 2, 20, 2, 0, 0);
+var cd = ['d','h','m','s'].map(function(k){ return document.getElementById('cd-' + k); });
+function tick(){
+  var ms = T - Date.now();
+  if (ms <= 0) { document.getElementById('count').hidden = true; document.getElementById('count-done').hidden = false; return false; }
+  var s = Math.floor(ms / 1000), v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
+  v.forEach(function(n, i){ var t = i ? String(n).padStart(2, '0') : String(n); if (cd[i].textContent !== t) cd[i].textContent = t; });
+  return true;
+}
+if (tick()) { var cdTimer = setInterval(function(){ if (!tick()) clearInterval(cdTimer); }, 1000); }
+
+// 主視覺金色閃點：只在主視覺可見時跑
+(function(){
+  var cv = document.getElementById('spark'); if (reduce || !cv.getContext) return;
+  var ctx = cv.getContext('2d'), W, H, dpr, P = [], run = false, raf;
+  function size(){ dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(Math.min(46, Math.max(18, W * H / 16000))); P = [];
+    for (var i = 0; i < n; i++) P.push({x: Math.random() * W, y: Math.random() * H, r: .8 + Math.random() * 2.2, p: Math.random() * 6.28, s: .6 + Math.random() * 1.2, v: .04 + Math.random() * .12}); }
+  function star(x, y, r, a){ ctx.globalAlpha = a; ctx.beginPath(); ctx.moveTo(x, y - r * 2.6); ctx.quadraticCurveTo(x, y, x + r * 2.6, y); ctx.quadraticCurveTo(x, y, x, y + r * 2.6); ctx.quadraticCurveTo(x, y, x - r * 2.6, y); ctx.quadraticCurveTo(x, y, x, y - r * 2.6); ctx.fill(); }
+  function frame(t){ ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#C9A45C';
+    for (var i = 0; i < P.length; i++) { var q = P[i]; q.y -= q.v; if (q.y < -10) { q.y = H + 10; q.x = Math.random() * W; }
+      var a = (Math.sin(t / 1000 * q.s + q.p) + 1) / 2; if (q.r > 2) star(q.x, q.y, q.r * .7, a * .75); else { ctx.globalAlpha = a * .6; ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, 6.28); ctx.fill(); } }
+    if (run) raf = requestAnimationFrame(frame); }
+  size(); addEventListener('resize', size);
+  new IntersectionObserver(function(es){ var vis = es[0].isIntersecting; if (vis && !run) { run = true; raf = requestAnimationFrame(frame); } else if (!vis) { run = false; cancelAnimationFrame(raf); } }).observe(cv);
+})();
+
+// ===== 給你的一封信：全文只在 LETTER（空行＝分段）；單獨一行的 (圖片n) 會換成 LETTER_PHOTOS 的照片 =====
+var LETTER = `麟翔跟亭儀要結婚啦!
+我們認識3年 談了2年的戀愛
+
+麟翔5年前寫下對伴侶的條件100點，亭儀擁有90點，近乎完美🤣
+
+亭儀10年前寫下對伴侶的條件20條，麟翔擁有20條，極盡苛求😎
+
+雖然如此，這兩年還是經歷風風雨雨
+一路上幸虧有你們，我們走過來了
+
+(圖片1)
+
+願你的祝福 可與我們長久同在
+
+麟翔在教育裡面蒙神大大祝福，也蒙親朋好友的你們大力幫助
+「強腦力」線上課學生超過10000人
+
+亭儀也在500天休息調整，重新找到人生的定位
+(圖片2)
+
+也謝謝獅子會的旅遊，讓我們穿了一次原住民的婚服
+(圖片3)
+
+我們要結婚啦~!!
+誠摯邀請您一起見證我們的婚禮`;
+var LETTER_PHOTOS = {
+  '(圖片1)': {img: 'letter-selfie-white', w: 1600, h: 1200, tilt: -1.2, alt: '麟翔與亭儀穿著白色上衣的自拍合照，背景是藍綠色星空壁畫與金色弧線'},
+  '(圖片2)': {img: 'letter-indigenous-attire', w: 1600, h: 1200, tilt: 1.1, alt: '麟翔與亭儀穿著原住民傳統服飾、戴著頭飾的夜間自拍，背後是掛滿燈串的木頭門架'},
+  '(圖片3)': {img: 'letter-indigenous-wedding-attire', w: 1200, h: 1600, tilt: -0.9, tall: true, alt: '麟翔與亭儀穿著原住民婚服在鞦韆架前，麟翔半蹲在前、亭儀在後面搭著他的肩開懷大笑，旁邊有同行的朋友'}
+};
+(function(){
+  var paras = LETTER.split(/\n\s*\n/).map(function(p){ return p.split('\n'); });
+  function fmt(l){
+    return esc(l).replace(/\d+(?=[年點條天人])/g, function(n){ return '<span class="num">' + n + '</span>'; })
+      .replace(/\p{Extended_Pictographic}\uFE0F?/gu, function(e){ return '<span class="emo">' + e + '</span>'; });
+  }
+  function photo(p){
+    var sm = '/wedding/img/' + p.img + '-sm.webp', lg = '/wedding/img/' + p.img + '-lg.webp';
+    return '<figure class="letter-photo' + (p.tall ? ' tall' : '') + '" style="--tilt:' + p.tilt + 'deg"><img src="' + sm + '" srcset="' + sm + ' ' + (p.w / 2) + 'w, ' + lg + ' ' + p.w + 'w" sizes="(min-width:900px) 460px, 92vw" width="' + p.w + '" height="' + p.h + '" loading="lazy" decoding="async" alt="' + esc(p.alt) + '"></figure>';
+  }
+  var lastP = paras.length - 1;
+  document.getElementById('letterBody').innerHTML = paras.map(function(lines, pi){
+    return '<div class="lp">' + lines.map(function(l, li){
+      if (LETTER_PHOTOS[l.trim()]) return photo(LETTER_PHOTOS[l.trim()]);
+      var cls = (pi === 0 && li === 0) || (pi === lastP && li === 0) ? 'ln hi' : pi === lastP ? 'ln closing' : 'ln';
+      return '<span class="' + cls + '">' + (cls === 'ln' ? fmt(l) : esc(l)) + '</span>';
+    }).join('') + '</div>';
+  }).join('');
+})();
+// ===== 翻頁相簿：加照片只要在 PHOTOS 加一筆 =====
+var PHOTOS = [
+  {img: 'couple-qun-kwa', w: 915, h: 1220, alt: '新郎麟翔與新娘亭儀穿紅金龍鳳褂比 YA 合照', en: 'Together', zh: '龍鳳褂．我們'},
+  {img: 'bride-qun-kwa-skirt', w: 990, h: 1320, alt: '新娘亭儀穿紅金龍鳳褂，拉開裙擺微笑', en: 'Red & Gold', zh: '龍鳳褂．亭儀'},
+  {img: 'bride-qun-kwa-kick', w: 1500, h: 2000, alt: '新娘亭儀穿紅金龍鳳褂，一腳把大紅裙擺高高踢起、開心大笑，腳上還穿著可愛的貓咪襪', en: 'Free Spirit', zh: '龍鳳褂．飛揚'},
+  {img: 'bride-tulle-look-back', w: 816, h: 1088, alt: '新娘亭儀穿粉紫色多層紗禮服回眸', en: 'A Glance Back', zh: '粉紫紗．回眸'},
+  {img: 'bride-tulle-smile', w: 898, h: 1197, alt: '新娘亭儀穿粉紫色多層紗禮服開心大笑', en: 'Pure Joy', zh: '粉紫紗．笑開懷'},
+  {img: 'bride-white-gown-sparkle', w: 915, h: 1220, alt: '新娘亭儀穿滿版亮片長袖白紗，側臉望向遠方', en: 'Grace in White', zh: '白紗．靜好'}
+];
+var COVER = '<div class="pg-cover"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#s-emblem"/></svg><p class="script foil">Our Wedding Album</p><p class="cn">黃麟翔<br>＆<br>吳亭儀</p><p class="dt">2027.03.20</p><p class="hint">往左滑開始翻頁</p></div>';
+var BACK = '<div class="pg-cover"><p class="script foil">Thank You</p><p class="cn" style="font-size:19px;font-weight:600">謝謝你<br>陪我們走到這一天</p><p class="dt">2027.03.20</p></div>';
+function photoPage(p, n){ return '<div class="pg-photo"><div class="pf"><img src="/wedding/img/' + p.img + '-sm.webp" srcset="/wedding/img/' + p.img + '-sm.webp 600w, /wedding/img/' + p.img + '-lg.webp ' + p.w + 'w" sizes="(min-width: 900px) 360px, 76vw" width="' + p.w + '" height="' + p.h + '" alt="' + p.alt + '" loading="lazy" decoding="async" draggable="false"></div><div class="cap"><p class="script">' + p.en + '</p><p class="zh">' + p.zh + '</p></div><span class="no">' + String(n).padStart(2, '0') + '</span></div>'; }
+var PAGES = [{html: COVER, label: '封面'}].concat(PHOTOS.map(function(p, i){ return {html: photoPage(p, i + 1), label: p.zh}; }), [{html: BACK, label: '封底'}]);
+
+var stage = document.getElementById('bookStage'), book = document.getElementById('book');
+var bPrev = document.getElementById('bookPrev'), bNext = document.getElementById('bookNext'), bCount = document.getElementById('bookCount');
+var mqSpread = matchMedia('(min-width: 900px)'), spread = false, sheets = [], cur = 0, maxCur = 0;
+
+function build(keepPage){
+  spread = mqSpread.matches;
+  stage.classList.toggle('spread', spread); stage.classList.toggle('single', !spread);
+  stage.classList.add('no-anim');
+  var pages = PAGES.slice(), pairs = [];
+  if (spread) {
+    // 跨頁模式：每張紙正面＋背面，封底要落在最後一張的背面，頁數不足補空白
+    if (pages.length % 2) pages.splice(pages.length - 1, 0, {html: '<div class="pg-blank"></div>', label: ''});
+    for (var i = 0; i < pages.length; i += 2) pairs.push([pages[i], pages[i + 1]]);
+    maxCur = pairs.length;
+  } else {
+    pages.forEach(function(p){ pairs.push([p, {html: '<div class="pg-blank"></div>'}]); });
+    maxCur = pairs.length - 1;
+  }
+  book.innerHTML = pairs.map(function(pr){ return '<div class="sheet"><div class="face front">' + pr[0].html + '</div><div class="face back">' + pr[1].html + '</div></div>'; }).join('');
+  sheets = [].slice.call(book.children);
+  keepPage = keepPage || 0;
+  cur = Math.min(maxCur, spread ? Math.floor((keepPage + 1) / 2) : keepPage);
+  render(true);
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ stage.classList.remove('no-anim'); }); });
+}
+function render(instant){
+  var n = sheets.length;
+  sheets.forEach(function(s, i){
+    var f = i < cur, was = s.classList.contains('flipped');
+    s.classList.toggle('flipped', f);
+    var z = f ? i + 1 : n - i;
+    if (!instant && was !== f) { s.style.zIndex = n + 2; clearTimeout(s._t); s._t = setTimeout(function(){ s.style.zIndex = z; }, 1000); }
+    else s.style.zIndex = z;
+    s.setAttribute('aria-hidden', 'true');
+  });
+  book.classList.toggle('closed-front', spread && cur === 0);
+  book.classList.toggle('closed-back', spread && cur === maxCur);
+  bPrev.disabled = cur === 0; bNext.disabled = cur === maxCur;
+  var total = PAGES.length;
+  if (spread) bCount.textContent = (cur + 1) + ' / ' + (maxCur + 1);
+  else bCount.textContent = (cur + 1) + ' / ' + total;
+  var lab = spread ? (cur === 0 ? '封面' : cur === maxCur ? '封底' : '第 ' + cur + ' 個跨頁') : PAGES[cur].label;
+  bCount.setAttribute('aria-label', '目前：' + lab + '，' + bCount.textContent);
+}
+function go(d){ var nx = Math.max(0, Math.min(maxCur, cur + d)); if (nx === cur) return; cur = nx; render(false); }
+bPrev.addEventListener('click', function(){ go(-1); });
+bNext.addEventListener('click', function(){ go(1); });
+stage.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight') { go(1); e.preventDefault(); } if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); } });
+var sx = null, sy = 0, moved = false;
+stage.addEventListener('pointerdown', function(e){ sx = e.clientX; sy = e.clientY; moved = false; });
+stage.addEventListener('pointermove', function(e){ if (sx !== null && Math.abs(e.clientX - sx) > 8) moved = true; });
+stage.addEventListener('pointerup', function(e){
+  if (sx === null) return; var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+  if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) { go(dx < 0 ? 1 : -1); return; }
+  if (!moved) { var r = stage.getBoundingClientRect(); go(e.clientX - r.left > r.width / 2 ? 1 : -1); }
+});
+stage.addEventListener('pointercancel', function(){ sx = null; });
+function pageIndexNow(){ return spread ? Math.max(0, cur * 2 - 1) : cur; }
+mqSpread.addEventListener('change', function(){ build(pageIndexNow()); });
+build(0);
+
+// ===== 出席回覆 =====
+var form = document.getElementById('rsvpForm'), done = document.getElementById('rsvpDone');
+var rowGuests = document.getElementById('row-guests'), rowMeal = document.getElementById('row-meal');
+var LABEL = {both: '觀禮＋宴客', ceremony: '只參加觀禮', reception: '只參加宴客', decline: '不克出席'};
+var REL = {groom: '麟翔親友', bride: '亭儀親友', mutual: '共同好友', church: '教會好友'};
+function val(name){ var el = form.querySelector('[name="' + name + '"]:checked'); return el ? el.value : ''; }
+function show(row, on){ if (row.hidden === !on) return; row.hidden = !on; if (on) { row.classList.remove('reveal-row'); void row.offsetWidth; row.classList.add('reveal-row'); } }
+function sync(){ var a = val('attend'); show(rowGuests, a !== 'decline'); show(rowMeal, a === 'both' || a === 'reception'); }
+form.addEventListener('change', function(e){
+  if (e.target.name === 'attend') { sync(); setErr('attend', ''); }
+  if (e.target.name === 'relation') setErr('relation', '');
+  if (e.target.name === 'veg' || e.target.name === 'guests') setErr('veg', '');
+});
+document.getElementById('f-name').addEventListener('input', function(){ setErr('name', ''); });
+function setErr(k, msg){ document.getElementById('err-' + k).textContent = msg; var f = k === 'name' ? document.getElementById('f-name') : k === 'veg' ? document.getElementById('f-veg') : null; if (f) { f.classList.toggle('invalid', !!msg); f.setAttribute('aria-invalid', msg ? 'true' : 'false'); } }
+
+function collect(){
+  var a = val('attend'), going = a !== 'decline', meal = a === 'both' || a === 'reception';
+  return {
+    attend: a, name: form.name.value.trim(), relation: val('relation'),
+    guests: going ? +form.guests.value : 0, phone: going ? form.phone.value.trim() : '',
+    veg: meal ? +form.veg.value : 0, chair: meal ? +form.chair.value : 0,
+    message: form.message.value.trim(), submittedAt: new Date().toISOString()
+  };
+}
+function validate(d){
+  var first = null;
+  if (!d.attend) { setErr('attend', '請先選一個出席方式'); first = first || form.querySelector('[name=attend]'); }
+  if (!d.name) { setErr('name', '請留下你的姓名，我們才知道是你'); first = first || document.getElementById('f-name'); }
+  if (!d.relation) { setErr('relation', '請選一下你是誰的親友'); first = first || form.querySelector('[name=relation]'); }
+  if (d.veg > d.guests && (d.attend === 'both' || d.attend === 'reception')) { setErr('veg', '素食人數不能多於出席人數'); first = first || document.getElementById('f-veg'); }
+  var going = d.attend && d.attend !== 'decline', inR = function(n, a, b){ return n === Math.floor(n) && n >= a && n <= b; };
+  if (d.attend && !first && (!(going ? inR(d.guests, 1, 6) : d.guests === 0) || !inR(d.veg, 0, 4) || !inR(d.chair, 0, 2) || d.name.length > 40 || d.phone.length > 30 || d.message.length > 500)) {
+    setErr('submit', '有欄位的內容超出範圍，請再確認一次'); first = document.getElementById('rsvpSubmit');
+  }
+  if (first) { first.focus({preventScroll: true}); first.closest('fieldset, .f-full, .row').scrollIntoView({block: 'center', behavior: reduce ? 'auto' : 'smooth'}); }
+  return !first;
+}
+
+// 寫進 Supabase 的 wedding_rsvps（只開 anon insert，讀不回來），欄位與 check 對 supabase/sql/2026-11-29_wedding_rsvps.sql
+var RSVP_REST = 'https://gfuqizxzihgydzyqywun.supabase.co/rest/v1/wedding_rsvps';
+var RSVP_KEY = 'sb_publishable_4OkL-CDoS542x8odCTWbtQ_DzKR7dMv';
+var ATTEND_DB = {both: 'both', ceremony: 'ceremony', reception: 'banquet', decline: 'no'};
+function rsvpRow(d){
+  return {
+    attend: ATTEND_DB[d.attend], name: d.name, relation: d.relation ? REL[d.relation] : null,
+    guests: d.guests, phone: d.phone || null, vegetarian: d.veg, child_seats: d.chair, message: d.message || null
+  };
+}
+function submitRsvp(d){
+  var ac = window.AbortController ? new AbortController() : null;
+  var timer = ac ? setTimeout(function(){ ac.abort(); }, 15000) : 0;
+  return fetch(RSVP_REST, {
+    method: 'POST',
+    headers: {apikey: RSVP_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal'},
+    body: JSON.stringify(rsvpRow(d)), signal: ac ? ac.signal : undefined
+  }).then(function(r){ clearTimeout(timer); if (!r.ok) throw new Error('HTTP ' + r.status); return r; },
+          function(e){ clearTimeout(timer); throw e; });
+}
+
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
+function showDone(d){
+  document.getElementById('doneWho').textContent = d.attend === 'decline' ? d.name + '，謝謝你的祝福，我們都收到了。' : d.name + '，期待那天見到你！';
+  var rows = [['出席', LABEL[d.attend]]];
+  if (d.relation) rows.push(['身分', REL[d.relation]]);
+  if (d.attend !== 'decline') rows.push(['人數', d.guests + ' 位']);
+  if (d.attend === 'both' || d.attend === 'reception') { rows.push(['素食', d.veg + ' 位']); rows.push(['兒童座椅', d.chair + ' 張']); }
+  document.getElementById('doneList').innerHTML = rows.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]).replace('＋', '<span class="plus">＋</span>') + '</dd>'; }).join('');
+  var m = document.getElementById('doneMsg'); m.hidden = !d.message; m.textContent = d.message ? '「' + d.message + '」' : '';
+  form.hidden = true; done.hidden = false; done.focus({preventScroll: true});
+  document.getElementById('rsvp').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+}
+var sending = false;
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  if (sending) return;
+  setErr('submit', '');
+  var d = collect(); if (!validate(d)) return;
+  var btn = document.getElementById('rsvpSubmit'); sending = true; btn.disabled = true; btn.textContent = '送出中…';
+  submitRsvp(d).then(function(){ showDone(d); }, function(){ setErr('submit', '送出沒成功，請再按一次；還是不行的話，請直接傳訊息告訴我們'); })
+    .then(function(){ sending = false; btn.disabled = false; btn.textContent = '送出回覆'; });
+});
+document.getElementById('rsvpEdit').addEventListener('click', function(){ done.hidden = true; form.hidden = false; form.querySelector('[name=attend]:checked, [name=attend]').focus(); });
+sync();
+})();
+</script>
+</body>
+</html>
