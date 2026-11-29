@@ -72,22 +72,22 @@
 
 ## 頂尖論文期刊（研究解讀，每篇附原始出處）
 - [頂尖論文期刊：學習與記憶研究白話版](https://skybraining.com/learning.html)：16 篇學習與記憶研究的白話版總覽
-- [考前複習怎麼排？十種讀書方法裡證據最強的兩種](https://skybraining.com/learn-study-strategies.html)：本單元入口文，Dunlosky 2013 年十種讀書方法評比，證據最強的是練習測驗與分散練習
+- [考前複習怎麼排？10 種讀書方法裡證據最強的兩種](https://skybraining.com/learn-study-strategies.html)：本單元入口文，Dunlosky 2013 年 10 種讀書方法評比，證據最強的是練習測驗與分散練習
 - [主動學習比聽講累？哈佛的一項研究發現：學得多，卻覺得學得少](https://skybraining.com/learn-active-learning.html)：2019 年 PNAS 哈佛大學物理系研究，測驗分數與學生自評走向相反
-- [你家孩子查資料後就說「我懂了」？耶魯的一項研究發現，查過容易高估自己](https://skybraining.com/learn-search-illusion.html)：2015 年 Journal of Experimental Psychology: General 耶魯大學九個實驗
+- [你家孩子查資料後就說「我懂了」？耶魯的一項研究發現，查過容易高估自己](https://skybraining.com/learn-search-illusion.html)：2015 年 Journal of Experimental Psychology: General 耶魯大學 9 個實驗
 - [線上課看不進去？哈佛的一項研究：每一小段停下來考自己一次](https://skybraining.com/learn-interpolated-testing.html)：2013 年 PNAS 哈佛大學心理系研究，21 分鐘線上課切四段、每段考一次
 - [一心多用的人，工作記憶差在哪？史丹佛的一項研究](https://skybraining.com/learn-media-multitasking.html)：2016 年 Psychonomic Bulletin & Review，研究發現常一心多用的人工作記憶測驗表現較差，是關聯
 - [你家孩子說「我懂了」？耶魯的一項研究：請他講一遍，才知道懂到哪](https://skybraining.com/learn-explanatory-depth.html)：2002 年 Cognitive Science 耶魯大學 12 個研究，講一遍解釋後自評普遍下降
 - [你家孩子口語表達跟不上？牛津在 193 所小學做的 20 週口語課研究](https://skybraining.com/learn-oral-language-intervention.html)：牛津大學教育系在英國 193 所小學的大規模試驗
 - [同一個字要在不同的書裡遇到：牛津閱讀研究者談你家孩子閱讀量](https://skybraining.com/learn-reading-experience.html)：牛津大學 Kate Nation 談「詞彙遺產」，閱讀量與識字的四份研究回顧
-- [線上思維課對誰有用？史丹佛的研究與三年後的整合分析](https://skybraining.com/learn-mindset-intervention.html)：史丹佛大學研究與 29 篇整合分析，效果集中在原本落後的學生
+- [線上思維課對誰有用？史丹佛的研究與 3 年後的整合分析](https://skybraining.com/learn-mindset-intervention.html)：史丹佛大學研究與 29 篇整合分析，效果集中在原本落後的學生
 - [你家孩子讀完就忘？考前複習先改這一個動作：提取練習](https://skybraining.com/learn-retrieval-practice.html)：提取練習是什麼、美國中學課堂量到什麼、今晚五分鐘怎麼做
-- [位置記憶法有用嗎？記憶宮殿的四十天訓練研究怎麼說](https://skybraining.com/learn-method-of-loci.html)：記憶宮殿四十天訓練研究量到什麼、今晚五個位置怎麼開始
+- [位置記憶法有用嗎？記憶宮殿的 40 天訓練研究怎麼說](https://skybraining.com/learn-method-of-loci.html)：記憶宮殿 40 天訓練研究量到什麼、今晚五個位置怎麼開始
 - [心智圖真的有效嗎？12 篇研究的回顧](https://skybraining.com/learn-mindmap-evidence.html)：2026 年 BMC Medical Education 收錄 12 篇研究的系統性回顧
 - [間隔複習怎麼做？一個紙盒，把遺忘曲線變成你家孩子的複習表](https://skybraining.com/learn-spaced-repetition.html)：萊特納盒七格怎麼運作，與家長今晚能做的四個動作
 - [交錯練習怎麼做？把舊題混進本週數學作業的複習法](https://skybraining.com/learn-interleaving.html)：把舊章節題目混進本週作業，練「這題該用哪一招」的判斷
-- [分散式學習：同樣的總時數，為什麼每天二十分鐘記得比較久](https://skybraining.com/learn-distributed-practice.html)：總時數不變只換排法，附上班族四個動作
-- [假的成長型思維：Dweck 自己指出的三個誇獎陷阱](https://skybraining.com/learn-growth-mindset.html)：Dweck 2016 年指出的三種假的成長型思維，與家長能換掉的四句話
+- [分散式學習：同樣的總時數，為什麼每天 20 分鐘記得比較久](https://skybraining.com/learn-distributed-practice.html)：總時數不變只換排法，附上班族四個動作
+- [假的成長型思維：Dweck 自己指出的 3 個誇獎陷阱](https://skybraining.com/learn-growth-mindset.html)：Dweck 2016 年指出的三種假的成長型思維，與家長能換掉的四句話
 
 ## 免費工具與影音
 - [孩子學習力檢測](https://skybraining.com/quiz.html)：16 題、3 分鐘
