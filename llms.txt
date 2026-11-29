@@ -38,7 +38,7 @@
 ## 心智圖
 - [心智圖完整指南](https://skybraining.com/mindmap.html)：心智圖是什麼、誰發明、五步驟怎麼畫、科學根據與常見問題（主題總頁）
 - [心智圖是什麼？從零開始畫出你的第一張心智圖](https://skybraining.com/article-what-is-mindmap.html)：5 個步驟從中心主題、主幹到分支，畫出第一張心智圖，再用在筆記、作文與複習
-- [心智圖怎麼畫？心智圖教學 5 步驟＋3 個常見錯誤](https://skybraining.com/article-mindmap.html)：中心一詞一圖、拉 3～7 條主幹、用聯想長分支、上色加小圖、闔上課本重畫一次
+- [心智圖怎麼畫？心智圖教學 5 步驟](https://skybraining.com/article-mindmap.html)：中心一詞一圖、拉 3～7 條主幹、用聯想長分支、上色加小圖、闔上課本重畫一次
 - [心智圖怎麼用在作文？破解「看到題目一片空白」](https://skybraining.com/article-mindmap-writing.html)：發散想法、分類主幹、選材、排順序到動筆的 5 步驟
 - [線上 vs 傳統實體：孩子的心智圖課程到底該怎麼選？](https://skybraining.com/article-mindmap-online-vs-offline.html)：從時間、複習、交通、地域、費用、自律、互動 7 個角度比較線上課與實體班
 - [國中數學 3D 心智圖](https://skybraining.com/math-map.html)：7 到 9 年級 36 個單元整理成 6 大主題，看每個單元在學什麼、生活哪裡用得到、跟哪些單元串在一起（依 108 課綱）
