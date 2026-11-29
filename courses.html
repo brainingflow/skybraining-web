@@ -157,10 +157,9 @@
   #brain{scroll-margin-top:72px;}
   .pro-section{scroll-margin-top:60px;}
   /* ===== 入口模式:點進去才顯示課程卡片 ===== */
-  #brain,#pro{display:none;}
-  body.view-brain #brain{display:block;}
+  #pro{display:none;}
   body.view-career #pro{display:block;}
-  body.view-brain .duo,body.view-career .duo{display:none;}
+  body.view-career #brain{display:none;}
   .back-choice{display:inline-flex;align-items:center;gap:6px;font-family:var(--round);font-weight:700;font-size:14px;color:var(--ink-soft);padding:8px 18px;border:1.5px solid var(--hair);border-radius:30px;transition:color .25s,border-color .25s;}
   .back-choice:hover{color:var(--indigo);border-color:var(--indigo);}
   .pro-section .back-choice{color:rgba(255,255,255,.75);border-color:rgba(255,255,255,.28);}
@@ -350,6 +349,30 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ItemList","name":"強腦力 SkyBraining 精品課程","itemListElement":[{"@type":"ListItem","position":1,"url":"https://skybraining.com/course-memory.html","name":"記憶力課程《過目不忘》"},{"@type":"ListItem","position":2,"url":"https://skybraining.com/course-thinking.html","name":"心智圖課程《瘋狂心智圖》"},{"@type":"ListItem","position":3,"url":"https://skybraining.com/course-strong-thinking.html","name":"強化思維初階班（線上）"},{"@type":"ListItem","position":4,"url":"https://skybraining.com/course-bundle.html","name":"強腦力大補包"}]}
 </script>
+<style id="rw1130">
+/* 2026-11-30 買家視角短句改寫 */
+.pick{max-width:560px;margin:22px auto 6px;background:#fff;border:1px solid rgba(20,22,49,.09);border-radius:20px;padding:20px 22px 18px;box-shadow:0 4px 14px rgba(20,22,49,.05);}
+.pick-h{font-family:var(--round);font-weight:800;font-size:18px;color:var(--indigo);margin-bottom:10px;}
+.pick-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;}
+.pick-list li{display:flex;gap:12px;align-items:baseline;font-size:15.5px;line-height:1.55;}
+.pick-list .pk{flex:none;min-width:5.6em;font-weight:700;color:var(--ink-soft);}
+.pick-list .pk::after{content:" →";color:var(--orange);}
+.pick-list a{color:var(--indigo);font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+.pick-list b{white-space:nowrap;color:var(--indigo);}
+.pick-go{display:block;text-align:center;margin-top:16px;font-family:var(--round);font-weight:800;font-size:16px;color:var(--indigo);background:linear-gradient(120deg,var(--amber),var(--orange));padding:14px 20px;border-radius:40px;box-shadow:0 10px 24px rgba(255,138,61,.3);}
+.pick-note{text-align:center;margin-top:8px;font-size:13px;color:var(--ink-soft);}
+.more{max-width:720px;margin:8px auto 0;background:#fff;border:1px solid rgba(20,22,49,.09);border-radius:18px;}
+.more summary{cursor:pointer;list-style:none;padding:16px 20px;font-family:var(--round);font-weight:700;font-size:16px;color:var(--indigo);display:flex;justify-content:space-between;gap:12px;}
+.more summary::-webkit-details-marker{display:none;}
+.more summary::after{content:"＋";color:var(--orange);}
+.more[open] summary::after{content:"－";}
+.more-in{padding:0 20px 18px;color:var(--ink-soft);font-size:15px;line-height:1.75;}
+.more-in h3{font-family:var(--round);font-size:17px;color:var(--indigo);margin-bottom:6px;}
+.more-in ul{margin:8px 0 8px 1.2em;}
+.career-line{text-align:center;margin:22px 0 10px;font-size:14.5px;color:var(--ink-soft);}
+.career-line a{color:var(--indigo);font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+@media(max-width:600px){.pick{padding:18px 16px 16px;}.pick-list li{font-size:15px;gap:8px;flex-wrap:wrap;}.pick-list .pk{min-width:0;}}
+</style>
 </head>
 <body>
 <nav>
@@ -374,52 +397,45 @@
 
 <div class="top-h1"><h1>強腦力課程總覽：記憶力、心智圖、全腦開發</h1></div>
 
-<!-- ===== 左右分屏：強腦力 vs 就業力 ===== -->
-<section class="duo">
-  <a class="side side-brain" href="#brain" aria-label="探索強腦力課程">
-    <div class="side-in">
-      <div class="s-eyebrow">Brain Power</div>
-      <h2 class="s-title">強腦力<span class="s-bar">｜</span>記得住、用得上的學習力</h2>
-      <p class="s-intro">源自世界腦力冠軍記憶大師的學習力系統——用大腦本來就擅長的方式，把「怎麼學」一次教會你。</p>
-      <ul class="s-points">
-                <li>圖像記憶 × 聯想思考 × 思維模板，記得快、想得廣</li>
-        <li>適合 10 歲以上到 35 歲——學生背得快、大人做得快</li>
-        <li>很吵的街頭、3 分鐘，路人當場記住一串難單字</li>
-      </ul>
-      <span class="s-cta">進入強腦力課程 →</span>
-    </div>
-  </a>
-  <a class="side side-career" href="pro.html" aria-label="探索就業力課程">
-    <div class="side-in">
-      <div class="s-eyebrow">Career Skills</div>
-      <h2 class="s-title">就業力<span class="s-bar">｜</span>實戰技能精品課</h2>
-      <p class="s-intro">業界高手親自帶的實戰課程——把業界高手每天在用的真本事，變成你能複製的技能。</p>
-      <ul class="s-points">
-        <li>業界高手實戰分享</li>
-            <li>上工就用得上的技術</li>
-            <li>實戰課程・拒絕紙上談兵</li>
-      </ul>
-      <span class="s-cta">進入就業力課程 →</span>
-    </div>
-  </a>
-</section>
-
 <div class="wrap" id="brain">
-  <div style="padding-top:26px;"><a class="back-choice" href="#">← 回到課程選擇</a></div>
   <div class="head">
-    <div class="eyebrow">Brain Power</div>
+    <div class="eyebrow">免費先試・線上課買斷永久觀看</div>
     <h2>學習力課程：教孩子抓重點、快速記憶、有效複習</h2>
-    <p>不教科目進度，教孩子「怎麼讀」。從免費體驗到完整課程，買斷、永久觀看，選一門開始：<a href="course-memory.html">記憶力課程《過目不忘》</a>、<a href="course-thinking.html">心智圖課程《瘋狂心智圖》</a>。</p>
+    <p>不教科目進度，教你家孩子「怎麼讀」。</p>
+  </div>
+  <div class="pick">
+    <div class="pick-h">怎麼選？看你卡在哪</div>
+    <ol class="pick-list">
+      <li><span class="pk">先試試</span><a href="lp.html?p=free-course" data-cta="免費「10 倍聯想力」">免費「10 倍聯想力」</a></li>
+      <li><span class="pk">想背得快</span><span><a href="course-memory.html" data-cta="記憶力課程《過目不忘》">記憶力課程《過目不忘》</a> <b data-price="super-memory">NT$4,200</b></span></li>
+      <li><span class="pk">想抓重點</span><span><a href="course-thinking.html" data-cta="心智圖課程《瘋狂心智圖》">心智圖課程《瘋狂心智圖》</a> <b data-price="super-thinking">NT$7,800</b></span></li>
+    </ol>
+    <a class="pick-go" href="lp.html?p=free-course" data-cta="免費上一堂 10 倍聯想力">免費上一堂 10 倍聯想力 →</a>
+    <p class="pick-note">免費・登入就能看・30 分鐘</p>
   </div>
   <div class="grid" id="grid">
     <div class="state"><div class="spin"></div>載入課程中…</div>
   </div>
+  <details class="more">
+    <summary>強腦力課程怎麼教？</summary>
+    <div class="more-in">
+      <h3>強腦力｜記得住、用得上的學習力</h3>
+      <p>源自世界腦力冠軍記憶大師的學習力系統——用大腦本來就擅長的方式，把「怎麼學」一次教會你。</p>
+      <ul>
+        <li>圖像記憶 × 聯想思考 × 思維模板，記得快、想得廣</li>
+        <li>適合 10 歲以上到 35 歲——學生背得快、大人做得快</li>
+        <li>很吵的街頭、3 分鐘，路人當場記住一串難單字</li>
+      </ul>
+      <p>從免費體驗到完整課程，買斷、永久觀看，選一門開始。</p>
+    </div>
+  </details>
+  <p class="career-line">找職場實戰技能？<a href="pro.html" data-cta="就業力實戰課程">就業力實戰課程 →</a></p>
 </div>
 
 <!-- ===== 專業課程 ===== -->
 <section id="pro" class="pro-section">
     <div class="wrap">
-      <div><a class="back-choice" href="#">← 回到課程選擇</a></div>
+      <div><a class="back-choice" href="#brain">← 回強腦力課程</a></div>
       <div class="pm-wrap"><button class="pm-btn prev" id="pmPrev" type="button" aria-label="上一張">‹</button><button class="pm-btn next" id="pmNext" type="button" aria-label="下一張">›</button><div class="pm" id="pmScroll" aria-label="就業力課程橫幅"><div class="pm-track" id="pmTrack">
 <a href="course-pro-sales.html"><img src="img-pro-sales-935.jpg" alt="百億成交技術" decoding="async"></a>
 <a href="course-pro-style.html"><img src="img-pro-style-935.jpg" alt="整體造型設計" decoding="async"></a>
@@ -513,6 +529,15 @@
   const COVER = { 'free-warmup':'cover-free.webp', 'mindmap-free':'skybraining-mindmap-free-course-cover.webp', 'super-memory':'cover-course-memory.webp', 'super-thinking':'cover-course-thinking.webp', 'strong-thinking-basic':'cover-course-strong-thinking.webp', 'onsite-basic':'cover-course-onsite-basic.webp', 'onsite-advanced':'cover-course-onsite-advanced.webp', 'bundle-all':'cover-course-bundle.webp' };
   const HIDE_BUNDLE = false;
   const ACCENTS = ['amber','teal','violet','indigo','free','rose','gold','grape','crimson','plum','techblue'];
+  // 資料庫的副標與說明是長版（含舊名 Super Memory／Super Thinking），總覽頁只顯示短版；改資料庫前以這裡為準
+  const SHORT = {
+    'mindmap-free':{ desc:'心智圖六大規則、五個步驟，登入就能看。' },
+    'free-warmup':{ desc:'登入就能看一整堂，先試方法再決定。', go:'免費上這堂 →' },
+    'super-memory':{ sub:'', desc:'圖像記憶＋記憶宮殿，單字、課文、公式記得快。', go:'看《過目不忘》→' },
+    'super-thinking':{ sub:'', desc:'聯想訓練＋思考模板，從被動接收變主動思考。', go:'看《瘋狂心智圖》→' },
+    'strong-thinking-basic':{ desc:'從想像力、記憶力，一路練到實戰思維。' },
+    'bundle-all':{ sub:'', desc:'初階＋進階＋線上課，再加個人培訓 2 小時。' }
+  };
 
   (async ()=>{
     let { data:courses, error } = await supabase.from('courses')
@@ -528,6 +553,7 @@
     const brainList  = courses.filter(x=>x.category!=='career' && !/^live-/.test(x.id) && !ONSITE.includes(x.id) && !(HIDE_BUNDLE && x.id==='bundle-all'));  // live-* 是 FB 廣告專用場次，只從廣告頁進來，不放公開課程列表；ONSITE 老闆 2026-10-05 要求不放列表，詳細頁與結帳照常
     const careerList = courses.filter(x=>x.category==='career');
     grid.innerHTML = brainList.map(card).join('');
+    document.querySelectorAll('[data-price]').forEach(el=>{ const c=courses.find(x=>x.id===el.dataset.price); if(c && c.price) el.textContent='NT$'+Number(c.price).toLocaleString(); });
     const pg = document.getElementById('proGrid');
     if(pg && careerList.length) pg.innerHTML = careerList.map(careerCard).join('');
   })();
@@ -540,12 +566,14 @@
     const isBundle = id==='bundle-all';
     const badge = isFree ? '免費體驗' : isBundle ? '超值全套' : '線上課';
     const priceSub = isFree ? '登入就能看' : (isOnsite||isBundle) ? '報名・名額有限' : '買斷・永久觀看';
-    const noteHtml = c.note ? `<div class="bnote">${c.note}</div>` : '';
+    const sh = SHORT[id] || {};
+    const note = c.note ? String(c.note).replace('無效退費保證','無效退費') : '';
+    const noteHtml = note ? `<div class="bnote">${note}</div>` : '';
     const priceHtml = isFree
       ? `<div class="bprice free">免費<small>${priceSub}</small></div>`
       : `<div class="bprice">NT$${Number(c.price).toLocaleString()}<small>${priceSub}</small></div>`;
     const href = isFree ? (c.intro_url || 'login.html') : (c.intro_url || INTRO[id] || '');
-    const go = isFree ? (c.intro_url ? '免費領取 →' : '免費開通 →') : '了解課程 →';
+    const go = sh.go || (isFree ? (c.intro_url ? '免費領取 →' : '免費開通 →') : '看課程內容 →');
     const cover = COVER[id];
     const head = cover
       ? `<div class="bimg"><img src="${cover}" width="1600" height="840" alt="${c.name||''}" loading="lazy" decoding="async"><span class="bbadge">${badge}</span></div>`
@@ -554,13 +582,13 @@
       ${head}
       <div class="bbody">
         ${cover ? `<div class="bcn">${c.name||''}</div>` : ''}
-        <div class="btitle">${c.subtitle||''}</div>
-        <div class="bdesc">${c.description||''}</div>
+        <div class="btitle">${'sub' in sh ? sh.sub : (c.subtitle||'')}</div>
+        <div class="bdesc">${sh.desc || c.description||''}</div>
         ${noteHtml}
         <div class="bfoot">${priceHtml}<span class="bgo">${go}</span></div>
       </div>`;
     return href
-      ? `<a class="course" href="${href}">${inner}</a>`
+      ? `<a class="course" href="${href}" data-cta="${go.replace(/\s*→$/,'')}">${inner}</a>`
       : `<div class="course">${inner}</div>`;
   }
 
@@ -665,7 +693,10 @@
   var hovering=false;
   btn.addEventListener('mouseenter',function(){hovering=true;});
   btn.addEventListener('mouseleave',function(){hovering=false;});
-  function say(){ i=(i+1)%msgs.length; b.innerHTML='<span class="nb-name">燈寶</span>'+msgs[i]; b.classList.add('show'); clearTimeout(t); t=setTimeout(function(){b.classList.remove('show');},7000); }
+  // 主按鈕（data-cta）不能被燈寶或對話泡泡蓋住
+  function ctaHit(r){ var L=document.querySelectorAll('[data-cta]'); for(var k=0;k<L.length;k++){ var c=L[k].getBoundingClientRect(); if(c.width&&c.bottom>0&&c.top<H()&&r.left<c.right+8&&r.right>c.left-8&&r.top<c.bottom+8&&r.bottom>c.top-8) return true; } return false; }
+  window.addEventListener('scroll',function(){ if(b.classList.contains('show')&&ctaHit(b.getBoundingClientRect())) b.classList.remove('show'); },{passive:true});
+  function say(){ i=(i+1)%msgs.length; b.innerHTML='<span class="nb-name">燈寶</span>'+msgs[i]; if(ctaHit(b.getBoundingClientRect())||ctaHit(box.getBoundingClientRect())){ b.classList.remove('show'); return; } b.classList.add('show'); clearTimeout(t); t=setTimeout(function(){b.classList.remove('show');},7000); }
   btn.addEventListener('click',say);
   // ── 位置 & 飛行 ──
   var W=function(){return window.innerWidth;}, H=function(){return window.innerHeight;};
@@ -688,8 +719,9 @@
     if(window.__nbDrag || hovering || b.classList.contains('show')) return;   // 說話或被摸摸時不飛
     if(document.hidden) return;
     var m=16, bw=90, bh=110;
-    var x = m + Math.random()*Math.max(1, W()-bw-m*2);
-    var y = 150 + Math.random()*Math.max(1, H()-bh-150-m);
+    var x, y, n=0;
+    do { x = m + Math.random()*Math.max(1, W()-bw-m*2); y = 150 + Math.random()*Math.max(1, H()-bh-150-m); n++; }
+    while(n<15 && (function(){ var ox=curX, oy=curY; place(x,y); var hit=ctaHit({left:curX,top:curY,right:curX+bw,bottom:curY+bh}); curX=ox; curY=oy; return hit; })());
     box.classList.toggle('face-left', x < curX);
     box.classList.add('flying');
     place(x,y);
@@ -755,7 +787,6 @@
     if(el.classList.contains("free-spot"))return true;
     el.classList.add("free-spot");
     var n2=el.querySelector(".bcn");if(n2){n2.textContent="免費體驗 10 倍聯想力"}
-    var d=el.querySelector(".bdesc");if(d)d.textContent="免費課程，登入後立即可看。先體驗強腦力的方法，喜歡再上完整課程。";
     return true;
   }
   if(!patch()){var mo=new MutationObserver(function(){if(patch())mo.disconnect()});mo.observe(g,{childList:true,subtree:true})}
@@ -899,5 +930,8 @@
 })();
 </script>
 <!-- SB-ANN:END -->
+<script id="cta1130">
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('[data-cta]'):null;if(!a||typeof window.gtag!=='function')return;try{gtag('event','cta_click',{page:'courses.html',cta:a.getAttribute('data-cta')});}catch(err){}});
+</script>
 </body>
 </html>
