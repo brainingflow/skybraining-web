@@ -183,6 +183,7 @@
   .voice{padding:0 0 clamp(40px,6vw,60px);}
   .voice h2{font-weight:800;font-size:clamp(24px,3.6vw,38px);text-align:center;color:var(--indigo);margin-bottom:24px;}
   .voice-grid{max-width:820px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+  .voice-grid>.vcard:only-child{grid-column:1/-1;max-width:560px;width:100%;justify-self:center;}
   @media(max-width:860px){.voice-grid{grid-template-columns:1fr;}}
   .vcard{position:relative;background:#fff;border:1px solid var(--hair);border-radius:18px;padding:24px 22px;box-shadow:var(--sh-sm);}
   .vq{position:absolute;top:14px;right:20px;font-family:var(--round);font-weight:800;font-size:44px;line-height:1;color:var(--paper-2);}
@@ -520,7 +521,6 @@
     <h2 class="reveal">聽聽學員怎麼說</h2>
     <div class="voice-grid">
       <div class="vcard reveal"><span class="vq" aria-hidden="true">”</span><p>每天通勤 40 分鐘用來在腦中走一遍記憶宮殿，零碎時間全變成複習時間。</p><div class="vwho"><span class="vname">楊子霆</span><span class="vrole">17歲・高三學生</span></div></div>
-      <div class="vcard reveal"><span class="vq" aria-hidden="true">”</span><p>單字量從 2000 卡了一年，三個月拉到 5000，英文段考第一次上 90。</p><div class="vwho"><span class="vname">Kevin Liu</span><span class="vrole">17歲・高二學生</span></div></div>
     </div>
   </div>
 </section>
