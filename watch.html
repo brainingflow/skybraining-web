@@ -125,6 +125,8 @@
   .btn-ghost{background:var(--paper-2);color:var(--indigo);}
   .btn-line{background:var(--line-brand);color:#fff;}
   .back-dash{display:inline-block;margin-top:8px;padding-bottom:60px;font-size:14px;color:var(--ink-soft);}
+  .next-step{margin-top:18px;padding:22px 20px;background:#fff;border:1px solid var(--hair);border-radius:18px;box-shadow:var(--shadow-sm);text-align:center;}
+  .next-step .ns-h{font-family:var(--round);font-weight:700;font-size:16px;color:var(--indigo);margin-bottom:14px;}
 
   /* ── 社群追蹤按鈕（頁尾）── */
   .sb-social{width:100%;flex-basis:100%;max-width:1180px;margin:0 auto 26px;padding:0 22px 22px;box-sizing:border-box;border-bottom:1px solid rgba(140,140,155,.28);text-align:center;}
@@ -255,6 +257,15 @@
       || (courseId==='super-memory' ? 'course-memory.html'
         : courseId==='super-thinking' ? 'course-thinking.html'
         : 'courses.html#brain');
+    // 只給《10 倍聯想力》：看完要有下一步，導《過目不忘》與 LINE；心智圖免費課的下一步在簡報裡
+    const nextStep = courseId==='free-warmup' ? `
+      <div class="next-step">
+        <p class="ns-h">30 分鐘你已經會一招了。接下來，把整套強腦力記憶法學完。</p>
+        <div class="btns">
+          <a class="btn btn-buy amber" href="course-memory.html">看《過目不忘》完整課程 →</a>
+          <a class="btn btn-line" href="https://lin.ee/9EGO8IT" target="_blank" rel="noopener">加 LINE 問 Sky 老師</a>
+        </div>
+      </div>` : '';
 
     // v2 章節格式：episodes = { v:2, chapters:[{title,lessons:[{title,vimeo_id,ratio,preview,duration}]}] }
     const chapters = (course.episodes && !Array.isArray(course.episodes)
@@ -294,6 +305,7 @@
             <div class="video-frame" id="player"></div>
             <div class="now-playing" id="nowPlaying"></div>
             ${note}
+            ${mode==='full' ? nextStep : ''}
           </div>
           <aside class="ep-list">${listHtml}</aside>
         </div>
@@ -314,6 +326,19 @@
       if(items.length){ setPlayer(items[0], document.querySelector('.ep[data-idx]')); }
       else { $('player').innerHTML = phHtml('單元都排好了，影片上線就會自動出現。'); }
     };
+
+    // free-warmup 是單一影片課，進不了下面「免費 HTML 簡報課」的自動開通，在這裡比照同一條寫入：登入就開通，開通失敗也照樣能看
+    const WARM_FREE = courseId==='free-warmup' && (course.price||0)===0;
+    if(WARM_FREE){
+      freeNote = '✅ 這堂免費課已放進我的課程，隨時可以回來看';
+      if(!owned){
+        const { error } = LOCAL_PREVIEW ? { error:null } : await supabase.from('enrollments')
+          .insert({ user_id: session.user.id, course_id: courseId, source: 'free' });
+        if(error && !/duplicate|unique|conflict/i.test(error.message)) freeNote = '🎁 這堂是免費課，登入就能看。';
+        owned = true;
+      }
+    }
+    const ownedNote = WARM_FREE ? freeNote : '✅ 你已開通本課程，買斷永久觀看，隨時都能回來複習。';
 
     if(owned){
       const eps = Array.isArray(course.episodes) ? course.episodes : [];
@@ -350,7 +375,8 @@
             <div class="player-col">
               <div class="video-frame" id="player"></div>
               <div class="now-playing" id="nowPlaying"></div>
-              <div class="owned-note">✅ 你已開通本課程，買斷永久觀看，隨時都能回來複習。</div>
+              <div class="owned-note">${ownedNote}</div>
+              ${nextStep}
             </div>
             <aside class="ep-list">${listHtml}</aside>
           </div>
@@ -373,7 +399,8 @@
         $('content').innerHTML = `
           ${headHtml}
           <div class="video-frame${v916}">${vimeo ? iframeHtml(vimeo) : phHtml('此課程尚未設定影片。之後把 Vimeo 連結補上就會自動播放。')}</div>
-          <div class="owned-note">✅ 你已開通本課程，買斷永久觀看，隨時都能回來複習。</div>
+          <div class="owned-note">${ownedNote}</div>
+          ${nextStep}
           <a class="back-dash" href="member.html">← 回我的課程</a>`;
       }
     }else if((course.price||0)===0 && hasHtml && chapters){

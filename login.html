@@ -184,6 +184,7 @@
   const $ = (id)=>document.getElementById(id);
   const msg = $('msg');
   if(/[?&]course=mindmap-free(&|$)/.test(AFTER_LOGIN)){ $('ctx').hidden=false; $('btnGoogle').classList.add('g-main'); }
+  else if(/[?&]course=free-warmup(&|$)/.test(AFTER_LOGIN)){ $('ctx').innerHTML='<span>登入就能馬上開始</span><span>免費課《10 倍聯想力》</span>'; $('ctx').hidden=false; }
   const abs = (p)=> new URL(p, location.href).href;   // 轉成絕對網址供 OAuth 導回
   function show(text,type){ msg.textContent=text; msg.className='msg show '+type; }
   function clearMsg(){ msg.className='msg'; }
