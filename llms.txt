@@ -2,7 +2,7 @@
 
 > 強腦力 SkyBraining（又稱 SKY強腦力、強腦力）教你「怎麼學」而不是「一直背」：由 Sky 老師用圖像記憶、記憶宮殿、心智圖、聯想力與間隔複習，帶 10 歲以上到 35 歲的學習者（國小中年級以上的孩子與家長、國高中生、大學生與上班族）練記憶力、專注力與學習力。高雄有實體班，線上課全台都能上。
 
-- 最後更新：2026-11-01
+- 最後更新：2026-11-16
 - 核心句：其實你不是記性差，只是沒學過記憶的方法。
 - 品牌口號：學會強腦力 記憶超省力
 - 全文版（課程頁與文章的純文字全文）：https://skybraining.com/llms-full.txt
@@ -17,7 +17,7 @@
 
 ## 課程與價格
 - [記憶力課程《過目不忘》](https://skybraining.com/course-memory.html)：線上課，圖像記憶與記憶宮殿，NT$4,200，買斷、永久觀看
-- [心智圖課程《瘋狂心智圖》](https://skybraining.com/course-thinking.html)：心智圖線上課程，心智圖教學、聯想訓練、思考模板，NT$7,800，買斷、永久觀看
+- [心智圖課程《瘋狂心智圖》](https://skybraining.com/course-thinking.html)：心智圖線上課程。Sky 老師帶你從聯想力練起，學拆解、串連兩套思考模板，把一課整理成一張圖，用在作文、報告和解題；10 歲以上到 35 歲，NT$7,800，買斷、永久觀看，全台在家都能上
 - [強化思維初階班（線上版）](https://skybraining.com/course-strong-thinking.html)：實體初階班的線上版，NT$12,600
 - [高雄實體初階班：記憶力與全腦開發](https://skybraining.com/course-onsite-basic.html)：高雄小班，NT$26,800
 - [高雄實體進階班：心智圖與思維訓練](https://skybraining.com/course-onsite-advanced.html)：高雄小班，NT$26,800
@@ -38,7 +38,7 @@
 ## 心智圖
 - [心智圖完整指南](https://skybraining.com/mindmap.html)：心智圖是什麼、誰發明、五步驟怎麼畫、科學根據與常見問題（主題總頁）
 - [心智圖是什麼？從零開始畫出你的第一張心智圖](https://skybraining.com/article-what-is-mindmap.html)：5 個步驟從中心主題、主幹到分支，畫出第一張心智圖，再用在筆記、作文與複習
-- [心智圖怎麼畫？5 步驟畫出「會幫你讀書」的心智圖](https://skybraining.com/article-mindmap.html)：5 個步驟畫出能幫你記住、想通的心智圖，避開 3 個常見錯誤
+- [心智圖怎麼畫？心智圖教學 5 步驟＋3 個常見錯誤](https://skybraining.com/article-mindmap.html)：中心一詞一圖、拉 3～7 條主幹、用聯想長分支、上色加小圖、闔上課本重畫一次
 - [心智圖怎麼用在作文？破解「看到題目一片空白」](https://skybraining.com/article-mindmap-writing.html)：發散想法、分類主幹、選材、排順序到動筆的 5 步驟
 - [線上 vs 傳統實體：孩子的心智圖課程到底該怎麼選？](https://skybraining.com/article-mindmap-online-vs-offline.html)：從時間、複習、交通、地域、費用、自律、互動 7 個角度比較線上課與實體班
 - [國中數學 3D 心智圖](https://skybraining.com/math-map.html)：7 到 9 年級 36 個單元整理成 6 大主題，看每個單元在學什麼、生活哪裡用得到、跟哪些單元串在一起（依 108 課綱）
