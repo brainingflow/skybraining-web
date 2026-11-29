@@ -39,7 +39,7 @@
 - [心智圖完整指南](https://skybraining.com/mindmap.html)：心智圖是什麼、誰發明、五步驟怎麼畫、科學根據與常見問題（主題總頁）
 - [心智圖是什麼？從零開始畫出你的第一張心智圖](https://skybraining.com/article-what-is-mindmap.html)：5 個步驟從中心主題、主幹到分支，畫出第一張心智圖，再用在筆記、作文與複習
 - [心智圖怎麼畫？心智圖教學 5 步驟](https://skybraining.com/article-mindmap.html)：中心一詞一圖、拉 3～7 條主幹、用聯想長分支、上色加小圖、闔上課本重畫一次
-- [心智圖怎麼用在作文？破解「看到題目一片空白」](https://skybraining.com/article-mindmap-writing.html)：發散想法、分類主幹、選材、排順序到動筆的 5 步驟
+- [作文心智圖怎麼畫？5 步驟，看到題目不再一片空白](https://skybraining.com/article-mindmap-writing.html)：發散想法、分類主幹、選材、排順序到動筆的 5 步驟，附記敘文、說明文、抒情文 3 種主幹分法範例
 - [線上 vs 傳統實體：孩子的心智圖課程到底該怎麼選？](https://skybraining.com/article-mindmap-online-vs-offline.html)：從時間、複習、交通、地域、費用、自律、互動 7 個角度比較線上課與實體班
 - [國中數學 3D 心智圖](https://skybraining.com/math-map.html)：7 到 9 年級 36 個單元整理成 6 大主題，看每個單元在學什麼、生活哪裡用得到、跟哪些單元串在一起（依 108 課綱）
 - [聖經心智圖](https://skybraining.com/bible-mindmap.html)：舊約 39 卷、新約 27 卷每卷一張心智圖與故事摘要，106 位人物生平心智圖，139 件對照經文並排各卷出處，123 處地名一覽
@@ -52,21 +52,21 @@
 - [門得列夫的紙牌：先把全部攤開，答案才會浮出來](https://skybraining.com/article-master-mendeleev.html)：1869 年用元素卡片排出週期表，攤開再分類的筆記整理法
 - [全球資訊網的起點，是一張泡泡加箭頭的手繪圖](https://skybraining.com/article-master-berners-lee.html)：1989 年柏納李提案裡的手繪關係圖，與用在心智圖上的連線動作
 - [迪士尼把整部電影掛上牆：分鏡板的誕生](https://skybraining.com/article-master-disney.html)：1930 年代迪士尼工作室的分鏡板，一眼看完整課重點的讀書用法
-- [石川馨的魚骨圖：把「為什麼」一路拆到底](https://skybraining.com/article-master-ishikawa.html)：1943 年石川馨的因果魚骨圖，一層層追出問題原因
+- [魚骨圖怎麼畫？石川馨的魚骨圖，把「為什麼」拆到底](https://skybraining.com/article-master-ishikawa.html)：石川馨推廣的魚骨圖（石川圖）是什麼、4 步驟畫法、和心智圖差在哪，拿來拆「這科讀不好」
 - [愛因斯坦說，他思考的時候幾乎不用文字](https://skybraining.com/article-master-einstein.html)：阿達瑪問卷裡愛因斯坦描述的畫面式思考
 - [特斯拉的腦內工廠：機器在腦中就先跑過一遍](https://skybraining.com/article-master-tesla.html)：特斯拉自述的心像力，與睡前 3 分鐘心像複習
 
 ## 記憶與學習方法文章
-- [記憶學是什麼？大腦記憶原理三階段，怎麼記得牢](https://skybraining.com/memory-science.html)：編碼、儲存、提取三階段，記憶有哪幾種（感官、短期、長期記憶），記憶學、記憶術、記憶法、心智圖差在哪（記憶主題總頁）
-- [記憶方法有哪些？你今晚就能陪孩子試的 7 種方法](https://skybraining.com/article-memory-methods.html)：圖像記憶、記憶宮殿、聯想、考自己、間隔複習、分散學習、心智圖，每種附研究出處與 3 個步驟
-- [記憶宮殿是什麼、怎麼用？宮殿記憶法 5 步驟](https://skybraining.com/article-memory-palace.html)：記憶宮殿（宮殿記憶法、位置記憶法）是什麼、5 個實作步驟、有用嗎（腦造影與 40 天訓練研究）、3 分鐘蓋第一座記憶宮殿
-- [圖像記憶法是什麼？為什麼記畫面比記文字省力](https://skybraining.com/article-image-memory.html)：圖像記憶法和照相式記憶的差別、圖像記憶理論（雙碼理論、圖優效應、2,560 張照片實驗）、4 步驟與英文單字、國字、歷史年代例子
-- [遺忘曲線？一招學會：過目不忘](https://skybraining.com/article-forgetting-curve.html)：艾賓浩斯遺忘曲線是什麼、2015 年重做實驗的數字、5 次回想的複習時間表與背單字示範，這一招就是《過目不忘》複習單元的做法
-- [考前複習方法：怎麼安排讀書計畫才記得住](https://skybraining.com/article-exam-prep.html)：用間隔複習排一週複習表，搭配主動回想
-- [如何提升孩子記憶力？6 個在家就能做的方法](https://skybraining.com/article-improve-child-memory.html)：睡眠、圖像化、間隔複習、主動回想、運動與方法教學
-- [背英文單字的方法：單字老是背不起來，問題出在哪？](https://skybraining.com/article-memorize-english-vocabulary.html)：關鍵字諧音法、圖像記憶、間隔複習、造句情境與主動回想 5 個方法
-- [小孩不專心怎麼辦？6 個練出專注力的方法](https://skybraining.com/article-focus.html)：你家孩子寫功課坐不住？環境、番茄鐘、拆任務等 6 個在家就能試的學習習慣做法
-- [國小背課文技巧：孩子背不起來，先改這 2 件事](https://skybraining.com/article-memorize-textbook.html)：唸出聲與讀完考自己，附國小到國中的分齡做法
+- [記憶學是什麼？大腦記憶原理三階段，怎麼記得牢](https://skybraining.com/memory-science.html)：編碼、儲存、提取三階段，記憶有哪幾種（感官、短期、長期記憶），記憶學、記憶術、記憶法、心智圖差在哪、海馬迴跟記憶的關係（記憶主題總頁）
+- [記憶法有哪些？7 種記憶方法，你今晚就能陪孩子試](https://skybraining.com/article-memory-methods.html)：圖像記憶、記憶宮殿、聯想、考自己、間隔複習、分散學習、心智圖，每種附研究出處與 3 個步驟，以及快速記憶法怎麼選
+- [記憶宮殿是什麼、怎麼用？宮殿記憶法 5 步驟](https://skybraining.com/article-memory-palace.html)：記憶宮殿（宮殿記憶法、位置記憶法）是什麼、5 個實作步驟、有用嗎（腦造影與 40 天訓練研究）、3 分鐘蓋第一座記憶宮殿、7 天記憶宮殿訓練表
+- [圖像記憶法是什麼？為什麼記畫面比記文字省力](https://skybraining.com/article-image-memory.html)：圖像記憶法和照相式記憶的差別、圖像記憶理論（雙碼理論、圖優效應、2,560 張照片實驗）、4 步驟與英文單字、國字、歷史年代例子、適合背什麼
+- [遺忘曲線？一招學會：過目不忘](https://skybraining.com/article-forgetting-curve.html)：艾賓浩斯遺忘曲線是什麼、2015 年重做實驗的數字、5 次回想的複習時間表與背單字示範、段考前 14 天排法、網路上「忘了 42%、66%」的由來，這一招就是《過目不忘》複習單元的做法
+- [段考怎麼準備？考前複習方法＋讀書計畫表](https://skybraining.com/article-exam-prep.html)：段考、期中考、期末考前用間隔複習排複習表，搭配主動回想，附考前一週每天 1 小時排法
+- [如何提升孩子記憶力？小孩記憶力不好，先做這 6 件事](https://skybraining.com/article-improve-child-memory.html)：睡眠、圖像化、間隔複習、主動回想、運動與方法教學，附每天 10 分鐘的一週記憶力訓練表
+- [背單字方法：單字背不起來？5 個背單字小技巧](https://skybraining.com/article-memorize-english-vocabulary.html)：關鍵字諧音法、圖像記憶、間隔複習、造句情境與主動回想 5 個方法，附國中會考課綱 2,000 單字每天 15 個的排法
+- [小孩不專心怎麼辦？專注力訓練 6 個方法，在家就能練](https://skybraining.com/article-focus.html)：你家孩子寫功課坐不住？環境、番茄鐘、拆任務等 6 個在家就能試的學習習慣做法，附 3 個在家玩的專注力小遊戲
+- [背書背不起來怎麼辦？國小背課文技巧，先改這 2 件事](https://skybraining.com/article-memorize-textbook.html)：唸出聲與讀完考自己，附國小到國中的分齡做法，以及背不起來的 3 種卡住與對應方法
 - [國中背書方法：同一本課本，六個班只差一件事](https://skybraining.com/article-junior-high-study-method.html)：課堂小考與重讀的比較、在家五個動作
 - [國小記憶力訓練方法：75 篇兒童實驗找出的三種做法](https://skybraining.com/article-elementary-memory-training.html)：分開幾天學、闔上書考自己、記的時候多開幾條路
 
