@@ -57,11 +57,11 @@
 - [特斯拉的腦內工廠：機器在腦中就先跑過一遍](https://skybraining.com/article-master-tesla.html)：特斯拉自述的心像力，與睡前 3 分鐘心像複習
 
 ## 記憶與學習方法文章
-- [記憶學是什麼？記憶怎麼運作、怎麼記得牢](https://skybraining.com/memory-science.html)：編碼、儲存、提取三階段，記憶學、記憶術、記憶法、心智圖差在哪（記憶主題總頁）
+- [記憶學是什麼？大腦記憶原理三階段，怎麼記得牢](https://skybraining.com/memory-science.html)：編碼、儲存、提取三階段，記憶有哪幾種（感官、短期、長期記憶），記憶學、記憶術、記憶法、心智圖差在哪（記憶主題總頁）
 - [記憶方法有哪些？你今晚就能陪孩子試的 7 種方法](https://skybraining.com/article-memory-methods.html)：圖像記憶、記憶宮殿、聯想、考自己、間隔複習、分散學習、心智圖，每種附研究出處與 3 個步驟
-- [記憶宮殿是什麼、怎麼用？](https://skybraining.com/article-memory-palace.html)：位置記憶法的原理與 5 個實作步驟
-- [圖像記憶法是什麼？為什麼記畫面比記文字省力](https://skybraining.com/article-image-memory.html)：雙重編碼理論、圖像優勢效應與記憶宮殿
-- [遺忘曲線？一招學會：過目不忘](https://skybraining.com/article-forgetting-curve.html)：艾賓浩斯遺忘曲線、海馬迴與間隔複習
+- [記憶宮殿是什麼、怎麼用？宮殿記憶法 5 步驟](https://skybraining.com/article-memory-palace.html)：記憶宮殿（宮殿記憶法、位置記憶法）是什麼、5 個實作步驟、有用嗎（腦造影與 40 天訓練研究）、3 分鐘蓋第一座記憶宮殿
+- [圖像記憶法是什麼？為什麼記畫面比記文字省力](https://skybraining.com/article-image-memory.html)：圖像記憶法和照相式記憶的差別、圖像記憶理論（雙碼理論、圖優效應、2,560 張照片實驗）、4 步驟與英文單字、國字、歷史年代例子
+- [遺忘曲線？一招學會：過目不忘](https://skybraining.com/article-forgetting-curve.html)：艾賓浩斯遺忘曲線是什麼、2015 年重做實驗的數字、5 次回想的複習時間表與背單字示範，這一招就是《過目不忘》複習單元的做法
 - [考前複習方法：怎麼安排讀書計畫才記得住](https://skybraining.com/article-exam-prep.html)：用間隔複習排一週複習表，搭配主動回想
 - [如何提升孩子記憶力？6 個有科學根據的方法](https://skybraining.com/article-improve-child-memory.html)：睡眠、圖像化、間隔複習、主動回想、運動與方法教學
 - [背英文單字的方法：單字老是背不起來，問題出在哪？](https://skybraining.com/article-memorize-english-vocabulary.html)：關鍵字諧音法、圖像記憶、間隔複習、造句情境與主動回想 5 個方法
