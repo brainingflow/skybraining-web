@@ -200,6 +200,7 @@
   #why{background:var(--indigo);overflow:hidden;padding-top:clamp(40px,5vw,64px);}
   #why::before{content:"";position:absolute;right:-90px;top:-180px;width:320px;height:320px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(22,176,168,.22),transparent 70%);}
   .why-stars{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;}
+  .insight>.wrap{position:relative;}
   #why .wrap{position:relative;}
   #why .eyebrow{color:#5fd6cf;}
   #why .sec-title{color:#fff;}
@@ -392,6 +393,82 @@
 .ins-shot figcaption b{color:#fff;font-weight:700}
 @media(max-width:640px){.ins-shot{margin-top:24px}.ins-shot img{border-radius:16px}.ins-shot figcaption{font-size:13.5px;gap:8px}}
 .stp-top{display:flex;align-items:center;gap:12px;padding:15px 17px;border-bottom:1px solid var(--hair);}.stp-body{padding:15px 17px 19px;flex:1;}.stp-top .ic-chip{width:44px;height:44px;border-radius:13px;margin:0;flex:none;background:#fff;box-shadow:0 1px 3px rgba(20,22,49,.10);}.stp-top .ic-chip svg{width:24px;height:24px;}.s-amber .stp-top{background:rgba(255,138,61,.15);}.s-amber .stp-top h3{color:#b5540f;}.s-amber .num{color:#FF8A3D;}.s-orange .stp-top{background:rgba(255,176,32,.20);}.s-orange .stp-top h3{color:#9c690a;}.s-orange .num{color:#e08a13;}.s-teal .stp-top{background:rgba(22,176,168,.15);}.s-teal .stp-top h3{color:var(--teal-deep);}.s-teal .num{color:var(--teal);}.s-indigo .stp-top{background:rgba(124,108,240,.16);}.s-indigo .stp-top h3{color:var(--violet-deep);}.s-indigo .num{color:var(--violet);}@media(max-width:560px){.steps{gap:14px;}.stp-top{padding:13px 15px;gap:11px;}.step h3{font-size:16.5px;}.stp-top .ic-chip{width:40px;height:40px;border-radius:12px;}.stp-top .ic-chip svg{width:22px;height:22px;}.stp-body{padding:13px 15px 16px;}.step p{font-size:14px;line-height:1.72;}}</style>
+<style id="rw1130">
+/* 2026-11-30 買家視角短句改寫 */
+.hero-sub{max-width:none;}
+.hero-proof{margin-top:16px;padding-left:14px;border-left:3px solid var(--orange);font-size:15.5px;line-height:1.65;color:var(--ink);font-weight:500;}
+.hero-actions{margin-top:28px;}
+.hero-note{margin-top:10px;font-size:13.5px;color:var(--ink-mute);}
+.final .hero-note{margin:12px auto 0;font-size:13.5px;color:var(--ink-mute);}
+.hero-photo .ins-shot{margin:0;}
+.hero-photo .ins-shot img{box-shadow:var(--sh-3);}
+.hero-photo .ins-shot figcaption{color:var(--ink-soft);}
+.hero-photo .ins-shot figcaption b{color:var(--indigo);}
+@media(max-width:920px){.hero-photo{margin-top:30px;}}
+@media(max-width:600px){.hero{padding:96px 0 44px;}.pill{margin-bottom:18px;}.hero-sub{margin-top:18px;}}
+.insight{padding:clamp(48px,6vw,72px) 0 0;}
+#why .sec-head{margin-bottom:clamp(26px,4vw,40px);}
+.why-list{list-style:none;max-width:640px;margin:0 auto;display:grid;gap:12px;position:relative;}
+.why-list li{display:flex;align-items:baseline;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 18px;color:rgba(255,255,255,.86);font-size:16px;line-height:1.5;}
+.why-list b{flex:none;min-width:5.2em;font-family:var(--round);font-weight:800;color:#FFD36A;font-size:17px;}
+.why-more{margin:20px auto 0;text-align:center;position:relative;}
+.why-more summary{display:inline-flex;cursor:pointer;color:#5fd6cf;font-family:var(--round);font-weight:700;font-size:15px;padding:9px 20px;border:1.5px solid rgba(255,255,255,.22);border-radius:30px;list-style:none;}
+.why-more summary::-webkit-details-marker{display:none;}
+.why-more summary::after{content:"＋";margin-left:8px;}
+.why-more[open] summary::after{content:"－";}
+.why-more .steps{margin-top:22px;text-align:left;}
+.why-more .more-txt{max-width:640px;margin:20px auto 0;text-align:left;color:rgba(255,255,255,.82);font-size:16px;line-height:1.8;}
+.why-more .more-txt p+p{margin-top:10px;}
+.tst-more{margin:22px 0 0;text-align:center;}
+.tst-more summary,.fd-more summary{display:inline-flex;cursor:pointer;font-family:var(--round);font-weight:700;font-size:15px;color:var(--violet-deep);border:1.5px solid var(--hair);padding:9px 20px;border-radius:30px;list-style:none;}
+.tst-more summary::-webkit-details-marker,.fd-more summary::-webkit-details-marker{display:none;}
+.tst-more summary::after,.fd-more summary::after{content:"＋";margin-left:8px;}
+.tst-more[open] summary::after,.fd-more[open] summary::after{content:"－";}
+.tst-more .tst-grid{margin-top:22px;text-align:left;}
+#about .fd-more{margin:0 0 26px;}
+#about .fd-more p{font-size:16px;line-height:1.85;color:#4d5170;margin:12px 0 0;}
+.gift-list{list-style:none;display:grid;gap:10px;margin:20px 0 28px;position:relative;z-index:1;max-width:560px;}
+.gift-list a{display:block;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.8);font-size:14.5px;line-height:1.55;transition:background .2s;}
+.gift-list a:hover{background:rgba(255,255,255,.12);}
+.gift-list b{display:block;color:#7dffb0;font-family:var(--round);font-weight:700;font-size:16px;}
+.sec-cta{text-align:center;margin-top:34px;}
+#about .fd-list{list-style:none;margin:0 0 16px;display:grid;gap:8px;font-size:18px;color:#191b30;}
+#about .fd-list li{position:relative;padding-left:22px;line-height:1.6;}
+#about .fd-list li::before{content:"";position:absolute;left:2px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--spark);}
+.safe p a{color:var(--teal-deep);font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+@media(max-width:600px){
+  .block{padding:48px 0;}
+  .sec-head{margin-bottom:30px;}
+  .vid-card{width:240px;}
+  .course-body{padding:20px 22px 22px;}
+  .learn{margin-bottom:18px;}
+  .tst{padding:22px;}
+  .tst p{margin-bottom:14px;}
+  .final{padding:44px 0 52px;}
+  #about .fd-list{font-size:17px;}
+  .course-grid{gap:16px;}
+  #courses .sec-lead{margin-top:10px;}
+  .all-courses{margin-top:22px;}
+  .vid-feature{margin-bottom:18px;}
+  .vid-more{margin-bottom:26px;}
+  .tst-grid{gap:14px;}
+  .sec-cta{margin-top:24px;}
+  footer{padding:40px 0 30px;}
+  .foot-top{gap:24px;margin-bottom:24px;}
+  .foot-links{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;width:100%;}
+  .foot-col a{margin-bottom:7px;font-size:13.5px;}
+  .foot-col h4{margin-bottom:8px;}
+  .faq-q{padding:16px 18px;font-size:16px;}
+  .faq-a p{padding:0 18px 16px;}
+  .faq-list{gap:10px;}
+  .safe-grid{gap:14px;}
+  .safe .si{width:40px;height:40px;border-radius:12px;}
+  .safe .si svg{width:20px;height:20px;}
+  .safe h3{font-size:16px;margin-bottom:2px;}
+  .hero{padding-bottom:32px;}
+  .trust-in{padding:24px 0;gap:20px 16px;}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="stargrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC24D"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient></defs></svg>
@@ -423,32 +500,25 @@
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="pill reveal"><span class="d"></span>適合 10～35 歲・家長信賴</span>
+      <span class="pill reveal"><span class="d"></span>高雄實體小班・線上課全台可上</span>
       <h1 class="reveal">其實你不是<span class="hl">記性差</span><br>只是沒學過<br><span class="grad">記憶的方法</span></h1>
-      <p class="hero-sub reveal">你是不是也還在「反覆死背」？換個方式，用畫面與聯想記住一切。圖像記憶、聯想力加上思考模板，讓你記得快、想得廣——<strong>學一次，用一輩子。</strong></p>
+      <p class="hero-sub reveal">別再死背。把字變成畫面，用聯想串起來。<br><strong>學一次，用一輩子。</strong></p>
+      <p class="hero-proof reveal">很吵的街頭，約 3 分鐘。<br>路人記住一串很難的單字和歷史事件。</p>
       <div class="hero-actions reveal">
-        <a href="lp.html?p=free-course" class="btn btn-primary">你該學的理由
+        <a href="lp.html?p=free-course" class="btn btn-primary" data-cta="免費上一堂 10 倍聯想力">免費上一堂 10 倍聯想力
           <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a href="login.html" class="btn btn-ghost">先免費上一堂 →</a>
       </div>
-      <p class="reveal" style="margin:14px 0 0;font-size:14.5px"><a href="kaohsiung.html" style="color:var(--orange);font-weight:700;border-bottom:2px solid rgba(255,138,61,.35)">高雄心智圖實體班 →</a></p>
-      <div class="hero-trust reveal">
-        <span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg></span>
-        家長好評・買斷永久觀看・先免費上一堂
-      </div>
+      <p class="hero-note reveal">免費・登入就能看・30 分鐘</p>
+      <p class="reveal" style="margin:14px 0 0;font-size:14.5px"><a href="kaohsiung.html" data-cta="高雄心智圖實體班" style="color:var(--orange);font-weight:700;border-bottom:2px solid rgba(255,138,61,.35)">高雄心智圖實體班 →</a></p>
     </div>
-    <div class="hero-art reveal">
-      <div class="brain-card" id="hexCard">
-        <div class="hx-blobs"></div>
-        <div class="hxw hx-core" style="--x:50%;--y:50%;--p:0"><div class="hx"><b>強腦力</b></div></div>
-        <!-- 六角圖配色老闆還在討論：換一套圖只要把下面六行的 -hexagon-nolabel 換成新套的字尾 -->
-        <div class="hxw" style="--x:50%;--y:15%;--p:-.10;--i:1"><div class="hx hx-pic"><img class="hx-img" src="skybraining-image-memory-hexagon-nolabel.webp" width="600" height="520" alt="圖像記憶" decoding="async"><b>圖像記憶</b></div></div>
-        <div class="hxw" style="--x:77.5%;--y:32.5%;--p:.08;--i:2"><div class="hx hx-pic"><img class="hx-img" src="skybraining-association-thinking-hexagon-nolabel.webp" width="600" height="520" alt="聯想思考" decoding="async"><b>聯想思考</b></div></div>
-        <div class="hxw" style="--x:77.5%;--y:67.5%;--p:-.07;--i:3"><div class="hx hx-pic"><img class="hx-img" src="skybraining-grade-improvement-hexagon-nolabel.webp" width="600" height="520" alt="成績有感" decoding="async"><b>成績有感</b></div></div>
-        <div class="hxw" style="--x:50%;--y:85%;--p:.10;--i:4"><div class="hx hx-pic"><img class="hx-img" src="skybraining-scientific-method-hexagon-nolabel.webp" width="600" height="520" alt="科學方法" decoding="async"><b>科學方法</b></div></div>
-        <div class="hxw" style="--x:22.5%;--y:67.5%;--p:-.09;--i:5"><div class="hx hx-pic"><img class="hx-img" src="skybraining-champion-system-hexagon-nolabel.webp" width="600" height="520" alt="冠軍系統" decoding="async"><b>冠軍系統</b></div></div>
-        <div class="hxw" style="--x:22.5%;--y:32.5%;--p:.07;--i:6"><div class="hx hx-pic"><img class="hx-img" src="skybraining-testimonials-hexagon-nolabel.webp" width="600" height="520" alt="見證無數" decoding="async"><b>見證無數</b></div></div>
-      </div>
+    <div class="hero-photo reveal">
+      <figure class="ins-shot">
+        <picture>
+          <source type="image/webp" srcset="img-onsite-class-900.webp 900w, img-onsite-class-1600.webp 1600w" sizes="(max-width:920px) 100vw, 520px">
+          <img src="img-onsite-class-1600.jpg" srcset="img-onsite-class-900.jpg 900w, img-onsite-class-1600.jpg 1600w" sizes="(max-width:920px) 100vw, 520px" width="1600" height="900" decoding="async" alt="強腦力高雄實體課現場：講師帶著家長與孩子圍著長桌上課，螢幕上寫著「學這麼多 為了什麼」">
+        </picture>
+        <figcaption><span class="ins-dot"></span><span><b><a href="kaohsiung.html" style="text-decoration:underline;text-underline-offset:3px;">高雄心智圖實體課</a>現場</b>　家長和孩子一起坐下來，從「學這麼多，為了什麼」開始談起。</span></figcaption>
+      </figure>
     </div>
   </div>
 </header>
@@ -457,22 +527,16 @@
 <div class="trust-strip">
   <div class="wrap trust-in">
     <div class="stat reveal"><div class="n"><em>12,000+</em></div><div class="l">累計學員</div></div>
-    <div class="stat reveal"><div class="n"><em>94%</em></div><div class="l">實體完課率</div></div>
-    <div class="stat reveal"><div class="n"><em>4.8</em>/5</div><div class="l">家長滿意度</div></div>
+    <div class="stat reveal"><div class="n"><em>10+</em></div><div class="l">年教學經驗</div></div>
+    <div class="stat reveal"><div class="n"><em>2</em> 階段</div><div class="l">系統化課程</div></div>
     <div class="stat reveal"><div class="n"><em>永久</em></div><div class="l">買斷觀看</div></div>
   </div>
 </div>
 
 <!-- INSIGHT -->
 <section class="insight">
+  <canvas class="why-stars" aria-hidden="true"></canvas>
   <div class="wrap"><h2>你不用<span class="grad">更用功</span>，<br>只要讓大腦<span class="grad">學會怎麼學</span>。</h2>
-      <figure class="ins-shot">
-        <picture>
-          <source type="image/webp" srcset="img-onsite-class-900.webp 900w, img-onsite-class-1600.webp 1600w" sizes="(max-width:1080px) 100vw, 940px">
-          <img src="img-onsite-class-1600.jpg" srcset="img-onsite-class-900.jpg 900w, img-onsite-class-1600.jpg 1600w" sizes="(max-width:1080px) 100vw, 940px" width="1600" height="900" loading="lazy" decoding="async" alt="強腦力高雄實體課現場：講師帶著家長與孩子圍著長桌上課，螢幕上寫著「學這麼多 為了什麼」">
-        </picture>
-        <figcaption><span class="ins-dot"></span><span><b><a href="kaohsiung.html" style="text-decoration:underline;text-underline-offset:3px;">高雄心智圖實體課</a>現場</b>　家長和孩子一起坐下來，從「學這麼多，為了什麼」開始談起——換作是你，會怎麼回答？</span></figcaption>
-      </figure>
     </div>
 </section>
 
@@ -483,14 +547,26 @@
     <div class="sec-head reveal">
       <div class="eyebrow">為什麼有效</div>
       <div class="sec-title"><span class="lead-seg">找回大腦 80%</span> <span class="lead-seg">沒開發的潛力</span><span class="why-sub">去記、去想、去思考</span></div>
-      <p class="sec-lead"><span class="lead-seg">死背＝跟大腦打架；</span><span class="lead-seg">畫面與聯想，大腦神經語言。</span><span class="lead-seg">四大絕招，成為超級學霸</span></p>
+      <p class="sec-lead"><span class="lead-seg">死背，是跟大腦打架。</span><span class="lead-seg">畫面和聯想，大腦本來就擅長。</span></p>
+    </div>
+    <ul class="why-list reveal">
+      <li><b>圖像記憶</b><span>單字、課文、年代，變成畫面</span></li>
+      <li><b>記憶宮殿</b><span>放進一條路線，走一遍就想起來</span></li>
+      <li><b>聯想思考</b><span>一個點拉出一串，舉一反三</span></li>
+      <li><b>考試力</b><span>段考、國考前，複習有方法</span></li>
+    </ul>
+    <details class="why-more reveal"><summary>看 4 張圖解</summary>
+    <div class="more-txt">
+      <p>你是不是也還在「反覆死背」？換個方式，用畫面與聯想記住一切。圖像記憶、聯想力加上思考模板，讓你記得快、想得廣——<strong>學一次，用一輩子。</strong></p>
+      <p>死背＝跟大腦打架；畫面與聯想，大腦神經語言。四大絕招，成為超級學霸</p>
     </div>
     <div class="steps">
       <figure class="step step-img reveal"><img src="skybraining-text-to-image-memory.webp" srcset="skybraining-text-to-image-memory.webp 1200w, skybraining-text-to-image-memory@2x.webp 2400w" sizes="(max-width:560px) calc(100vw - 40px), (max-width:980px) calc(50vw - 50px), 270px" width="1200" height="900" alt="文字→畫面：強迫大腦 1 秒記住：單字、課文、年代" loading="lazy" decoding="async"></figure>
-      <figure class="step step-img reveal"><img src="skybraining-memory-palace.webp" srcset="skybraining-memory-palace.webp 1200w, skybraining-memory-palace@2x.webp 2400w" sizes="(max-width:560px) calc(100vw - 40px), (max-width:980px) calc(50vw - 50px), 270px" width="1200" height="900" alt="記憶宮殿：記憶大師的方法：↑10 倍學習力" loading="lazy" decoding="async"></figure>
+      <figure class="step step-img reveal"><img src="skybraining-memory-palace.webp" srcset="skybraining-memory-palace.webp 1200w, skybraining-memory-palace@2x.webp 2400w" sizes="(max-width:560px) calc(100vw - 40px), (max-width:980px) calc(50vw - 50px), 270px" width="1200" height="900" alt="記憶宮殿：記憶大師的方法：走一遍就想起來" loading="lazy" decoding="async"></figure>
       <figure class="step step-img reveal"><img src="skybraining-association-thinking.webp" srcset="skybraining-association-thinking.webp 1200w, skybraining-association-thinking@2x.webp 2400w" sizes="(max-width:560px) calc(100vw - 40px), (max-width:980px) calc(50vw - 50px), 270px" width="1200" height="900" alt="聯想式思考：6 大絕招：舉一反三；數學↑ 邏輯↑ 智商↑" loading="lazy" decoding="async"></figure>
       <figure class="step step-img reveal"><img src="skybraining-exam-skills.webp" srcset="skybraining-exam-skills.webp 1200w, skybraining-exam-skills@2x.webp 2400w" sizes="(max-width:560px) calc(100vw - 40px), (max-width:980px) calc(50vw - 50px), 270px" width="1200" height="900" alt="增強考試力：國考、段考、思考：一次練到位" loading="lazy" decoding="async"></figure>
     </div>
+    </details>
   </div>
 </section>
 
@@ -500,56 +576,52 @@
     <div class="sec-head reveal">
       <div class="eyebrow">先免費體驗，再選完整課程</div>
       <div class="sec-title">一堂免費，兩門核心</div>
-      <p class="sec-lead">你先免費上一堂 10 倍聯想力，覺得有用，再選記憶力、思考力兩門完整課程。付費課買斷、永久觀看，你和孩子能反覆看到會為止。</p>
+      <p class="sec-lead">先免費上一堂。有用，再選完整課。<br>付費課買斷，永久觀看。</p>
     </div>
     <div class="course-grid">
       <div class="course reveal" role="group" aria-label="10 倍聯想力">
         <div class="course-media"><img class="course-cover" src="cover-free.webp" width="1600" height="840" alt="10 倍聯想力" loading="lazy" decoding="async"><span class="free-tag">免費</span></div>
         <div class="course-body">
-          <p class="course-intro">你不用先付費。註冊會員登入後立刻就能看，親眼看看強腦力的方法怎麼運作，喜歡再上完整課程。</p>
           <ul class="learn">
             <li><span class="ck free"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span>登入即可免費觀看一整堂</li>
             <li><span class="ck free"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span>先體驗方法，再決定要不要買</li>
-            <li><span class="ck free"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span>第一次接觸？你和孩子從這堂開始</li>
           </ul>
           <div class="course-foot">
             <div class="price"><div class="lbl">登入就能看</div><div class="val">免費</div></div>
-            <a class="buy free" href="login.html">免費上這堂 →</a>
+            <a class="buy free" href="lp.html?p=free-course" data-cta="免費上這堂">免費上這堂 →</a>
           </div>
         </div>
       </div>
       <div class="course reveal" role="group" aria-label="過目不忘">
         <div class="course-media"><img class="course-cover" src="cover-course-memory.webp" width="1600" height="840" alt="過目不忘" loading="lazy" decoding="async"></div>
         <div class="course-body">
-          <p class="course-intro">其實你不是記性差，只是沒學過記憶的方法。這堂課帶你從「反覆死背」轉換成「用畫面與聯想記住一切」——單字、課文、公式、歷史年代，記得又快又牢。學一次，用一輩子。</p>
           <ul class="learn">
-            <li><span class="ck mem"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span>圖像記憶法：把抽象文字變成記得住的畫面</li>
-            <li><span class="ck mem"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span>記憶宮殿：學會記憶大師的方法</li>
-            <li><span class="ck mem"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span>增強考試力：段考、國考一次練到位</li>
+            <li><span class="ck mem"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><strong>圖像記憶法：</strong>把抽象文字變成記得住的畫面</span></li>
+            <li><span class="ck mem"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><strong>記憶宮殿：</strong>學會記憶大師的方法</span></li>
+            <li><span class="ck mem"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><strong>增強考試力：</strong>段考、國考一次練到位</span></li>
           </ul>
           <div class="course-foot">
-            <div class="price"><div class="lbl">買斷・永久觀看</div><div class="val">NT$4,200</div></div>
-            <div class="btns"><a class="buy mem" href="lp.html?p=free-course">你該學的理由</a></div>
+            <div class="price"><div class="lbl">6 個單元・買斷永久觀看</div><div class="val">NT$4,200</div></div>
+            <div class="btns"><a class="buy mem" href="course-memory.html" data-cta="看《過目不忘》">看《過目不忘》→</a></div>
           </div>
         </div>
       </div>
       <div class="course reveal" role="group" aria-label="瘋狂心智圖">
         <div class="course-media"><img class="course-cover" src="cover-course-thinking.webp" width="1600" height="840" alt="瘋狂心智圖" loading="lazy" decoding="async"></div>
         <div class="course-body">
-          <p class="course-intro">記得住只是起點；你能靈活運用、舉一反三，才是真正的競爭力。這堂課給你一套思考模板，拆解問題、串連知識、產生想法，從被動接收，變成主動思考的人。</p>
           <ul class="learn">
-            <li><span class="ck think"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span>聯想力訓練：讓知識彼此連結、舉一反三</li>
-            <li><span class="ck think"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span>思考模板：面對新問題有框架、不再空白</li>
+            <li><span class="ck think"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><strong>聯想力訓練：</strong>讓知識彼此連結、舉一反三</span></li>
+            <li><span class="ck think"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span><strong>思考模板：</strong>面對新問題有框架、不再空白</span></li>
             <li><span class="ck think"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span>創意與邏輯並進，寫作、解題都用得上</li>
           </ul>
           <div class="course-foot">
-            <div class="price"><div class="lbl">買斷・永久觀看</div><div class="val">NT$7,800</div></div>
-            <div class="btns"><a class="buy think" href="lp.html?p=free-course">你該學的理由</a></div>
+            <div class="price"><div class="lbl">6 個單元・買斷永久觀看</div><div class="val">NT$7,800</div></div>
+            <div class="btns"><a class="buy think" href="course-thinking.html" data-cta="看《瘋狂心智圖》">看《瘋狂心智圖》→</a></div>
           </div>
         </div>
       </div>
     </div>
-    <div class="all-courses reveal"><a class="btn-allc" href="courses.html">看全部課程・實體班與全套大補包 →</a></div>
+    <div class="all-courses reveal"><a class="btn-allc" href="courses.html" data-cta="看全部課程">看全部課程 →</a></div>
   </div>
 </section>
 
@@ -560,12 +632,13 @@
     <div class="line-band reveal">
       <div class="line-eyebrow"><svg viewBox="0 0 24 24"><path d="M24 10.3C24 4.9 18.6.6 12 .6S0 4.9 0 10.3c0 4.8 4.3 8.9 10 9.7.4.1.9.3 1.1.6.1.3.1.7.1 1l-.2 1.1c0 .3-.3 1.3 1.1.7 1.4-.6 7.4-4.4 10.1-7.5 1.8-2 2.7-4 2.7-6.2z"/></svg>免費資源・加入 LINE 官方帳號</div>
       <h2>先<em>免費體驗</em>，再決定要不要上課</h2>
-      <p class="line-sub">加入強腦力 LINE 官方帳號，你馬上就能領三份免費資源，限定 webinar 和優惠通知也會第一時間傳給你。</p>
-      <div class="gifts">
-        <a class="gift" href="quiz.html" style="display:block;color:inherit;text-decoration:none;"><span class="gi"><svg class="ico" viewBox="0 0 24 24"><path d="M9 3h6l1 3h2a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a2 2 0 0 1 2-2h2z"/><path d="M9 12h6M9 15h4"/></svg></span><h3>學習檢測</h3><p>花 3 分鐘，測出你家孩子現在的記憶策略與思考習慣，找到最適合的起點。</p></a>
-        <a class="gift" href="lp.html?p=free-course" style="display:block;color:inherit;text-decoration:none;"><span class="gi"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 16h6"/></svg></span><h3>科學家思維</h3><p>印出來就能套用的思考框架，你和孩子遇到新問題，不再空白。</p></a>
-        <a class="gift" href="free.html" style="display:block;color:inherit;text-decoration:none;"><span class="gi"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg></span><h3>免費課程介紹</h3><p>免費完整看一堂「10 倍聯想力」，你親眼看見方法怎麼運作再決定。</p></a>
-      </div>
+      <p class="line-sub">加 LINE，馬上領 3 份免費資源：</p>
+      <ul class="gift-list">
+        <li><a href="quiz.html"><b>學習檢測</b>3 分鐘，測出你家孩子的記憶策略</a></li>
+        <li><a href="lp.html?p=free-course"><b>科學家思維</b>印出來就能套用的思考框架</a></li>
+        <li><a href="free.html"><b>免費課程介紹</b>完整看一堂「10 倍聯想力」</a></li>
+      </ul>
+      <a class="btn-line" href="https://lin.ee/9EGO8IT" target="_blank" rel="noopener" data-cta="加 LINE 領 3 份資源"><svg viewBox="0 0 24 24"><path d="M24 10.3C24 4.9 18.6.6 12 .6S0 4.9 0 10.3c0 4.8 4.3 8.9 10 9.7.4.1.9.3 1.1.6.1.3.1.7.1 1l-.2 1.1c0 .3-.3 1.3 1.1.7 1.4-.6 7.4-4.4 10.1-7.5 1.8-2 2.7-4 2.7-6.2z"/></svg>加 LINE 領 3 份資源</a>
     </div>
   </div>
 </section>
@@ -575,50 +648,40 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="eyebrow">家長怎麼說</div>
-      <div class="sec-title">聽完他們的故事，你就懂：<br>真正改變的，是孩子看自己的眼神</div>
-      <p class="sec-lead">先聽聽真實學員與家長怎麼說，還有更多實戰分享等你看。</p>
+      <div class="sec-title">聽完你就懂：<br>他們家孩子，<br>看自己的眼神變了</div>
     </div>
     <div class="vid-feature reveal">
       <div class="vid-card">
         <div class="vid-frame"><iframe src="https://player.vimeo.com/video/1212931827?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="封面見證01"></iframe></div>
         <div class="vid-cap"><span class="vc-dot"></span>真實見證</div>
       </div>
-      <div class="vid-card">
-        <div class="vid-frame"><iframe src="https://player.vimeo.com/video/1212403025?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="封面見證03"></iframe></div>
-        <div class="vid-cap"><span class="vc-dot"></span>媽媽都說讚</div>
-      </div>
-      <div class="vid-card">
-        <div class="vid-frame"><iframe src="https://player.vimeo.com/video/1212389448?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="封面見證02"></iframe></div>
-        <div class="vid-cap"><span class="vc-dot"></span>學霸雄女</div>
-      </div>
     </div>
-    <div class="vid-more reveal"><a href="testimonials.html">看更多實戰見證 →</a></div>
+    <div class="vid-more reveal"><a href="testimonials.html" data-cta="看街頭實測影片">看街頭實測影片 →</a></div>
     <div class="tst-grid">
-      <div class="tst reveal"><div class="quote">”</div><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg></span><p>以前背英文單字要坐一整晚，現在他自己把單字變成畫面，複習時間少一半，還會反過來考我。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#FFB020,#FF8A3D)">陳</div><div><div class="tst-name">陳美惠</div><div class="tst-role">45歲・國小五年級家長</div></div></div></div>
-      <div class="tst reveal"><div class="quote">”</div><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg></span><p>最有感的不是分數，是他開始主動想「這題可以怎麼連到上次學的」，思考變得比較有方法。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#16B0A8,#0d8a83)">林</div><div><div class="tst-name">林志明</div><div class="tst-role">48歲・國中一年級家長</div></div></div></div>
-      <div class="tst reveal"><div class="quote">”</div><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg></span><p>買斷可以一直看很划算，孩子忘了就回去複習那一段。方法是他自己的，不是我逼出來的。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#7C6CF0,#4B37D8)">黃</div><div><div class="tst-name">黃佩珊</div><div class="tst-role">44歲・國小六年級家長</div></div></div></div>
-      <div class="tst reveal"><div class="quote">”</div><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg></span><p>以前單字背了就忘，學了圖像記憶之後，一個晚上能背完一週的量，段考英文從 62 進步到 89。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#FFB020,#FF8A3D)">王</div><div><div class="tst-name">王柏翰</div><div class="tst-role">16歲・高一學生</div></div></div></div>
-      <div class="tst reveal"><div class="quote">”</div><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg></span><p>本來平均 85 就卡住上不去，用間隔複習重排讀書計畫後，這次段考平均直接衝到 98。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#16B0A8,#0d8a83)">張</div><div><div class="tst-name">張詠晴</div><div class="tst-role">16歲・高一學生</div></div></div></div>
-      <div class="tst reveal"><div class="quote">”</div><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg></span><p>高一下我是全班最後一名，照方法練了半年，這學期爬到全班前三，老師還問我發生什麼事。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#7C6CF0,#4B37D8)">林</div><div><div class="tst-name">林冠宇</div><div class="tst-role">17歲・高二學生</div></div></div></div>
-      <div class="tst reveal"><div class="quote">”</div><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg></span><p>學測衝刺最怕時間不夠，用記憶宮殿整理社會科，複習時間少一半，模考成績反而更穩。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#FF6B8B,#E23A63)">陳</div><div><div class="tst-name">陳宥安</div><div class="tst-role">18歲・高三學生</div></div></div></div>
-      <div class="tst reveal"><div class="quote">”</div><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg></span><p>歷史年代以前怎麼背怎麼忘，現在把事件變成一串畫面，一次記住整個章節的順序。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#F5A623,#E0761B)">E</div><div><div class="tst-name">Emma Lee</div><div class="tst-role">17歲・高二學生</div></div></div></div>
-      <div class="tst reveal"><div class="quote">”</div><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg></span><p>會考前三個月開始用心智圖整理五科，考前複習不再慌，最後比模擬考多了 18 分。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#8E5BEE,#5B2AC6)">蔡</div><div><div class="tst-name">蔡承翰</div><div class="tst-role">15歲・國三學生</div></div></div></div>
-      <div class="tst reveal"><div class="quote">”</div><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg></span><p>數學公式用圖像串起來之後，考試時腦中直接浮出畫面，粗心錯少了很多。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#FFB020,#FF8A3D)">許</div><div><div class="tst-name">許芯瑜</div><div class="tst-role">16歲・高一學生</div></div></div></div>
-      <div class="tst reveal"><div class="quote">”</div><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg></span><p>每天通勤 40 分鐘用來在腦中走一遍記憶宮殿，零碎時間全變成複習時間。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#16B0A8,#0d8a83)">楊</div><div><div class="tst-name">楊子霆</div><div class="tst-role">17歲・高三學生</div></div></div></div>
-      <div class="tst reveal"><div class="quote">”</div><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg></span><p>單字量從 2000 卡了一年，三個月拉到 5000，英文段考第一次上 90。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#7C6CF0,#4B37D8)">K</div><div><div class="tst-name">Kevin Liu</div><div class="tst-role">17歲・高二學生</div></div></div></div>
-      <div class="tst reveal"><div class="quote">”</div><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg></span><p>以前是考前熬夜狂背型，現在提前兩週排間隔複習，睡飽去考反而穩定前十。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#FF6B8B,#E23A63)">蘇</div><div><div class="tst-name">蘇郁婷</div><div class="tst-role">18歲・高三學生</div></div></div></div>
-      <div class="tst reveal"><div class="quote">”</div><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg></span><p>最有感的是上課變得敢舉手，因為知識在腦中有畫面、有結構，講得出來。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#F5A623,#E0761B)">洪</div><div><div class="tst-name">洪偉傑</div><div class="tst-role">16歲・高一學生</div></div></div></div>
-      <div class="tst reveal"><div class="quote">”</div><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg></span><p>我陪兒子一起上課，兩個人晚上輪流考對方，他段考進步、我連簡報都變得有邏輯。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#8E5BEE,#5B2AC6)">吳</div><div><div class="tst-name">吳建霖</div><div class="tst-role">47歲・高一家長</div></div></div></div>
-      <div class="tst reveal"><div class="quote">”</div><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg></span><p>以前每天催讀書催到吵架，現在她自己排複習計畫，我只負責簽聯絡簿，家裡安靜多了。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#FFB020,#FF8A3D)">周</div><div><div class="tst-name">周淑芬</div><div class="tst-role">45歲・高二家長</div></div></div></div>
-      <div class="tst reveal"><div class="quote">”</div><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg></span><p>高三壓力最大的一年，孩子用對方法後不再熬夜，心情穩、成績也穩，當媽的最安心是這個。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#16B0A8,#0d8a83)">鄭</div><div><div class="tst-name">鄭麗君</div><div class="tst-role">50歲・高三家長</div></div></div></div>
-      <div class="tst reveal"><div class="quote">”</div><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg></span><p>我跟兒子一起看課程，晚上輪流出題考對方，變成我們父子的固定活動，感情變好、成績也變好。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#7C6CF0,#4B37D8)">賴</div><div><div class="tst-name">賴文彬</div><div class="tst-role">52歲・國小六年級家長</div></div></div></div>
-      <div class="tst reveal"><div class="quote">”</div><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg></span><p>母子一起學圖像記憶，他背課文、我背菜單和客戶名字，全家都在用同一套方法。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#FF6B8B,#E23A63)">曾</div><div><div class="tst-name">曾雅玲</div><div class="tst-role">46歲・國中二年級家長</div></div></div></div>
-      <div class="tst reveal"><div class="quote">”</div><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg></span><p>女兒以前唸書我在旁邊滑手機，現在改成一起練聯想，她說有人一起學才撐得下去。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#F5A623,#E0761B)">方</div><div><div class="tst-name">方怡君</div><div class="tst-role">49歲・高一家長</div></div></div></div>
-      <div class="tst reveal"><div class="quote">”</div><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg></span><p>期末週六科一起來，用記憶宮殿分科整理，第一次沒有通宵就全部過關。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#8E5BEE,#5B2AC6)">郭</div><div><div class="tst-name">郭哲瑋</div><div class="tst-role">22歲・大學生</div></div></div></div>
-      <div class="tst reveal"><div class="quote">”</div><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg></span><p>準備金融證照邊上班邊讀，方法對了之後每天一小時就夠，兩個月一次考過。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#FFB020,#FF8A3D)">T</div><div><div class="tst-name">Tina Kao</div><div class="tst-role">28歲・上班族</div></div></div></div>
-      <div class="tst reveal"><div class="quote">”</div><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z"/></svg></span><p>以為記憶課是給小孩上的，結果我拿來背技術文件和英文，開會反應快很多。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#16B0A8,#0d8a83)">江</div><div><div class="tst-name">江柏毅</div><div class="tst-role">33歲・工程師</div></div></div></div>
+      <div class="tst reveal"><div class="quote">”</div><p>以前背英文單字要坐一整晚，現在他自己把單字變成畫面，複習時間少一半，還會反過來考我。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#FFB020,#FF8A3D)">陳</div><div><div class="tst-name">陳美惠</div><div class="tst-role">45歲・國小五年級家長</div></div></div></div>
+      <div class="tst reveal"><div class="quote">”</div><p>最有感的不是分數，是他開始主動想「這題可以怎麼連到上次學的」，思考變得比較有方法。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#16B0A8,#0d8a83)">林</div><div><div class="tst-name">林志明</div><div class="tst-role">48歲・國中一年級家長</div></div></div></div>
+      <div class="tst reveal"><div class="quote">”</div><p>以前每天催讀書催到吵架，現在她自己排複習計畫，我只負責簽聯絡簿，家裡安靜多了。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#FFB020,#FF8A3D)">周</div><div><div class="tst-name">周淑芬</div><div class="tst-role">45歲・高二家長</div></div></div></div>
     </div>
-    <p class="tst-disc">以上為個別學員與家長的真實經驗分享，屬個人親身經驗，成效因人而異，非課程效果保證。</p>
+    <details class="tst-more reveal"><summary>看更多家長與學員回饋</summary>
+      <div class="tst-grid">
+        <div class="tst"><div class="quote">”</div><p>買斷可以一直看很划算，孩子忘了就回去複習那一段。方法是他自己的，不是我逼出來的。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#7C6CF0,#4B37D8)">黃</div><div><div class="tst-name">黃佩珊</div><div class="tst-role">44歲・國小六年級家長</div></div></div></div>
+        <div class="tst"><div class="quote">”</div><p>學測衝刺最怕時間不夠，用記憶宮殿整理社會科，複習時間少一半，模考成績反而更穩。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#FF6B8B,#E23A63)">陳</div><div><div class="tst-name">陳宥安</div><div class="tst-role">18歲・高三學生</div></div></div></div>
+        <div class="tst"><div class="quote">”</div><p>歷史年代以前怎麼背怎麼忘，現在把事件變成一串畫面，一次記住整個章節的順序。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#F5A623,#E0761B)">E</div><div><div class="tst-name">Emma Lee</div><div class="tst-role">17歲・高二學生</div></div></div></div>
+        <div class="tst"><div class="quote">”</div><p>數學公式用圖像串起來之後，考試時腦中直接浮出畫面，粗心錯少了很多。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#FFB020,#FF8A3D)">許</div><div><div class="tst-name">許芯瑜</div><div class="tst-role">16歲・高一學生</div></div></div></div>
+        <div class="tst"><div class="quote">”</div><p>每天通勤 40 分鐘用來在腦中走一遍記憶宮殿，零碎時間全變成複習時間。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#16B0A8,#0d8a83)">楊</div><div><div class="tst-name">楊子霆</div><div class="tst-role">17歲・高三學生</div></div></div></div>
+        <div class="tst"><div class="quote">”</div><p>最有感的是上課變得敢舉手，因為知識在腦中有畫面、有結構，講得出來。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#F5A623,#E0761B)">洪</div><div><div class="tst-name">洪偉傑</div><div class="tst-role">16歲・高一學生</div></div></div></div>
+        <div class="tst"><div class="quote">”</div><p>我陪兒子一起上課，兩個人晚上輪流考對方，他段考進步、我連簡報都變得有邏輯。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#8E5BEE,#5B2AC6)">吳</div><div><div class="tst-name">吳建霖</div><div class="tst-role">47歲・高一家長</div></div></div></div>
+        <div class="tst"><div class="quote">”</div><p>高三壓力最大的一年，孩子用對方法後不再熬夜，心情穩、成績也穩，當媽的最安心是這個。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#16B0A8,#0d8a83)">鄭</div><div><div class="tst-name">鄭麗君</div><div class="tst-role">50歲・高三家長</div></div></div></div>
+        <div class="tst"><div class="quote">”</div><p>我跟兒子一起看課程，晚上輪流出題考對方，變成我們父子的固定活動，感情變好、成績也變好。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#7C6CF0,#4B37D8)">賴</div><div><div class="tst-name">賴文彬</div><div class="tst-role">52歲・國小六年級家長</div></div></div></div>
+        <div class="tst"><div class="quote">”</div><p>母子一起學圖像記憶，他背課文、我背菜單和客戶名字，全家都在用同一套方法。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#FF6B8B,#E23A63)">曾</div><div><div class="tst-name">曾雅玲</div><div class="tst-role">46歲・國中二年級家長</div></div></div></div>
+        <div class="tst"><div class="quote">”</div><p>女兒以前唸書我在旁邊滑手機，現在改成一起練聯想，她說有人一起學才撐得下去。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#F5A623,#E0761B)">方</div><div><div class="tst-name">方怡君</div><div class="tst-role">49歲・高一家長</div></div></div></div>
+        <div class="tst"><div class="quote">”</div><p>期末週六科一起來，用記憶宮殿分科整理，第一次沒有通宵就全部過關。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#8E5BEE,#5B2AC6)">郭</div><div><div class="tst-name">郭哲瑋</div><div class="tst-role">22歲・大學生</div></div></div></div>
+        <div class="tst"><div class="quote">”</div><p>準備金融證照邊上班邊讀，方法對了之後每天一小時就夠，兩個月一次考過。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#FFB020,#FF8A3D)">T</div><div><div class="tst-name">Tina Kao</div><div class="tst-role">28歲・上班族</div></div></div></div>
+        <div class="tst"><div class="quote">”</div><p>以為記憶課是給小孩上的，結果我拿來背技術文件和英文，開會反應快很多。</p><div class="tst-who"><div class="tst-av" style="background:linear-gradient(135deg,#16B0A8,#0d8a83)">江</div><div><div class="tst-name">江柏毅</div><div class="tst-role">33歲・工程師</div></div></div></div>
+      </div>
+    </details>
+    <div class="sec-cta reveal"><a href="lp.html?p=free-course" class="btn btn-primary" data-cta="免費上一堂 10 倍聯想力">免費上一堂 10 倍聯想力
+      <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </section>
 
@@ -650,19 +713,25 @@
     </figure>
     <div class="reveal fd-body">
       <div class="fd-eyebrow">關於強腦力</div>
-      <blockquote class="fd-quote">「我相信，你的腦力跟肌力一樣，<span class="grad">可以被訓練</span>。強腦力不是賣你一堂課，而是給你一套用一輩子的思考系統。」</blockquote>
-      <p class="fd-lead">強腦力 SkyBraining 的<strong>實體小班課開在高雄</strong>，線上課則不限地區、買斷永久觀看。我們把<strong>記憶力、心智圖</strong>與思考方法整理成 2 階段系統化課程，累計已陪超過 12,000 位學員練過——接下來，換我們陪你練。<a href="kaohsiung.html">高雄心智圖・記憶力實體課資訊 →</a></p>
+      <blockquote class="fd-quote">「我相信，你的腦力跟肌力一樣，<span class="grad">可以被訓練</span>。」</blockquote>
+      <ul class="fd-list">
+        <li>高雄：<strong>實體小班課</strong></li>
+        <li>全台：線上課，買斷永久觀看</li>
+        <li>記憶力＋心智圖，2 階段系統化課程</li>
+        <li>累計陪 12,000＋ 位學員練過</li>
+      </ul>
+      <p class="fd-lead">接下來，換你。<a href="kaohsiung.html">高雄心智圖・記憶力實體課資訊 →</a></p>
+      <details class="fd-more"><summary>關於強腦力，多說一點</summary>
+        <p>強腦力不是賣你一堂課，而是給你一套用一輩子的思考系統。</p>
+        <p>強腦力 SkyBraining 的實體小班課開在高雄，線上課則不限地區、買斷永久觀看。我們把記憶力、心智圖與思考方法整理成 2 階段系統化課程，累計已陪超過 12,000 位學員練過——接下來，換我們陪你練。</p>
+        <p>讓孩子學會怎麼學。用圖像記憶、聯想力與思考模板，把記憶力與思考力變成用一輩子的能力。</p>
+      </details>
       <div class="fd-who">
         <div class="fd-av">S</div>
         <div>
-          <div class="fd-nm">強腦力 SkyBraining 創辦人</div>
+          <div class="fd-nm">Sky 老師・強腦力 SkyBraining 創辦人</div>
           <div class="fd-rl">高雄實體課 × 線上課程主理人｜記憶力與心智圖教學 10＋ 年</div>
         </div>
-      </div>
-      <div class="fd-stats">
-        <div class="fd-stat"><div class="fd-n">10<span>＋</span> 年</div><div class="fd-l">教學經驗</div></div>
-        <div class="fd-stat"><div class="fd-n">12,000<span>＋</span></div><div class="fd-l">累計學員</div></div>
-        <div class="fd-stat"><div class="fd-n">2 階段</div><div class="fd-l">系統化課程</div></div>
       </div>
     </div>
   </div>
@@ -672,53 +741,12 @@
 <section class="block" style="padding-top:0;">
   <div class="wrap">
     <div class="safe-grid reveal">
-      <div class="safe"><div class="si"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.4-3 8-7 10-4-2-7-5.6-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><div><h3>買斷永久觀看</h3><p>你付一次，就能反覆看到會為止，忘了隨時回去複習。</p></div></div>
-      <div class="safe"><div class="si"><svg class="ico" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><div><h3>安全金流・電子發票</h3><p>你可以用 Stripe 金流付款（信用卡／Apple&nbsp;Pay），付完自動開立電子發票。</p></div></div>
-      <div class="safe"><div class="si"><svg class="ico" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9 13h6M9 16h5"/></svg></div><div><h3>透明揭露</h3><p>課程性質、隱私權與退款政策，你買之前就看得到，買得安心。</p></div></div>
+      <div class="safe"><div class="si"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.4-3 8-7 10-4-2-7-5.6-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><div><h3>買斷永久觀看</h3><p>付一次，忘了隨時回去看。</p></div></div>
+      <div class="safe"><div class="si"><svg class="ico" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><div><h3>安全金流・電子發票</h3><p>Stripe 金流（信用卡／Apple&nbsp;Pay），自動開發票。</p></div></div>
+      <div class="safe"><div class="si"><svg class="ico" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9 13h6M9 16h5"/></svg></div><div><h3>透明揭露</h3><p>買之前就看得到：<a href="refund.html">退款政策 →</a></p></div></div>
     </div>
   </div>
 </section>
-
-<!-- FINAL -->
-<section class="final">
-  <div class="wrap">
-    <h2 class="reveal">給你和孩子一套<br>用一輩子的方法</h2>
-    <p class="reveal"><strong style="color:#e5342b;font-weight:800">你還在猶豫？猶豫＝時間最大的殺手</strong></p>
-    <div class="final-actions reveal">
-      <a href="lp.html?p=free-course" class="btn btn-primary">不再猶豫 › 先學免費課
-        <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-  </div>
-</section>
-
-<footer>
-<div class="sb-social">
-  <div class="sb-social-h">追蹤強腦力・每週更新腦力方法</div>
-  <div class="sb-social-row">
-    <a class="sb-so sb-yt" href="https://www.youtube.com/@Dreams_memory" target="_blank" rel="noopener" data-so="youtube" aria-label="訂閱強腦力 YouTube 頻道"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.5 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>YouTube</a>
-    <a class="sb-so sb-line" href="https://lin.ee/9EGO8IT" target="_blank" rel="noopener" data-so="line" aria-label="加入強腦力 LINE 官方帳號"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 10.3C24 4.9 18.6.6 12 .6S0 4.9 0 10.3c0 4.8 4.3 8.8 10 9.6.4.1.9.3 1.1.6.1.3.1.8 0 1.1l-.2 1c0 .3-.2 1.2 1.1.6 1.3-.5 6.9-4.1 9.4-7 1.7-1.8 2.6-3.7 2.6-5.9zM7.7 13.5H5.3c-.3 0-.6-.3-.6-.6V8.1c0-.3.3-.6.6-.6.3 0 .6.3.6.6v4.1h1.8c.3 0 .6.3.6.6 0 .4-.3.7-.6.7zm2.5-.6c0 .3-.3.6-.6.6-.3 0-.6-.3-.6-.6V8.1c0-.3.3-.6.6-.6.3 0 .6.3.6.6v4.8zm5.7 0c0 .3-.2.5-.4.6h-.2c-.2 0-.4-.1-.5-.2l-2.4-3.3v2.9c0 .3-.3.6-.6.6-.4 0-.6-.3-.6-.6V8.1c0-.3.2-.5.4-.6h.2c.2 0 .4.1.5.3l2.5 3.3V8.1c0-.3.3-.6.6-.6.3 0 .6.3.6.6v4.8zm3.9-3c.3 0 .6.3.6.6 0 .4-.3.7-.6.7h-1.8v1.1h1.8c.3 0 .6.3.6.6 0 .4-.3.7-.6.7h-2.4c-.3 0-.6-.3-.6-.7V8.1c0-.3.3-.6.6-.6h2.4c.3 0 .6.3.6.6 0 .4-.3.6-.6.6h-1.8v1.2h1.8z"/></svg>LINE 官方</a>
-    <a class="sb-so sb-ig" href="https://www.instagram.com/skybraining/" target="_blank" rel="noopener" data-so="instagram" aria-label="追蹤強腦力 Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.6"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.4" r="1.25" fill="currentColor" stroke="none"/></svg>Instagram</a>
-    <a class="sb-so sb-tt" href="https://www.tiktok.com/@dreamory.2075" target="_blank" rel="noopener" data-so="tiktok" aria-label="追蹤強腦力 TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</a>
-  </div>
-</div>
-
-  <div class="wrap">
-    <div class="foot-top">
-      <div>
-        <div class="foot-brand"><span class="wordmark" style="color:#fff;">強腦力</span> SkyBraining</div>
-        <p class="foot-desc">讓孩子學會怎麼學。用圖像記憶、聯想力與思考模板，把記憶力與思考力變成用一輩子的能力。</p>
-      </div>
-      <div class="foot-links">
-        <div class="foot-col"><h4>課程</h4><a href="course-memory.html">記憶力課程《過目不忘》</a><a href="course-thinking.html">心智圖課程《瘋狂心智圖》</a><a href="kaohsiung.html">高雄心智圖實體班</a><a href="login.html">免費 10 倍聯想力</a></div>
-        <div class="foot-col"><h4>關於</h4><a href="mindmap.html">心智圖完整指南</a><a href="memory-science.html">記憶學完整指南</a><a href="#why">為什麼有效</a><a href="#faq">常見問題</a><a href="login.html">會員登入</a></div>
-        <div class="foot-col"><h4>條款</h4><a href="terms.html">服務條款</a><a href="privacy.html">隱私權政策</a><a href="refund.html">退款政策</a></div>
-      </div>
-    </div>
-    <div class="foot-bottom"><span>© 2021 強腦力 SkyBraining LLC・skybraining.com・Sky強腦力media</span><span>用對方法，讓大腦學會怎麼學。</span></div>
-  </div>
-</footer>
-
-<a class="fab" href="https://lin.ee/9EGO8IT" target="_blank" rel="noopener" aria-label="加入 LINE 領免費資源"><svg viewBox="0 0 24 24"><path d="M24 10.3C24 4.9 18.6.6 12 .6S0 4.9 0 10.3c0 4.8 4.3 8.9 10 9.7.4.1.9.3 1.1.6.1.3.1.7.1 1l-.2 1.1c0 .3-.3 1.3 1.1.7 1.4-.6 7.4-4.4 10.1-7.5 1.8-2 2.7-4 2.7-6.2z"/></svg><span class="t">加 LINE</span></a>
 
 <!-- FAQ -->
 <section class="block" id="faq">
@@ -734,6 +762,50 @@
   </div>
 </section>
 
+<!-- FINAL -->
+<section class="final">
+  <div class="wrap">
+    <h2 class="reveal">給你和孩子一套<br>用一輩子的方法</h2>
+    <p class="reveal">免費 30 分鐘。有沒有用，你自己看得出來。</p>
+    <div class="final-actions reveal">
+      <a href="lp.html?p=free-course" class="btn btn-primary" data-cta="免費上一堂 10 倍聯想力">免費上一堂 10 倍聯想力
+        <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <p class="hero-note reveal">免費・登入就能看・30 分鐘</p>
+  </div>
+</section>
+
+<footer>
+<div class="sb-social">
+  <div class="sb-social-h">追蹤強腦力・每週更新腦力方法</div>
+  <div class="sb-social-row">
+    <a class="sb-so sb-yt" href="https://www.youtube.com/@Dreams_memory" target="_blank" rel="noopener" data-so="youtube" aria-label="訂閱強腦力 YouTube 頻道"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.5 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>YouTube</a>
+    <a class="sb-so sb-line" href="https://lin.ee/9EGO8IT" target="_blank" rel="noopener" data-so="line" aria-label="加入強腦力 LINE 官方帳號"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 10.3C24 4.9 18.6.6 12 .6S0 4.9 0 10.3c0 4.8 4.3 8.8 10 9.6.4.1.9.3 1.1.6.1.3.1.8 0 1.1l-.2 1c0 .3-.2 1.2 1.1.6 1.3-.5 6.9-4.1 9.4-7 1.7-1.8 2.6-3.7 2.6-5.9zM7.7 13.5H5.3c-.3 0-.6-.3-.6-.6V8.1c0-.3.3-.6.6-.6.3 0 .6.3.6.6v4.1h1.8c.3 0 .6.3.6.6 0 .4-.3.7-.6.7zm2.5-.6c0 .3-.3.6-.6.6-.3 0-.6-.3-.6-.6V8.1c0-.3.3-.6.6-.6.3 0 .6.3.6.6v4.8zm5.7 0c0 .3-.2.5-.4.6h-.2c-.2 0-.4-.1-.5-.2l-2.4-3.3v2.9c0 .3-.3.6-.6.6-.4 0-.6-.3-.6-.6V8.1c0-.3.2-.5.4-.6h.2c.2 0 .4.1.5.3l2.5 3.3V8.1c0-.3.3-.6.6-.6.3 0 .6.3.6.6v4.8zm3.9-3c.3 0 .6.3.6.6 0 .4-.3.7-.6.7h-1.8v1.1h1.8c.3 0 .6.3.6.6 0 .4-.3.7-.6.7h-2.4c-.3 0-.6-.3-.6-.7V8.1c0-.3.3-.6.6-.6h2.4c.3 0 .6.3.6.6 0 .4-.3.6-.6.6h-1.8v1.2h1.8z"/></svg>LINE 官方</a>
+    <a class="sb-so sb-ig" href="https://www.instagram.com/skybraining/" target="_blank" rel="noopener" data-so="instagram" aria-label="追蹤強腦力 Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.6"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.4" r="1.25" fill="currentColor" stroke="none"/></svg>Instagram</a>
+    <a class="sb-so sb-tt" href="https://www.tiktok.com/@dreamory.2075" target="_blank" rel="noopener" data-so="tiktok" aria-label="追蹤強腦力 TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</a>
+    <a class="sb-so sb-fb" href="https://www.facebook.com/Learninbrain" target="_blank" rel="noopener" data-so="facebook" aria-label="追蹤強腦力 Facebook 粉絲專頁"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>Facebook</a>
+  </div>
+</div>
+
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-brand"><span class="wordmark" style="color:#fff;">強腦力</span> SkyBraining</div>
+        <p class="foot-desc">你昨晚背的，今天還剩多少？<br>換個背法：把字變成畫面，用聯想串起來。</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col"><h4>課程</h4><a href="course-memory.html">記憶力課程《過目不忘》</a><a href="course-thinking.html">心智圖課程《瘋狂心智圖》</a><a href="kaohsiung.html">高雄心智圖實體班</a><a href="login.html">免費 10 倍聯想力</a></div>
+        <div class="foot-col"><h4>關於</h4><a href="mindmap.html">心智圖完整指南</a><a href="memory-science.html">記憶學完整指南</a><a href="#why">為什麼有效</a><a href="#faq">常見問題</a><a href="login.html">會員登入</a></div>
+        <div class="foot-col"><h4>條款</h4><a href="terms.html">服務條款</a><a href="privacy.html">隱私權政策</a><a href="refund.html">退款政策</a></div>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>© 2021 強腦力 SkyBraining LLC・skybraining.com・Sky強腦力media</span><span>用對方法，讓大腦學會怎麼學。</span></div>
+  </div>
+</footer>
+
+<a class="fab" href="https://lin.ee/9EGO8IT" target="_blank" rel="noopener" aria-label="加入 LINE 領免費資源"><svg viewBox="0 0 24 24"><path d="M24 10.3C24 4.9 18.6.6 12 .6S0 4.9 0 10.3c0 4.8 4.3 8.9 10 9.7.4.1.9.3 1.1.6.1.3.1.7.1 1l-.2 1.1c0 .3-.3 1.3 1.1.7 1.4-.6 7.4-4.4 10.1-7.5 1.8-2 2.7-4 2.7-6.2z"/></svg><span class="t">加 LINE</span></a>
+
+
 <script>
   const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:0.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
@@ -744,50 +816,124 @@
 </script>
 <script>
 (()=>{
-  const sec=document.getElementById('why'),cv=sec&&sec.querySelector('.why-stars');
-  if(!cv||!cv.getContext)return;
-  const ctx=cv.getContext('2d'),rm=matchMedia('(prefers-reduced-motion: reduce)');
-  const COLORS=['#ffffff','#ffe2aa'];
-  let W=0,H=0,stars=[],raf=0,last=0,vis=false;
+  // .insight 與 #why 各一張 canvas，座標都以 .insight 頂端為 0、共用同一時間軸，流沙才會跨區連續
+  const sA=document.querySelector('.insight'),sB=document.getElementById('why');
+  const cA=sA&&sA.querySelector('.why-stars'),cB=sB&&sB.querySelector('.why-stars');
+  if(!cA||!cB||!cA.getContext)return;
+  const Ls=[{s:sA,cv:cA,x:cA.getContext('2d'),top:0,h:0},{s:sB,cv:cB,x:cB.getContext('2d'),top:0,h:0}];
+  const rm=matchMedia('(prefers-reduced-motion: reduce)');
+  const SAND=['#F3C262','#FFD36A','#ffe2aa','#E0A93F'];
+  const CFG={sandDesk:15,sandMob:10,starDesk:34,starMob:18,sandAlpha:1,starAlpha:1,speed:1,dimText:.28};
+  const TH=.36,CS=Math.cos(TH),SN=Math.sin(TH);
+  let W=0,H=0,mob=false,sand=[],stars=[],dim=[],aMin=0,aLen=1,raf=0,last=0,vA=false,vB=false,frames=0,pend=0;
+  const T0=performance.now();
+  function rng(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  function sprite(rays){
+    const S=64,m=S/2,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');
+    if(rays){
+      for(const v of [0,1]){const lg=v?g.createLinearGradient(m,0,m,S):g.createLinearGradient(0,m,S,m);
+        lg.addColorStop(0,'rgba(255,226,170,0)');lg.addColorStop(.5,'rgba(255,236,196,.95)');lg.addColorStop(1,'rgba(255,226,170,0)');
+        g.fillStyle=lg;v?g.fillRect(m-.9,0,1.8,S):g.fillRect(0,m-.9,S,1.8);}
+    }else{
+      const rg=g.createRadialGradient(m,m,0,m,m,m);
+      rg.addColorStop(0,'rgba(255,244,214,1)');rg.addColorStop(.13,'rgba(255,211,106,.95)');rg.addColorStop(.32,'rgba(243,194,98,.3)');rg.addColorStop(1,'rgba(243,194,98,0)');
+      g.fillStyle=rg;g.fillRect(0,0,S,S);
+    }
+    return c;
+  }
+  const GLOW=sprite(0),RAYS=sprite(1);
+  function box(el,o){const r=el.getBoundingClientRect();return{x0:r.left-o.left,y0:r.top-o.top,x1:r.right-o.left,y1:r.bottom-o.top};}
+  function dimAt(x,y){
+    let f=1;
+    for(const d of dim){const dx=Math.max(d.x0-x,0,x-d.x1),dy=Math.max(d.y0-y,0,y-d.y1),q=Math.hypot(dx,dy);
+      if(q<32){const k=CFG.dimText+(1-CFG.dimText)*q/32;if(k<f)f=k;}}
+    return f;
+  }
   function build(){
-    const w=sec.clientWidth,h=sec.clientHeight;
-    if(!w||!h||(w===W&&Math.abs(h-H)<40&&stars.length))return;
-    W=w;H=h;
+    pend=0;
+    const o=sA.getBoundingClientRect(),ob=sB.getBoundingClientRect(),w=sA.clientWidth;
+    const hA=sA.offsetHeight,hB=sB.offsetHeight,topB=Math.round(ob.top-o.top);
+    if(!w||!hA||!hB)return;
+    const nh=topB+hB;
+    if(w===W&&nh===H&&Ls[0].h===hA)return;
+    W=w;H=nh;mob=w<760;
     const d=Math.min(window.devicePixelRatio||1,2);
-    cv.width=Math.round(w*d);cv.height=Math.round(h*d);
-    ctx.setTransform(d,0,0,d,0,0);
-    // 手機省電：每顆星分到的面積較大，總數也封頂
-    const n=Math.min(1400,Math.round(w*h/(w<600?1500:900)));
+    Ls[0].top=0;Ls[0].h=hA;Ls[1].top=topB;Ls[1].h=hB;
+    for(const L of Ls){L.cv.width=Math.round(W*d);L.cv.height=Math.round(L.h*d);L.x.setTransform(d,0,0,d,0,0);}
+    dim=[...sA.querySelectorAll('h2,figcaption'),...sB.querySelectorAll('.sec-head')].map(e=>box(e,o));
+    const block=dim.concat([...sA.querySelectorAll('.ins-shot img'),...sB.querySelectorAll('.step-img')].map(e=>box(e,o)));
+    // 沙粒用「沿流向 a／垂直流向 u」座標存，a 隨時間前進、u 固定，一縷縷的沙帶才不會散掉
+    aMin=-24;aLen=W*CS+H*SN+48;const uMin=-W*SN-24,uLen=W*SN+H*CS+48;
+    const R=rng(943),P=mob?170:250,ph=R()*6.283;
+    const n=Math.round(aLen*uLen*(mob?CFG.sandMob:CFG.sandDesk)/1e5);
+    sand=[];
+    while(sand.length<n){
+      const u=uMin+R()*uLen,band=Math.pow(.5+.5*Math.sin(u/P*6.283+ph),3);
+      if(R()>.22+.78*band)continue;
+      const big=R();
+      sand.push({a:aMin+R()*aLen,u,v:(.012+R()*.016)*CFG.speed,r:big>.82?1.25+R()*.55:.6+R()*.65,al:.3+R()*.55,
+        c:R()<.55?0:R()<.5?1:R()<.6?2:3,wa:5+R()*11,wk:.004+R()*.004,wp:R()*6.283,tl:2+R()*4});
+    }
+    const ns=Math.max(4,Math.round((mob?CFG.starMob:CFG.starDesk)*H/Math.max(innerHeight,500)));
     stars=[];
-    for(let i=0;i<n;i++){
-      const big=Math.random()>.85;
-      stars.push({x:Math.random()*w,y:Math.random()*h,s:big?1.1+Math.random()*.7:.6+Math.random()*.5,
-        a:.3+Math.random()*.6,p:3000+Math.random()*5000,o:Math.random()*6.283,c:Math.random()<.18?1:0});
+    for(let i=0,tries=0;i<ns&&tries<ns*60;tries++){
+      const x=10+R()*(W-20),y=10+R()*(H-20);
+      if(block.some(b=>x>b.x0-14&&x<b.x1+14&&y>b.y0-14&&y<b.y1+14))continue;
+      if(stars.some(s=>Math.abs(s.x-x)<40&&Math.abs(s.y-y)<40))continue;
+      stars.push({x,y,D:2.4+R()*2.6,p:2000+R()*3000,o:R()*6.283,al:.55+R()*.45,cross:R()<.2});i++;
     }
-    stars.sort((a,b)=>a.c-b.c);
-    draw(performance.now());
+    draw(rm.matches?0:performance.now()-T0,true);
   }
-  function draw(t){
-    ctx.clearRect(0,0,W,H);
-    let c=-1;
-    for(const st of stars){
-      if(st.c!==c){c=st.c;ctx.fillStyle=COLORS[c];}
-      const k=rm.matches?.75:.15+.85*(.5+.5*Math.sin(t/st.p*6.283+st.o));
-      ctx.globalAlpha=st.a*k;
-      if(st.s>1){ctx.beginPath();ctx.arc(st.x,st.y,st.s/2,0,6.283);ctx.fill();}
-      else ctx.fillRect(st.x,st.y,st.s,st.s);
+  function sched(){if(!pend)pend=requestAnimationFrame(build);}
+  function onLayers(y,pad,fn){for(const L of Ls)if(y+pad>=L.top&&y-pad<=L.top+L.h)fn(L.x,y-L.top);}
+  function lum(s,t){
+    if(rm.matches)return s.o<3.14?.6:0;
+    const k=Math.sin(t/s.p*6.283+s.o);return k>0?Math.pow(k,1.6):0;
+  }
+  function draw(t,full){
+    if(!W)return;
+    let v0=0,v1=H;
+    if(!full){const top=sA.getBoundingClientRect().top;v0=Math.max(0,-top-40);v1=Math.min(H,-top+innerHeight+40);if(v1<=v0)return;}
+    for(const L of Ls){const y0=Math.max(v0,L.top)-L.top,y1=Math.min(v1,L.top+L.h)-L.top;if(y1>y0)L.x.clearRect(0,y0,W,y1-y0);}
+    for(const g of sand){
+      let a=g.a+(rm.matches?0:g.v*t);a=aMin+((a-aMin)%aLen+aLen)%aLen;
+      const w=g.wa*Math.sin(a*g.wk+t*.0005+g.wp);
+      const x=a*CS-(g.u+w)*SN,y=a*SN+(g.u+w)*CS;
+      if(x<-6||x>W+6||y<v0||y>v1)continue;
+      const al=g.al*CFG.sandAlpha*dimAt(x,y);
+      onLayers(y,8,(c,ly)=>{
+        c.fillStyle=c.strokeStyle=SAND[g.c];
+        c.globalAlpha=al*.35;c.lineWidth=g.r*.7;c.beginPath();c.moveTo(x-CS*g.tl,ly-SN*g.tl);c.lineTo(x,ly);c.stroke();
+        c.globalAlpha=al;
+        if(g.r<1.1)c.fillRect(x-g.r/2,ly-g.r/2,g.r,g.r);else{c.beginPath();c.arc(x,ly,g.r/2,0,6.283);c.fill();}
+      });
     }
-    ctx.globalAlpha=1;
+    for(const s of stars){
+      if(s.y<v0-30||s.y>v1+30)continue;
+      const k=lum(s,t);if(k<.02)continue;
+      const al=k*s.al*CFG.starAlpha,G=s.D*4.2,Rr=s.D*(5+3*k);
+      onLayers(s.y,Rr,(c,ly)=>{
+        c.globalAlpha=al;c.drawImage(GLOW,s.x-G/2,ly-G/2,G,G);
+        if(s.cross){c.globalAlpha=al*.85;c.drawImage(RAYS,s.x-Rr/2,ly-Rr/2,Rr,Rr);}
+      });
+    }
+    for(const L of Ls)L.x.globalAlpha=1;
   }
-  // 緩慢閃爍不需要 60fps，約 15fps 重畫就夠順，省電
-  function loop(t){raf=requestAnimationFrame(loop);if(t-last<66)return;last=t;draw(t);}
-  function start(){if(!raf&&vis&&!rm.matches&&!document.hidden)raf=requestAnimationFrame(loop);}
+  // 緩慢流動 30fps 就夠順，省電
+  function loop(t){raf=requestAnimationFrame(loop);if(t-last<32)return;last=t;frames++;draw(t-T0,false);}
+  function start(){if(!raf&&(vA||vB)&&!rm.matches&&!document.hidden)raf=requestAnimationFrame(loop);}
   function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}}
-  new IntersectionObserver(es=>{vis=es[0].isIntersecting;vis?start():stop();}).observe(sec);
+  const io=new IntersectionObserver(es=>{for(const e of es){if(e.target===sA)vA=e.isIntersecting;else vB=e.isIntersecting;}(vA||vB)?start():stop();});
+  io.observe(sA);io.observe(sB);
   document.addEventListener('visibilitychange',()=>{document.hidden?stop():start();});
-  const onRm=()=>{stop();draw(performance.now());start();};
+  const onRm=()=>{stop();draw(rm.matches?0:performance.now()-T0,true);start();};
   rm.addEventListener?rm.addEventListener('change',onRm):rm.addListener(onRm);
-  window.ResizeObserver?new ResizeObserver(build).observe(sec):window.addEventListener('resize',build);
+  if(window.ResizeObserver){const ro=new ResizeObserver(sched);ro.observe(sA);ro.observe(sB);}else window.addEventListener('resize',sched);
+  // 除錯用讀數（驗證腳本讀，不輸出 console）
+  sB._gf=()=>{const top=sA.getBoundingClientRect().top,v0=-top,v1=v0+innerHeight,t=performance.now()-T0;let vs=0,lit=0;
+    for(const g of sand){let a=g.a+(rm.matches?0:g.v*t);a=aMin+((a-aMin)%aLen+aLen)%aLen;const w=g.wa*Math.sin(a*g.wk+t*.0005+g.wp),x=a*CS-(g.u+w)*SN,y=a*SN+(g.u+w)*CS;if(x>=0&&x<=W&&y>=v0&&y<=v1)vs++;}
+    for(const s of stars)if(s.y>=v0&&s.y<=v1&&lum(s,t)>.15)lit++;
+    return{frames,running:!!raf,W,H,sand:sand.length,stars:stars.length,visSand:vs,litStars:lit,visArea:W*Math.max(0,Math.min(v1,H)-Math.max(v0,0))};};
   build();
 })();
 </script>
@@ -848,7 +994,7 @@
   .sb-so:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 8px 20px rgba(0,0,0,.22);}
   .sb-so svg{width:19px;height:19px;flex:none;}
   .sb-yt{background:#FF0000;}
-  .sb-line{background:#06C755;}
+  .sb-line{background:#06C755;}.sb-fb{background:#1877F2;}
   .sb-ig{background:linear-gradient(45deg,#F9CE34 0%,#EE2A7B 48%,#6228D7 100%);}
   .sb-tt{background:#111;box-shadow:0 4px 14px rgba(0,0,0,.16),inset 0 0 0 1.5px rgba(255,255,255,.3);}
   .sb-tt:hover{box-shadow:0 8px 20px rgba(0,0,0,.22),inset 0 0 0 1.5px rgba(255,255,255,.45);}
@@ -859,7 +1005,7 @@
   var msgs=[
     '嗨！我是<b>燈寶</b> 💡 要不要先上一堂 <a href="login.html">免費課</a>？',
     '3 分鐘測出孩子的學習力！<a href="quiz.html">馬上免費檢測</a> 📝',
-    '記東西用「畫面」記，比死背好記 10 倍喔！',
+    '記東西用「畫面」記，比死背輕鬆太多喔！',
     '考試快到了嗎？試試 <a href="article-exam-prep.html">間隔複習</a> 📅',
     '孩子讀書坐不住？<a href="article-focus.html">6 個方法幫他專注</a> ✨',
     '記憶宮殿超神奇～<a href="article-memory-palace.html">教你蓋一座</a> 🏰',
@@ -870,7 +1016,10 @@
   var hovering=false;
   btn.addEventListener('mouseenter',function(){hovering=true;});
   btn.addEventListener('mouseleave',function(){hovering=false;});
-  function say(){ i=(i+1)%msgs.length; b.innerHTML='<span class="nb-name">燈寶</span>'+msgs[i]; b.classList.add('show'); clearTimeout(t); t=setTimeout(function(){b.classList.remove('show');},7000); }
+  // 主按鈕（data-cta）不能被燈寶或對話泡泡蓋住
+  function ctaHit(r){ var L=document.querySelectorAll('[data-cta]'); for(var k=0;k<L.length;k++){ var c=L[k].getBoundingClientRect(); if(c.width&&c.bottom>0&&c.top<H()&&r.left<c.right+8&&r.right>c.left-8&&r.top<c.bottom+8&&r.bottom>c.top-8) return true; } return false; }
+  window.addEventListener('scroll',function(){ if(b.classList.contains('show')&&ctaHit(b.getBoundingClientRect())) b.classList.remove('show'); },{passive:true});
+  function say(){ i=(i+1)%msgs.length; b.innerHTML='<span class="nb-name">燈寶</span>'+msgs[i]; if(ctaHit(b.getBoundingClientRect())||ctaHit(box.getBoundingClientRect())){ b.classList.remove('show'); return; } b.classList.add('show'); clearTimeout(t); t=setTimeout(function(){b.classList.remove('show');},7000); }
   btn.addEventListener('click',say);
   // ── 位置 & 飛行 ──
   var W=function(){return window.innerWidth;}, H=function(){return window.innerHeight;};
@@ -893,8 +1042,9 @@
     if(window.__nbDrag || hovering || b.classList.contains('show')) return;   // 說話或被摸摸時不飛
     if(document.hidden) return;
     var m=16, bw=90, bh=110;
-    var x = m + Math.random()*Math.max(1, W()-bw-m*2);
-    var y = 150 + Math.random()*Math.max(1, H()-bh-150-m);
+    var x, y, n=0;
+    do { x = m + Math.random()*Math.max(1, W()-bw-m*2); y = 150 + Math.random()*Math.max(1, H()-bh-150-m); n++; }
+    while(n<15 && (function(){ var ox=curX, oy=curY; place(x,y); var hit=ctaHit({left:curX,top:curY,right:curX+bw,bottom:curY+bh}); curX=ox; curY=oy; return hit; })());
     box.classList.toggle('face-left', x < curX);
     box.classList.add('flying');
     place(x,y);
@@ -1066,5 +1216,8 @@
 })();
 </script>
 <!-- SB-ANN:END -->
+<script id="cta1130">
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('[data-cta]'):null;if(!a||typeof window.gtag!=='function')return;try{gtag('event','cta_click',{page:'index.html',cta:a.getAttribute('data-cta')});}catch(err){}});
+</script>
 </body>
 </html>

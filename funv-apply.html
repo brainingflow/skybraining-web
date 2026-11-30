@@ -79,6 +79,7 @@
 .f:last-child{margin-bottom:0;}
 .f .q{display:block;font-weight:700;font-size:16.5px;color:var(--indigo);line-height:1.65;margin-bottom:6px;}
 .f .req{color:#d7263d;margin-left:5px;}
+.f .qno{display:block;font-size:14px;font-weight:700;color:#d7263d;line-height:1.4;margin-bottom:2px;}
 .f .hint{font-size:16px;color:var(--ink-soft);line-height:1.8;margin:0 0 9px;}
 .f input[type=text],.f input[type=tel],.f input[type=email],.f input[type=date],.f input[type=month],.f textarea{
   display:block;width:100%;min-height:52px;font-family:var(--sans);font-size:16px;color:var(--ink);line-height:1.7;
@@ -102,12 +103,6 @@
 .course-badge .cb-label{white-space:nowrap;}
 .course-badge b{color:var(--indigo);font-weight:700;}
 .f.bad input,.f.bad textarea,.f.bad .opt{border-color:#d7263d;}
-.bday{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
-.bday select{display:block;width:100%;min-width:0;min-height:52px;font-family:var(--sans);font-size:16px;color:var(--ink);line-height:1.7;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235a5e79' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 11px center/12px 8px;border:1.5px solid var(--hair);border-radius:14px;padding:13px 30px 13px 13px;-webkit-appearance:none;appearance:none;cursor:pointer;}
-.bday select:has(option[value=""]:checked){color:#a7abc2;}
-.bday option{color:var(--ink);}
-.bday select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(22,176,168,.16);}
-.f.bad .bday select{border-color:#d7263d;}
 .err{display:none;margin-top:7px;font-size:16px;line-height:1.7;color:#d7263d;font-weight:500;}
 .err.on{display:block;}
 .hp{position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;}
@@ -192,7 +187,7 @@ fieldset.f legend{padding:0;}
       <div class="note">
         <ol>
           <li class="hot">你有保勞保嗎？如果有，請先問勞保局、工會「什麼時候開始保險的」。</li>
-          <li class="hot">準備你的身分證（我們公司寄件後即刪除）。</li>
+          <li class="hot">準備你的身分證（我們公司結案後即刪除）。</li>
           <li>本公司會協助你把資料處理完並寄出；填寫資料後會打電話給你，嚴謹執行。</li>
         </ol>
       </div>
@@ -250,13 +245,8 @@ fieldset.f legend{padding:0;}
       </div>
 
       <div class="f" data-name="birthday" data-kind="text" data-req="1" data-rule="birthday" data-msg="請選生日。">
-        <label class="q" for="q7y">生日<span class="req">*</span></label>
-        <input type="hidden" id="q7">
-        <div class="bday">
-          <select id="q7y" aria-label="生日年" autocomplete="bday-year"><option value="">年</option></select>
-          <select id="q7m" aria-label="生日月" autocomplete="bday-month"><option value="">月</option></select>
-          <select id="q7d" aria-label="生日日" autocomplete="bday-day"><option value="">日</option></select>
-        </div>
+        <label class="q" for="q7">生日<span class="req">*</span></label>
+        <input type="date" id="q7" autocomplete="bday">
         <p class="err"></p>
       </div>
 
@@ -281,11 +271,11 @@ fieldset.f legend{padding:0;}
 
     <div class="card">
       <h2>身分證正反面</h2>
-      <p class="priv"><b>只用於補助申請，申請後刪除。</b>照片只會給承辦人員做補助申請用，申請完成後我們就刪除，不做其他用途。詳細做法看<a href="privacy.html" target="_blank" rel="noopener">隱私權政策</a>。</p>
+      <p class="priv"><b>只用於補助申請，結案後刪除。</b>照片只會給承辦人員做補助申請用，結案後我們就刪除，不做其他用途。詳細做法看<a href="privacy.html" target="_blank" rel="noopener">隱私權政策</a>。</p>
 
       <div class="f" data-name="id_front" data-kind="file" data-file="front" data-req="1" data-msg="請拍一張身分證正面。">
         <span class="q">身分證正面（請拍很清楚）<span class="req">*</span></span>
-        <p class="hint">檔案「申請補助後刪除」・手機直接拍照最穩，系統會自動縮圖</p>
+        <p class="hint">檔案「結案後刪除」・手機直接拍照最穩，系統會自動縮圖</p>
         <div class="shot">
           <input type="file" id="q5" accept="image/*">
           <label class="pick" for="q5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 7.2 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9zm3 5.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg>拍照／選檔案</label>
@@ -297,7 +287,7 @@ fieldset.f legend{padding:0;}
 
       <div class="f" data-name="id_back" data-kind="file" data-file="back" data-req="1" data-msg="請拍一張身分證背面。">
         <span class="q">身分證背面（請拍很清楚）<span class="req">*</span></span>
-        <p class="hint">檔案「申請補助後刪除」・手機直接拍照最穩，系統會自動縮圖</p>
+        <p class="hint">檔案「結案後刪除」・手機直接拍照最穩，系統會自動縮圖</p>
         <div class="shot">
           <input type="file" id="q6" accept="image/*">
           <label class="pick" for="q6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 7.2 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9zm3 5.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg>拍照／選檔案</label>
@@ -309,7 +299,7 @@ fieldset.f legend{padding:0;}
 
       <div class="f" data-name="passbook" data-kind="file" data-file="passbook">
         <span class="q">匯款帳簿封面照片（有的話請一起上傳，沒有可以先送出）</span>
-        <p class="hint">用來核對補助匯款帳號；我們公司寄件後即刪除・手機直接拍照最穩，系統會自動縮圖</p>
+        <p class="hint">用來核對補助匯款帳號；我們公司結案後即刪除・手機直接拍照最穩，系統會自動縮圖</p>
         <div class="shot">
           <input type="file" id="q31" accept="image/*">
           <label class="pick" for="q31"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 7.2 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9zm3 5.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg>拍照／選檔案</label>
@@ -570,6 +560,18 @@ fieldset.f legend{padding:0;}
   var picked = { front:null, back:null };
   var busy = {}, fileErr = {};
   var PAGE = location.pathname.replace(/^\//, '') || 'index.html';
+  var qNo = 0;
+
+  /* 題號由程式依序編，增減欄位不會錯號；固定值的課程徽章沒有 .q，不算題目 */
+  [].forEach.call(form.querySelectorAll('.f'), function(f){
+    var q = [].filter.call(f.children, function(c){ return c.classList.contains('q'); })[0];
+    if(!q) return;
+    var no = document.createElement('span');
+    no.className = 'qno';
+    no.textContent = '問題' + (++qNo);
+    q.insertBefore(document.createTextNode(' '), q.firstChild);
+    q.insertBefore(no, q.firstChild);
+  });
 
   /* ── 步驟切換 ── */
   function showStep(n){
@@ -955,26 +957,7 @@ fieldset.f legend{padding:0;}
   document.getElementById('q4').addEventListener('blur', function(){
     this.value = this.value.trim().toUpperCase();
   });
-  /* ── 生日：年／月／日三個下拉，三個都選才寫進 #q7（yyyy-mm-dd）── */
-  (function(){
-    var hid = document.getElementById('q7');
-    var y = document.getElementById('q7y'), m = document.getElementById('q7m'), d = document.getElementById('q7d');
-    var i, maxY = new Date().getFullYear() - 5;
-    for(i = maxY; i >= 1930; i--) y.add(new Option(String(i), String(i)));
-    for(i = 1; i <= 12; i++) m.add(new Option(String(i), String(i)));
-    function pad(n){ return (n < 10 ? '0' : '') + n; }
-    function sync(){
-      // 年還沒選時用閏年 2000 算，2 月先給 29 天，選了年再縮成 28
-      var n = m.value ? new Date(+y.value || 2000, +m.value, 0).getDate() : 31;
-      var keep = d.value;
-      while(d.options.length - 1 > n) d.remove(d.options.length - 1);
-      for(i = d.options.length; i <= n; i++) d.add(new Option(String(i), String(i)));
-      d.value = +keep > n ? '' : keep;
-      hid.value = (y.value && m.value && d.value) ? y.value + '-' + pad(+m.value) + '-' + pad(+d.value) : '';
-    }
-    [y, m, d].forEach(function(s){ s.addEventListener('change', sync); });
-    sync();
-  })();
+  document.getElementById('q7').setAttribute('max', todayStr());
 
   showStep(1);
   inited = true;
