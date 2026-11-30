@@ -183,6 +183,7 @@
   .voice{padding:0 0 clamp(40px,6vw,60px);}
   .voice h2{font-weight:800;font-size:clamp(24px,3.6vw,38px);text-align:center;color:var(--indigo);margin-bottom:24px;}
   .voice-grid{max-width:820px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+  .voice-grid>.vcard:only-child{grid-column:1/-1;max-width:560px;width:100%;justify-self:center;}
   @media(max-width:860px){.voice-grid{grid-template-columns:1fr;}}
   .vcard{position:relative;background:#fff;border:1px solid var(--hair);border-radius:18px;padding:24px 22px;box-shadow:var(--sh-sm);}
   .vq{position:absolute;top:14px;right:20px;font-family:var(--round);font-weight:800;font-size:44px;line-height:1;color:var(--paper-2);}
@@ -250,11 +251,108 @@
 
 </style>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Course", "name": "記憶力課程《過目不忘》", "alternateName": "兒童記憶力訓練課程《過目不忘》", "description": "Sky 老師的記憶力訓練課程：用圖像記憶與記憶宮殿，帶你把單字、課文、公式記得又快又牢。線上授課，全台皆可學。", "provider": {"@type": "EducationalOrganization", "@id": "https://skybraining.com/#org", "name": "強腦力 SkyBraining", "url": "https://skybraining.com/"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "instructor": {"@type": "Person", "@id": "https://skybraining.com/#sky", "name": "Sky 老師"}}, "offers": {"@type": "Offer", "price": "4200", "priceCurrency": "TWD", "availability": "https://schema.org/InStock", "url": "https://skybraining.com/course-memory.html", "category": "Paid"}}
+{"@context":"https://schema.org","@type":"Course","@id":"https://skybraining.com/course-memory.html#course","name":"記憶力課程《過目不忘》","alternateName":["記憶宮殿線上課程《過目不忘》","兒童記憶力訓練課程《過目不忘》","過目不忘"],"description":"《過目不忘》是強腦力 SkyBraining 的記憶力線上課程，也是一門記憶宮殿線上課程：Sky 老師帶你先練圖像記憶，把字變成畫面，再放進記憶宮殿，最後照間隔複習的節奏複習。6 個單元，用在英文單字、國語課文、公式、歷史年代與地理。適合 10 歲以上到 35 歲，買斷永久觀看 NT$4,200，全台線上可上。","url":"https://skybraining.com/course-memory.html","image":"https://skybraining.com/cover-course-memory.webp","inLanguage":"zh-Hant","about":[{"@type":"Thing","name":"記憶宮殿","alternateName":["宮殿記憶法","位置記憶法","Memory Palace"]},{"@type":"Thing","name":"圖像記憶"}],"teaches":["圖像記憶","記憶宮殿","用記憶宮殿記清單、順序與流程","英文單字與國語課文的記法","公式、歷史年代與地理的記法","間隔複習"],"audience":{"@type":"EducationalAudience","educationalRole":"student","audienceType":"10 歲以上到 35 歲"},"syllabusSections":[{"@type":"Syllabus","name":"01 為什麼死背記不住","description":"先弄懂大腦怎麼記，你才會願意換方法。"},{"@type":"Syllabus","name":"02 圖像記憶入門","description":"誇張、聯想、感官化，把抽象的字變成畫面。"},{"@type":"Syllabus","name":"03 記憶宮殿","description":"蓋你的第一座宮殿，記清單、順序、流程。"},{"@type":"Syllabus","name":"04 學科實戰一","description":"英文單字、國語課文。"},{"@type":"Syllabus","name":"05 學科實戰二","description":"公式、歷史年代、地理。"},{"@type":"Syllabus","name":"06 複習系統","description":"照間隔複習排，短期記得變長期記牢。"}],"provider":{"@type":"EducationalOrganization","@id":"https://skybraining.com/#org","name":"強腦力 SkyBraining","url":"https://skybraining.com/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","instructor":{"@type":"Person","@id":"https://skybraining.com/#sky","name":"Sky 老師"}},"offers":{"@type":"Offer","price":"4200","priceCurrency":"TWD","availability":"https://schema.org/InStock","url":"https://skybraining.com/course-memory.html","category":"Paid"}}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "幾歲上比較合適？", "acceptedAnswer": {"@type": "Answer", "text": "適合 10 歲以上到 35 歲。孩子 10 歲左右的話，建議你陪他看前幾堂，一起把方法用到日常功課上；國高中生或你自己要學，直接照課程節奏練習就好。"}}, {"@type": "Question", "name": "買斷之後可以看多久？", "acceptedAnswer": {"@type": "Answer", "text": "買斷制、永久觀看，沒有時間限制。你忘了就回去複習，也不會額外扣款。"}}, {"@type": "Question", "name": "和《瘋狂心智圖》有什麼不同？", "acceptedAnswer": {"@type": "Answer", "text": "《過目不忘》幫你練「記得住」（Level 1）；《瘋狂心智圖》幫你練「想得廣、用得出來」（Level 2）。建議先記憶、再思考。"}}, {"@type": "Question", "name": "怎麼付款？有電子發票嗎？", "acceptedAnswer": {"@type": "Answer", "text": "採用 Stripe 金流，你可以用信用卡或 Apple Pay 付款。付款成功後自動開立電子發票寄到你的 email。"}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"這門記憶宮殿課程教什麼？","acceptedAnswer":{"@type":"Answer","text":"第 03 單元專教記憶宮殿：蓋你的第一座宮殿，記清單、順序、流程。前面先練圖像記憶，後面用到單字、課文、公式、年代，最後排好複習。"}},{"@type":"Question","name":"幾歲上比較合適？","acceptedAnswer":{"@type":"Answer","text":"適合 10 歲以上到 35 歲。孩子 10 歲左右的話，建議你陪他看前幾堂，一起把方法用到日常功課上；國高中生或你自己要學，直接照課程節奏練習就好。"}},{"@type":"Question","name":"記憶力課程費用多少？","acceptedAnswer":{"@type":"Answer","text":"《過目不忘》線上課 NT$4,200，買斷永久觀看，沒有時間限制。想先試試，先免費上一堂「10 倍聯想力」，30 分鐘。"}},{"@type":"Question","name":"沒學過記憶宮殿，可以直接上嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。第 02 單元先練圖像記憶，第 03 單元才蓋第一座宮殿。想先看懂是什麼，讀〈記憶宮殿是什麼、怎麼用〉。"}},{"@type":"Question","name":"買斷之後可以看多久？","acceptedAnswer":{"@type":"Answer","text":"買斷制、永久觀看，沒有時間限制。你忘了就回去複習，也不會額外扣款。"}},{"@type":"Question","name":"記憶宮殿線上課程跟高雄實體課差在哪？","acceptedAnswer":{"@type":"Answer","text":"線上課《過目不忘》你在家反覆看、自己排進度，全台都能上；住高雄想有人當面帶，看高雄心智圖・記憶力實體課。"}},{"@type":"Question","name":"和《瘋狂心智圖》有什麼不同？","acceptedAnswer":{"@type":"Answer","text":"《過目不忘》幫你練「記得住」（Level 1）；心智圖線上課程《瘋狂心智圖》幫你練「想得廣、用得出來」（Level 2）。建議先記憶、再思考。"}},{"@type":"Question","name":"怎麼付款？有電子發票嗎？","acceptedAnswer":{"@type":"Answer","text":"採用 Stripe 金流，你可以用信用卡或 Apple Pay 付款。付款成功後自動開立電子發票寄到你的 email。"}}]}
 </script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://skybraining.com/"},{"@type":"ListItem","position":2,"name":"精品課程","item":"https://skybraining.com/courses.html"},{"@type":"ListItem","position":3,"name":"記憶力課程《過目不忘》","item":"https://skybraining.com/course-memory.html"}]}
+</script>
+<style>
+
+  .hero h2.kw{margin:12px auto 0;font-family:var(--round);font-weight:700;font-size:clamp(13px,1.6vw,15.5px);line-height:1.6;color:var(--ink-soft);max-width:40ch;opacity:.85;}
+  .hero .sub{margin-top:14px;font-size:clamp(16px,2vw,18.5px);color:var(--ink);font-weight:500;line-height:1.7;}
+  .hero-pts{list-style:none;max-width:22em;margin:14px auto 0;text-align:left;display:grid;gap:6px;}
+  .hero-pts li{position:relative;padding-left:26px;font-size:15.5px;line-height:1.6;color:var(--ink);}
+  .hero-pts li::before{content:"✓";position:absolute;left:2px;top:0;color:var(--accent-solid);font-weight:800;}
+  .hero-pts b{color:var(--indigo);}
+  .price-line{margin-top:16px;font-family:var(--round);font-weight:700;font-size:15.5px;color:var(--ink-soft);}
+  .price-line b{font-size:clamp(24px,3vw,30px);color:var(--indigo);}
+  .hero .cta-row{margin-top:16px;}
+  .hero .trust{margin-top:12px;line-height:1.7;}
+  .pain h2{margin-bottom:30px;}
+  .pcard p{font-size:14.5px;}
+  .gain h2,.stats h2{margin-bottom:28px;}
+  .cur .lead{margin-bottom:26px;}
+  .mod{padding:15px 20px;margin-bottom:10px;}
+  .mod h3{margin-bottom:1px;}
+  .brake{text-align:center;font-family:var(--round);font-weight:800;font-size:17px;color:var(--indigo);margin-top:16px;}
+  .txt-link{display:block;width:max-content;max-width:100%;margin:22px auto 0;font-family:var(--round);font-weight:700;font-size:15.5px;color:var(--accent-solid);border-bottom:2px solid var(--accent-soft);}
+  .more{max-width:820px;margin:12px auto 0;background:#fff;border:1px solid var(--hair);border-radius:14px;}
+  .more>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 20px;font-weight:700;font-size:15px;color:var(--indigo);}
+  .more>summary::-webkit-details-marker{display:none;}
+  .more>summary::after{content:"＋";flex:none;font-family:var(--round);font-weight:800;color:var(--accent-solid);}
+  .more[open]>summary::after{content:"－";}
+  .more>summary h2{font-family:var(--sans);font-weight:700;font-size:15px;line-height:1.6;color:var(--indigo);margin:0;text-align:left;}
+  .more-body{padding:0 20px 18px;font-size:14.5px;color:var(--ink-soft);line-height:1.9;}
+  .more-body a{color:var(--accent-solid);font-weight:700;}
+  .more-body .mstr-grid{grid-template-columns:1fr;gap:12px;}
+  .more-body .mcard{padding:18px;box-shadow:none;}
+  .more-body a.mcard{font-weight:400;color:inherit;}
+  .more-sec{padding:clamp(36px,6vw,56px) 0 0;}
+  .more-sec .wrap>h2{font-weight:800;font-size:clamp(22px,3.2vw,32px);text-align:center;color:var(--indigo);margin-bottom:18px;}
+  .buy-cta .price-line{color:rgba(255,255,255,.75);margin-top:14px;}
+  .buy-cta .price-line b{color:#fff;}
+  .buy-cta p.go{margin:10px 0 22px;}
+  .legal-more{margin-top:14px;}
+  .legal-more .more-body{font-size:13px;line-height:1.8;}
+  .duo{max-width:820px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:600px){.duo{grid-template-columns:1fr;}}
+  .duo-c{background:#fff;border:1px solid var(--hair);border-radius:18px;padding:20px 22px;box-shadow:var(--sh-sm);}
+  .duo-c.me{border:2px solid var(--accent-solid);}
+  .duo-c .lv{font-family:var(--round);font-weight:800;font-size:12.5px;letter-spacing:.1em;color:var(--ink-soft);}
+  .duo-c b{display:block;font-family:var(--round);font-size:18px;color:var(--indigo);margin:4px 0 2px;}
+  .duo-c p{font-size:14.5px;color:var(--ink-soft);line-height:1.7;}
+  .duo-c .pr{margin-top:8px;font-family:var(--round);font-weight:800;color:var(--indigo);}
+  .duo-c a{color:var(--accent-solid);font-weight:700;}
+  .duo-note{text-align:center;font-size:14px;color:var(--ink-soft);margin-top:14px;}
+  .shots{padding-top:clamp(36px,6vw,56px);}
+  .who{padding:clamp(36px,6vw,56px) 0 clamp(32px,5vw,48px);}
+  .faq-sec{padding:clamp(40px,6vw,64px) 0 clamp(20px,4vw,40px);}
+  @media(max-width:560px){
+    .pain,.cmp,.stats{padding:44px 0;}
+    .cur{padding:44px 0 32px;}
+    .gain{padding:0 0 44px;}
+    .pain h2,.gain h2,.stats h2{margin-bottom:20px;}
+    .pain-grid,.gain-grid{gap:10px;}
+    .pcard,.gcard{display:grid;grid-template-columns:40px 1fr;column-gap:12px;align-items:center;padding:14px 16px;}
+    .pcard .pi{font-size:24px;grid-row:span 2;}
+    .gcard .gi{width:40px;height:40px;font-size:20px;grid-row:span 2;}
+    .pcard b,.gcard b{margin:0 0 2px;font-size:15.5px;}
+    .cmp .lead{margin-bottom:24px;}
+    .cmp-grid{grid-template-columns:1fr 1fr;gap:12px;}
+    .vs{width:30px;height:30px;font-size:11px;border-width:2px;top:50%;}
+    .path{padding:14px 10px 12px;border-radius:16px;}
+    .path-head{flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:6px;}
+    .path-head b{font-size:14.5px;}
+    .ptag{font-size:11px;padding:3px 8px;}
+    .pstep{gap:6px;padding:3px 0;}
+    .pstep .n{width:20px;height:20px;font-size:11px;}
+    .pstep span{font-size:13px;line-height:1.45;padding-top:0;}
+    .parrow{display:none;}
+    .pend{padding-top:10px;}
+    .pend .loop,.pend .win{font-size:12px;padding:6px 10px;gap:4px;}
+    .duo{grid-template-columns:1fr 1fr;gap:10px;}
+    .duo-c{padding:14px 12px;}
+    .duo-c b{font-size:15.5px;}
+    .duo-c p{font-size:13px;line-height:1.6;}
+    .duo-c a{font-size:13px;}
+    .why-box p{line-height:1.8;}
+    .faq-q{font-size:14.5px;}
+    .stat-grid{gap:18px 12px;}
+    .mod{padding:12px 16px;gap:14px;}
+    .mod-n{width:34px;height:34px;font-size:13.5px;}
+    .mod h3{font-size:15.5px;}
+    .who-item{padding:13px 16px;}
+    .vcard{padding:18px;}
+    .vwho{margin-top:10px;}
+    .faq-q{padding:12px 16px;}
+    .faq-sec h2,.who h2,.voice h2,.shots h2{margin-bottom:18px;}
+    .buy-cta{padding:32px 20px;}
+    .buy-cta h2{font-size:22px;}
+  }
+</style>
 </head>
 <body>
 <nav>
@@ -278,17 +376,23 @@
 </div>
 </nav>
 
-<!-- ① 打破認知框架 -->
+<!-- ① 首屏 -->
 <header class="hero">
   <div class="wrap">
-    <span class="eyebrow">LEVEL 1・過目不忘</span>
+    <span class="eyebrow">LEVEL 1・記憶宮殿線上課《過目不忘》</span>
     <h1>記憶力課程：<br>把課本變成<em>畫面</em></h1>
-    <h2 style="margin:16px auto 0;font-family:var(--round);font-weight:700;font-size:clamp(14.5px,1.9vw,18px);line-height:1.65;color:var(--ink-soft);max-width:46ch;">兒童記憶力訓練課程《過目不忘》——圖像記憶×記憶宮殿的記憶力教學</h2>
-    <p class="sub">線上《過目不忘》・圖像記憶與記憶宮殿・買斷永久觀看 NT$4,200</p>
+    <h2 class="kw">兒童記憶力訓練課程《過目不忘》——圖像記憶×記憶宮殿的記憶力教學</h2>
+    <p class="sub">單字、課文、公式，用同一套方法記。</p>
+    <ul class="hero-pts">
+      <li><b>圖像記憶</b>：把字變成畫面</li>
+      <li><b>記憶宮殿</b>：給一長串內容固定的位置</li>
+      <li><b>複習節奏</b>：在快忘之前，再看一次</li>
+    </ul>
+    <p class="price-line"><b>NT$4,200</b>｜買斷永久觀看・6 個單元</p>
     <div class="cta-row">
-      <a class="btn-main" href="free.html">免費先上一堂《10 倍聯想力》</a>
+      <a class="btn-main" href="free.html">免費上一堂 10 倍聯想力 →</a>
     </div>
-    <div class="trust">適合 10 歲以上到 35 歲・買斷永久觀看・信用卡・Apple&nbsp;Pay・電子發票</div>
+    <div class="trust">免費・註冊就能看・30 分鐘<br>適合 10 歲以上到 35 歲・全台線上可上</div>
     <figure class="banner"><img src="cover-course-memory.webp" width="1600" height="840" alt="記憶力課程：把課本變成畫面" loading="lazy" decoding="async"></figure>
   </div>
 </header>
@@ -296,28 +400,12 @@
 <!-- ② 痛點 -->
 <section class="pain">
   <div class="wrap">
-    <h2 class="reveal">這些畫面，你家是不是每天<span style="white-space:nowrap">上演</span></h2>
-    <p class="lead reveal">你家孩子不是不努力，是沒有人教過他「怎麼記」</p>
+    <h2 class="reveal">背了就忘，是沒人教過你「怎麼記」</h2>
     <div class="pain-grid">
-      <div class="pcard reveal"><div class="pi">😤</div><b>背了就忘</b><p>昨晚你明明背得滾瓜爛熟，隔天小考腦中卻一片空白——整晚的努力直接歸零</p></div>
-      <div class="pcard reveal"><div class="pi">📖</div><b>唸書像拔河</b><p>你坐在書桌前 3 小時，真正進到腦袋的不到 30 分鐘，剩下全在跟瞌睡打仗</p></div>
-      <div class="pcard reveal"><div class="pi">😭</div><b>越背越沒自信</b><p>「我就是記性差」——你是不是也說過？這張標籤一貼就是一輩子</p></div>
-      <div class="pcard reveal"><div class="pi">🌙</div><b>全家陪熬夜</b><p>一到考前全家進入戒嚴狀態，孩子累，你比孩子更焦慮</p></div>
-      <div class="pcard reveal"><div class="pi">💸</div><b>補了進度，沒補方法</b><p>補習幫你顧好「進度」，「怎麼記」很少人教——兩件事，本來就要分工</p></div>
-      <div class="pcard reveal"><div class="pi">📉</div><b>分數卡死不動</b><p>方法用錯，你再努力都是原地踏步——這不是努力問題，是方法問題</p></div>
+      <div class="pcard reveal"><div class="pi">😤</div><b>背了就忘</b><p>昨晚背熟，隔天小考一片空白。</p></div>
+      <div class="pcard reveal"><div class="pi">📖</div><b>唸書像拔河</b><p>書桌前坐 3 小時，闔上書，腦袋一片空。</p></div>
+      <div class="pcard reveal"><div class="pi">💸</div><b>補了進度，沒補方法</b><p>補習顧進度，「怎麼記」是另一件事。</p></div>
     </div>
-  </div>
-</section>
-
-<!-- 共用區塊：為什麼學習力比一切都重要 -->
-<section class="why">
-  <div class="wrap">
-    <h2 class="reveal">你知道為什麼學習力比一切都重要嗎？</h2>
-    <div class="why-box reveal">
-      <p>你想想看，世界變得這麼快，誰能事先把你要用的知識全部教完？<strong>OpenAI 執行長 Sam Altman 在 2025 年 8 月的 People by WTF 播客訪談裡說，學習本身就有價值，而「學會怎麼學」這件事本身就是一種能力</strong>，一輩子都用得到；不論學的是電腦工程還是生物，先把「學東西」練好，之後學任何新東西都會快。</p>
-      <p>我不是要你少學知識，而是先把「怎麼學」練成一套你可以重複使用的流程。強腦力教的就是這一層：把記憶、聯想、心智圖變成你自己的方法。<strong>方法在手上，換科目、換考試、換時代，你都有辦法重新學一次</strong>。</p>
-    </div>
-    <div class="why-src">出處：People by WTF 播客（主持人 Nikhil Kamath），2025-08-14</div>
   </div>
 </section>
 
@@ -325,7 +413,7 @@
 <section class="cmp">
   <div class="wrap">
     <h2 class="reveal">同一本課本，你可以走兩條完全不同的路</h2>
-    <p class="lead reveal">左邊可能就是你現在的每一天，右邊是學會方法後的每一天——你想走哪一條？</p>
+    <p class="lead reveal">左邊是你現在的每一天，右邊是學會方法以後。</p>
     <div class="cmp-grid reveal">
       <div class="path bad">
         <div class="path-head"><b>你原本的學習路徑</b><span class="ptag">每天耗 3 小時</span></div>
@@ -361,24 +449,20 @@
 <!-- ③ 好處 -->
 <section class="gain">
   <div class="wrap">
-    <h2 class="reveal">學完這門課，你直接拿走這些</h2>
-    <p class="lead reveal">不是聽完很感動，是你隔天就能用在功課上的真本事</p>
+    <h2 class="reveal">學完，你帶走這 3 樣</h2>
     <div class="gain-grid">
-      <div class="gcard reveal"><div class="gi">🧠</div><b>一套用一輩子的記憶系統</b><p>不是零散口訣，是你能套用到任何科目、任何年齡的完整技術</p></div>
-      <div class="gcard reveal"><div class="gi">🖼</div><b>把任何課本變成畫面</b><p>單字、課文、公式、歷史年代——全部圖像化，好記到像作弊</p></div>
-      <div class="gcard reveal"><div class="gi">🏰</div><b>你自己的記憶宮殿</b><p>一次記住一長串內容，連順序都不會亂</p></div>
-      <div class="gcard reveal"><div class="gi">⏱</div><b>複習時間直接砍半</b><p>把時間還給睡眠和運動，成績反而更穩</p></div>
-      <div class="gcard reveal"><div class="gi">💪</div><b>「我記得住」的自信</b><p>你不再說自己記性差——這句話值回票價</p></div>
-      <div class="gcard reveal"><div class="gi">👨‍👩‍👧</div><b>全家都能用</b><p>爸媽記簡報、記名字一樣好用，你和孩子一起練效果翻倍</p></div>
+      <div class="gcard reveal"><div class="gi">🧠</div><b>一套系統，每科都能套</b><p>單字、課文、公式、年代，同一套方法。</p></div>
+      <div class="gcard reveal"><div class="gi">💪</div><b>「我記得住」的自信</b><p>你不再說自己記性差。</p></div>
+      <div class="gcard reveal"><div class="gi">👨‍👩‍👧</div><b>大人也用得上</b><p>記簡報、記名字一樣好用，和孩子一起練。</p></div>
     </div>
+    <a class="txt-link reveal" href="course-thinking.html#why" data-cta>知識教不完，先學會「怎麼學」→</a>
   </div>
 </section>
 
 <!-- ④ 數字 -->
 <section class="stats">
   <div class="wrap">
-    <h2 class="reveal">這門課，讓你一眼看清</h2>
-    <p class="lead reveal">規格與數字，我都幫你整理在這裡</p>
+    <h2 class="reveal">規格，一眼看完</h2>
     <div class="stat-grid">
       <div class="stat reveal"><div class="num">6 個單元</div><div class="lab">從原理到實戰</div></div>
       <div class="stat reveal"><div class="num">10 歲＋</div><div class="lab">適合 10 歲以上到 35 歲</div></div>
@@ -391,34 +475,23 @@
 <!-- ⑤ 課程內容 -->
 <section class="cur" id="content">
   <div class="wrap">
-    <h2 class="reveal">你會學到什麼</h2>
-    <p class="lead reveal" style="max-width:54ch;margin-left:auto;margin-right:auto;text-align:left;font-size:15.5px;line-height:1.95;">你家孩子每天花在背誦上的時間，比你想的多。單字、課文、公式、年代，是不是多半靠一次一次重複硬記，考完就掉？《過目不忘》帶你換一條路：先把文字轉成畫面，再把畫面掛進一座自己的記憶宮殿，讓內容有地方放、有順序可循。<strong>這套系統源自世界腦力冠軍記憶大師</strong>，你可以套到任何科目，不是某一科的口訣。</p>
-    <div class="cur-note">＊單元名稱與數量將依正式課程內容調整</div>
-    <div class="mod reveal"><div class="mod-n">01</div><div><h3>先弄懂大腦為什麼記不住死背的東西，你才會願意換方法。</h3></div></div>
-    <div class="mod reveal"><div class="mod-n">02</div><div><h3>圖像記憶入門</h3><p>用誇張、聯想、感官化三個技巧，帶你把抽象的字變成記得住的畫面。</p></div></div>
-    <div class="mod reveal"><div class="mod-n">03</div><div><h3>記憶宮殿</h3><p>蓋出你自己的第一座宮殿，用來記清單、順序與流程。</p></div></div>
-    <div class="mod reveal"><div class="mod-n">04</div><div><h3>學科實戰一</h3><p>英文單字與國語課文，把方法套到你天天要背的題型。</p></div></div>
-    <div class="mod reveal"><div class="mod-n">05</div><div><h3>學科實戰二</h3><p>公式、歷史年代與地理，讓你每一科都用同一套方法。</p></div></div>
-    <div class="mod reveal"><div class="mod-n">06</div><div><h3>複習系統</h3><p>搭配間隔複習的節奏，幫你把短期記得變成長期記牢。</p></div></div>
-    <div class="mid-cta reveal"><a class="btn-main" href="free.html">免費先上一堂《10 倍聯想力》</a></div>
-  </div>
-</section>
-
-<section class="cur" style="padding:0 0 clamp(40px,6vw,60px);">
-  <div class="wrap">
-    <h2 class="reveal">這門課教的是記憶學，還是記憶方法？</h2>
-    <p class="lead reveal" style="max-width:56ch;margin-bottom:0;">兩個都有，重點是方法。<a href="memory-science.html" style="color:var(--accent-solid);font-weight:700;">記憶學</a>研究你的大腦怎麼編碼、儲存、提取；《過目不忘》把這些原理變成你每天用得上的動作：把字變成畫面、放進記憶宮殿、照遺忘曲線排複習。你不用先讀完理論，跟著單元練，原理會越練越清楚。</p>
-  </div>
-</section>
-<!-- 名人這樣學 -->
-<section class="mstr">
-  <div class="wrap">
-    <h2 class="reveal">你知道名人怎麼學嗎？</h2>
-    <div class="mstr-grid">
-      <a class="mcard reveal" href="article-master-tesla.html"><b>特斯拉：先在腦中跑一遍</b><p>特斯拉在自傳《My Inventions》裡自述，他能在腦中把一台機器裝起來、讓它運轉，再回頭看哪個零件會先壞。那是自述，不是實驗證據；但心像確實是你可以練的能力，也是圖像記憶的第一步——先讓內容在你腦中有畫面。</p><span class="mgo">讀這一篇 →</span></a>
-      <a class="mcard reveal" href="article-master-mendeleev.html"><b>門得列夫：把六十幾張卡片攤開</b><p>1869 年，門得列夫把六十幾種元素各寫成一張卡片，全部攤在桌上搬來搬去，週期表才長出來。你發現了嗎？他不是硬記，是把比較的工作交給桌面。你學記憶宮殿，用的就是同一個道理：先給資訊一個固定的位置。</p><span class="mgo">讀這一篇 →</span></a>
-      <a class="mcard reveal" href="article-master-davinci.html"><b>達文西：同一件事存兩份</b><p>達文西留下超過七千頁手稿，圖在中間，字繞著圖長。認知心理學的雙重編碼理論說，同一個概念同時存成字和圖，等於在腦中存了兩份，想起任何一份都能把另一份拉出來。你的筆記如果只抄字，就只存了一份。</p><span class="mgo">讀這一篇 →</span></a>
-    </div>
+    <h2 class="reveal">6 個單元，你會學到這些</h2>
+    <p class="lead reveal">《過目不忘》是一門記憶宮殿線上課程，<span style="white-space:nowrap">也教圖像記憶。</span><br>先把字變成畫面，再放進記憶宮殿，最後排好複習。</p>
+    <div class="mod reveal"><div class="mod-n">01</div><div><h3>為什麼死背記不住</h3><p>先弄懂大腦怎麼記，你才會願意換方法。</p></div></div>
+    <div class="mod reveal"><div class="mod-n">02</div><div><h3>圖像記憶入門</h3><p>誇張、聯想、感官化，把抽象的字變成畫面。</p></div></div>
+    <div class="mod reveal"><div class="mod-n">03</div><div><h3>記憶宮殿</h3><p>蓋你的第一座宮殿，記清單、順序、流程。</p></div></div>
+    <div class="mod reveal"><div class="mod-n">04</div><div><h3>學科實戰一</h3><p>英文單字、國語課文。</p></div></div>
+    <div class="mod reveal"><div class="mod-n">05</div><div><h3>學科實戰二</h3><p>公式、歷史年代、地理。</p></div></div>
+    <div class="mod reveal"><div class="mod-n">06</div><div><h3>複習系統</h3><p>照間隔複習排，短期記得變長期記牢。</p></div></div>
+    <details class="more">
+      <summary>《過目不忘》完整課程說明</summary>
+      <div class="more-body"><p>《過目不忘》是強腦力 SkyBraining 的記憶力線上課程，也是一門記憶宮殿線上課程：Sky 老師帶你先練圖像記憶，把字變成畫面，再放進記憶宮殿，最後照間隔複習的節奏複習。6 個單元，用在英文單字、國語課文、公式、歷史年代與地理。適合 10 歲以上到 35 歲，買斷永久觀看 NT$4,200，全台線上可上。</p><p style="margin-top:12px;">你家孩子每天花在背誦上的時間，比你想的多。單字、課文、公式、年代，是不是多半靠一次一次重複硬記，考完就掉？《過目不忘》帶你換一條路：先把文字轉成畫面，再把畫面掛進一座自己的記憶宮殿，讓內容有地方放、有順序可循。<strong>這套系統源自世界腦力冠軍記憶大師</strong>，你可以套到任何科目，不是某一科的口訣。</p><ul style="margin:10px 0 0;padding-left:1.2em;"><li>圖像記憶入門：用誇張、聯想、感官化三個技巧，帶你把抽象的字變成記得住的畫面。</li><li>記憶宮殿：蓋出你自己的第一座宮殿，用來記清單、順序與流程。</li><li>學科實戰一：英文單字與國語課文，把方法套到你天天要背的題型。</li><li>學科實戰二：公式、歷史年代與地理，讓你每一科都用同一套方法。</li><li>複習系統：搭配間隔複習的節奏，幫你把短期記得變成長期記牢。</li></ul></div>
+    </details>
+    <details class="more">
+      <summary><h2>這門課教的是記憶學，還是記憶方法？</h2></summary>
+      <div class="more-body"><p>兩個都有，重點是方法。<a href="memory-science.html" style="color:var(--accent-solid);font-weight:700;">記憶學</a>研究你的大腦怎麼編碼、儲存、提取；《過目不忘》把這些原理變成你每天用得上的動作：把字變成畫面、放進記憶宮殿、照遺忘曲線排複習。你不用先讀完理論，跟著單元練，原理會越練越清楚。</p></div>
+    </details>
+    <div class="mid-cta reveal"><a class="btn-main" href="free.html">免費上一堂 10 倍聯想力 →</a></div>
   </div>
 </section>
 
@@ -436,11 +509,11 @@
 <!-- 適合誰 -->
 <section class="who">
   <div class="wrap">
-    <h2 class="reveal">這門課適合你嗎？</h2>
+    <h2 class="reveal">這門課適合你，如果：</h2>
     <div class="who-list">
-      <div class="who-item reveal"><span class="who-k" aria-hidden="true">✓</span><p>你家孩子每天花很多時間背誦，隔天卻想不起來。</p></div>
-      <div class="who-item reveal"><span class="who-k" aria-hidden="true">✓</span><p>你是國中小或高中生，想把單字、課文、公式用同一套方法處理。</p></div>
-      <div class="who-item reveal"><span class="who-k" aria-hidden="true">✓</span><p>你是爸媽，自己也想記得住簡報與名字（課程適合 10 歲以上到 35 歲）。</p></div>
+      <div class="who-item reveal"><span class="who-k" aria-hidden="true">✓</span><p>你家孩子背很久，隔天就忘。</p></div>
+      <div class="who-item reveal"><span class="who-k" aria-hidden="true">✓</span><p>你是學生，想用同一套方法背單字、課文、公式。</p></div>
+      <div class="who-item reveal"><span class="who-k" aria-hidden="true">✓</span><p>你是大人，要記簡報、名字、證照內容。</p></div>
     </div>
   </div>
 </section>
@@ -451,23 +524,35 @@
     <h2 class="reveal">聽聽學員怎麼說</h2>
     <div class="voice-grid">
       <div class="vcard reveal"><span class="vq" aria-hidden="true">”</span><p>每天通勤 40 分鐘用來在腦中走一遍記憶宮殿，零碎時間全變成複習時間。</p><div class="vwho"><span class="vname">楊子霆</span><span class="vrole">17歲・高三學生</span></div></div>
-      <div class="vcard reveal"><span class="vq" aria-hidden="true">”</span><p>單字量從 2000 卡了一年，三個月拉到 5000，英文段考第一次上 90。</p><div class="vwho"><span class="vname">Kevin Liu</span><span class="vrole">17歲・高二學生</span></div></div>
     </div>
   </div>
 </section>
 
-<section style="padding:0 0 10px;">
+<!-- 延伸閱讀 -->
+<section class="more-sec" style="padding-top:0;">
   <div class="wrap">
-    <div class="legal-box reveal"><strong>購買前請留意：</strong>本課程為線上數位影音內容，屬「一經提供即完成之數位內容」。線上課不退費：完成付款即表示同意排除七天鑑賞期，沒有任何退費條件。付款採 Stripe 金流，成功後自動開立電子發票寄至您的 email。完整內容請見 <a href="refund.html" style="color:var(--accent-solid);">退款政策與電子發票說明</a></div>
+    <details class="more">
+      <summary>延伸閱讀：特斯拉、門得列夫、達文西怎麼記</summary>
+      <div class="more-body"><div class="mstr-grid">
+      <a class="mcard" href="article-master-tesla.html"><b>特斯拉：先在腦中跑一遍</b><p>特斯拉在自傳《My Inventions》裡自述，他能在腦中把一台機器裝起來、讓它運轉，再回頭看哪個零件會先壞。那是自述，不是實驗證據；但心像確實是你可以練的能力，也是圖像記憶的第一步——先讓內容在你腦中有畫面。</p><span class="mgo">讀這一篇 →</span></a>
+      <a class="mcard" href="article-master-mendeleev.html"><b>門得列夫：把六十幾張卡片攤開</b><p>1869 年，門得列夫把六十幾種元素各寫成一張卡片，全部攤在桌上搬來搬去，週期表才長出來。你發現了嗎？他不是硬記，是把比較的工作交給桌面。你學記憶宮殿，用的就是同一個道理：先給資訊一個固定的位置。</p><span class="mgo">讀這一篇 →</span></a>
+      <a class="mcard" href="article-master-davinci.html"><b>達文西：同一件事存兩份</b><p>達文西留下超過七千頁手稿，圖在中間，字繞著圖長。認知心理學的雙重編碼理論說，同一個概念同時存成字和圖，等於在腦中存了兩份，想起任何一份都能把另一份拉出來。你的筆記如果只抄字，就只存了一份。</p><span class="mgo">讀這一篇 →</span></a>
+    </div>
+  </div>
+    </details>
   </div>
 </section>
 
 <section class="faq-sec">
   <div class="wrap">
     <h2 class="reveal">你還有疑問？先看這裡</h2>
+    <div class="faq reveal"><button class="faq-q">這門記憶宮殿課程教什麼？<span class="pm">＋</span></button><div class="faq-a"><p>第 03 單元專教記憶宮殿：蓋你的第一座宮殿，記清單、順序、流程。前面先練圖像記憶，後面用到單字、課文、公式、年代，最後排好複習。</p></div></div>
     <div class="faq reveal"><button class="faq-q">幾歲上比較合適？<span class="pm">＋</span></button><div class="faq-a"><p>適合 10 歲以上到 35 歲。孩子 10 歲左右的話，建議你陪他看前幾堂，一起把方法用到日常功課上；國高中生或你自己要學，直接照課程節奏練習就好。</p></div></div>
+    <div class="faq reveal"><button class="faq-q">記憶力課程費用多少？<span class="pm">＋</span></button><div class="faq-a"><p>《過目不忘》線上課 NT$4,200，買斷永久觀看，沒有時間限制。想先試試，先免費上一堂<a href="free.html">「10 倍聯想力」</a>，30 分鐘。</p></div></div>
+    <div class="faq reveal"><button class="faq-q">沒學過記憶宮殿，可以直接上嗎？<span class="pm">＋</span></button><div class="faq-a"><p>可以。第 02 單元先練圖像記憶，第 03 單元才蓋第一座宮殿。想先看懂是什麼，讀〈<a href="article-memory-palace.html">記憶宮殿是什麼、怎麼用</a>〉。</p></div></div>
     <div class="faq reveal"><button class="faq-q">買斷之後可以看多久？<span class="pm">＋</span></button><div class="faq-a"><p>買斷制、永久觀看，沒有時間限制。你忘了就回去複習，也不會額外扣款。</p></div></div>
-    <div class="faq reveal"><button class="faq-q">和《瘋狂心智圖》有什麼不同？<span class="pm">＋</span></button><div class="faq-a"><p>《過目不忘》幫你練「記得住」（Level 1）；<a href="course-thinking.html">《瘋狂心智圖》</a>幫你練「想得廣、用得出來」（Level 2）。建議先記憶、再思考。</p></div></div>
+    <div class="faq reveal"><button class="faq-q">記憶宮殿線上課程跟高雄實體課差在哪？<span class="pm">＋</span></button><div class="faq-a"><p>線上課《過目不忘》你在家反覆看、自己排進度，全台都能上；住高雄想有人當面帶，看<a href="kaohsiung.html">高雄心智圖・記憶力實體課</a>。</p></div></div>
+    <div class="faq reveal"><button class="faq-q">和《瘋狂心智圖》有什麼不同？<span class="pm">＋</span></button><div class="faq-a"><p>《過目不忘》幫你練「記得住」（Level 1）；<a href="course-thinking.html">心智圖線上課程《瘋狂心智圖》</a>幫你練「想得廣、用得出來」（Level 2）。建議先記憶、再思考。</p></div></div>
     <div class="faq reveal"><button class="faq-q">怎麼付款？有電子發票嗎？<span class="pm">＋</span></button><div class="faq-a"><p>採用 Stripe 金流，你可以用信用卡或 Apple&nbsp;Pay 付款。付款成功後自動開立電子發票寄到你的 email。</p></div></div>
   </div>
 </section>
@@ -476,11 +561,16 @@
   <div class="wrap">
     <div class="buy-cta reveal">
       <h2>其實你不是記性差，只是沒學過記憶的方法。</h2>
-      <p>想先確認方法合不合你用？花 30 分鐘，看老師把字變成畫面。</p>
+      <p class="price-line"><b>NT$4,200</b>｜買斷永久觀看</p>
+      <p class="go">先花 30 分鐘，看老師把字變成畫面。</p>
       <div class="cta-row">
-        <a class="btn-main" href="free.html">免費先上一堂《10 倍聯想力》</a>
+        <a class="btn-main" href="free.html">免費上一堂 10 倍聯想力 →</a>
       </div>
     </div>
+    <details class="more legal-more">
+      <summary>購買須知（退費・付款・電子發票）</summary>
+      <div class="more-body"><strong>購買前請留意：</strong>本課程為線上數位影音內容，屬「一經提供即完成之數位內容」。線上課不退費：完成付款即表示同意排除七天鑑賞期，沒有任何退費條件。付款採 Stripe 金流，成功後自動開立電子發票寄至您的 email。完整內容請見 <a href="refund.html" style="color:var(--accent-solid);">退款政策與電子發票說明</a></div>
+    </details>
   </div>
 </section>
 
@@ -767,5 +857,14 @@
 })();
 </script>
 <!-- SB-ANN:END -->
+<script>
+(function(){
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a.btn-main,a[data-cta]'):null;
+    if(!a||typeof window.gtag!=='function')return;
+    try{gtag("event","cta_click",{page:"course-memory.html",cta:(a.textContent||'').replace(/\s+/g,' ').replace(/\s*→$/,'').trim()});}catch(err){}
+  });
+})();
+</script>
 </body>
 </html>
