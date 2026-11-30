@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // 用法：node tools/build-llms-full.js  → 在網站根目錄產生 llms-full.txt
 // 只收 sitemap.xml 裡有的頁，避免把 noindex 頁、就業力頁放進給 AI 讀的全文檔。
+// 摘要：有「一句話答案」框（.callout .k＝一句話答案）就用它，沒有才用 meta description。
 const fs = require('fs');
 const path = require('path');
 
@@ -13,6 +14,8 @@ const BRAND_PAGES = [
   'course-onsite-basic.html', 'course-onsite-advanced.html', 'course-bundle.html',
   'free.html', 'mindmap-free.html', 'mindmap.html', 'memory-science.html',
 ];
+// 給 AI 讀的補收頁（quiz、實戰見證、影音、論文期刊總頁、國中數學心智圖）
+const EXTRA_PAGES = ['quiz.html', 'testimonials.html', 'videos.html', 'learning.html', 'math-map.html'];
 
 const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
 const inSitemap = (f) => {
@@ -23,7 +26,7 @@ const inSitemap = (f) => {
 const all = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html'));
 const articles = all.filter((f) => /^article-.+\.html$/.test(f)).sort();
 const learns = all.filter((f) => /^learn-.+\.html$/.test(f)).sort();
-const pages = [...BRAND_PAGES, ...articles, ...learns].filter((f) => all.includes(f) && inSitemap(f));
+const pages = [...BRAND_PAGES, ...EXTRA_PAGES, ...articles, ...learns].filter((f) => all.includes(f) && inSitemap(f));
 
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', middot: '·', hellip: '…', ndash: '–', mdash: '—', times: '×', rarr: '→', larr: '←', copy: '©' };
 const decode = (s) => s
@@ -82,6 +85,8 @@ function extract(file) {
   // 課程頁的 H1 是標語、課名在 <title>；文章頁的 H1 才是篇名
   const title = (/<article\b/i.test(clean) ? h1 : docTitle) || h1 || docTitle;
   const desc = decode(pick(clean, /<meta name="description" content="([^"]*)"/i));
+  // 摘要優先取頁面上的「一句話答案」框，沒有才用 meta description
+  const answer = inline(pick(clean, /<div class="callout"><span class="k">一句話答案<\/span>([\s\S]*?)<\/div>/i));
   const modified = pick(clean, /"dateModified"\s*:\s*"([^"T]+)/) || pick(clean, /"datePublished"\s*:\s*"([^"T]+)/);
 
   let body;
@@ -94,7 +99,7 @@ function extract(file) {
     body = clean.slice(start >= 0 ? start + 6 : clean.search(/<body\b/i), end > 0 ? end : undefined);
     body = body.replace(/<h1\b[\s\S]*?<\/h1>/i, '');
   }
-  return { url, title, desc, modified, text: toText(body) };
+  return { url, title, desc, summary: answer || desc, modified, text: toText(body) };
 }
 
 const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
@@ -113,7 +118,7 @@ for (const f of pages) {
   const p = extract(f);
   out.push('---', '', `# ${p.title}`, '', `- 網址：${p.url}`);
   if (p.modified) out.push(`- 更新：${p.modified}`);
-  if (p.desc) out.push(`- 摘要：${p.desc}`);
+  if (p.summary) out.push(`- 摘要：${p.summary}`);
   out.push('', p.text, '');
 }
 
