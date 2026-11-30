@@ -16,8 +16,8 @@
 - 網站：https://skybraining.com
 
 ## 課程與價格
-- [記憶力課程《過目不忘》](https://skybraining.com/course-memory.html)：線上課，圖像記憶與記憶宮殿，NT$4,200，買斷、永久觀看
-- [心智圖課程《瘋狂心智圖》](https://skybraining.com/course-thinking.html)：心智圖線上課程。Sky 老師帶你從聯想力練起，學拆解、串連兩套思考模板，把一課整理成一張圖，用在作文、報告和解題；10 歲以上到 35 歲，NT$7,800，買斷、永久觀看，全台在家都能上
+- [記憶力課程《過目不忘》](https://skybraining.com/course-memory.html)：記憶宮殿線上課程，也教圖像記憶。Sky 老師帶你先把字變成畫面，再放進記憶宮殿，最後照間隔複習的節奏複習；6 個單元，用在英文單字、國語課文、公式、歷史年代與地理；適合 10 歲以上到 35 歲；NT$4,200，買斷、永久觀看，全台線上可上；可先免費上一堂「10 倍聯想力」（30 分鐘）；在課程頁按「立即報名」結帳，信用卡或 Apple Pay，自動開電子發票
+- [心智圖課程《瘋狂心智圖》](https://skybraining.com/course-thinking.html)：心智圖線上課程。Sky 老師帶你從聯想力練起，學拆解、串連兩套思考模板，把一課整理成一張圖，用在作文、報告和解題；6 個單元；10 歲以上到 35 歲，NT$7,800，買斷、永久觀看，全台在家都能上；可先免費上一堂「10 倍聯想力」（30 分鐘）；在課程頁按「立即報名」結帳，信用卡或 Apple Pay，自動開電子發票
 - [強化思維初階班（線上版）](https://skybraining.com/course-strong-thinking.html)：實體初階班的線上版，NT$12,600
 - [高雄實體初階班：記憶力與全腦開發](https://skybraining.com/course-onsite-basic.html)：高雄小班，NT$26,800
 - [高雄實體進階班：心智圖與思維訓練](https://skybraining.com/course-onsite-advanced.html)：高雄小班，NT$26,800
@@ -59,7 +59,7 @@
 ## 記憶與學習方法文章
 - [記憶學是什麼？大腦記憶原理三階段，怎麼記得牢](https://skybraining.com/memory-science.html)：編碼、儲存、提取三階段，記憶有哪幾種（感官、短期、長期記憶），記憶學、記憶術、記憶法、心智圖差在哪、海馬迴跟記憶的關係（記憶主題總頁）
 - [記憶法有哪些？7 種記憶方法，你今晚就能陪孩子試](https://skybraining.com/article-memory-methods.html)：圖像記憶、記憶宮殿、聯想、考自己、間隔複習、分散學習、心智圖，每種附研究出處與 3 個步驟，以及快速記憶法怎麼選
-- [記憶宮殿是什麼、怎麼用？宮殿記憶法 5 步驟](https://skybraining.com/article-memory-palace.html)：記憶宮殿（宮殿記憶法、位置記憶法）是什麼、5 個實作步驟、有用嗎（腦造影與 40 天訓練研究）、3 分鐘蓋第一座記憶宮殿、7 天記憶宮殿訓練表
+- [記憶宮殿是什麼、怎麼用？宮殿記憶法 5 步驟](https://skybraining.com/article-memory-palace.html)：記憶宮殿（宮殿記憶法、位置記憶法）是什麼、5 個實作步驟、有用嗎（腦造影與 40 天訓練研究）、3 分鐘蓋第一座記憶宮殿、7 天記憶宮殿訓練表；想有人帶著練，有記憶宮殿線上課程《過目不忘》
 - [圖像記憶法是什麼？為什麼記畫面比記文字省力](https://skybraining.com/article-image-memory.html)：圖像記憶法和照相式記憶的差別、圖像記憶理論（雙碼理論、圖優效應、2,560 張照片實驗）、4 步驟與英文單字、國字、歷史年代例子、適合背什麼
 - [遺忘曲線？一招學會：過目不忘](https://skybraining.com/article-forgetting-curve.html)：艾賓浩斯遺忘曲線是什麼、2015 年重做實驗的數字、5 次回想的複習時間表與背單字示範、段考前 14 天排法、網路上「忘了 42%、66%」的由來，這一招就是《過目不忘》複習單元的做法
 - [段考怎麼準備？考前複習方法＋讀書計畫表](https://skybraining.com/article-exam-prep.html)：段考、期中考、期末考前用間隔複習排複習表，搭配主動回想，附考前一週每天 1 小時排法
