@@ -176,7 +176,8 @@
     { team:'史麗仙（頌缽）',       kw:'缽動筋膜調理' },
     { team:'芳香協會（精油按摩）', kw:'芳香精油' }, /* 老闆 11/05 定：芳香與溫罐名單分開 */
     { team:'小可（牛角筋絡）',     kw:'牛角筋絡調理' },
-    { team:'張玉諳（溫罐調理）',   kw:'溫罐調理實戰班' } /* team 字串要跟 DB funv_team_links 那列一字不差，既有 token 才對得上；老闆 11/11 定舊補助班併入協會班，這串兩種都涵蓋 */
+    { team:'張玉諳（溫罐調理）',   kw:'溫罐調理實戰班' }, /* team 字串要跟 DB funv_team_links 那列一字不差，既有 token 才對得上；老闆 11/11 定舊補助班併入協會班，這串兩種都涵蓋 */
+    { team:'妙珠（美容・中餐）', kw:'妙珠' } /* 老闆 12-03 要妙珠一條連結看她名下全部課；課名都以「妙珠【」開頭（妙珠【美容講座】、妙珠【專業美容實務班】、妙珠【中餐料理實作班】），所以關鍵字用「妙珠」一個就涵蓋，不用 | */
   ];
   const courseKwOf = (team)=>{ const c = COURSE_TEAMS.find(x=>x.team===team); return c ? c.kw : ''; };
   const kwHit = (course, kw)=>String(kw||'').split('|').some(k=>k && String(course||'').indexOf(k) >= 0);
@@ -207,7 +208,7 @@
   ].map((d,i)=>({ id:'demo-'+String(i+1).padStart(4,'0'), name:d[0], phone:d[4], referrer:d[1], team:d[1], tag:d[2], status:'new', created_at:d[3], course:d[5],
     class_date:DEMO_CLASS[d[0]] ? DEMO_CLASS[d[0]][0] : null, leader_note:DEMO_CLASS[d[0]] ? DEMO_CLASS[d[0]][1] || null : null,
     leader_note_updated_at:DEMO_CLASS[d[0]] ? '2026-11-09T06:30:00Z' : null, leader_paid:d[0]==='示範一'||d[0]==='示範五' })).sort((a,b)=>b.created_at.localeCompare(a.created_at));
-  /* 示範的「我綁定的團隊」（沒帶 ?t= 時＝管多團／多門課的人）；網址帶 ?t=demo-1～demo-8 會模擬開通 TEAMS 第 1～8 團、demo-9～demo-13 模擬 COURSE_TEAMS 五位課程領導人，其他碼模擬失效 */
+  /* 示範的「我綁定的團隊」（沒帶 ?t= 時＝管多團／多門課的人）；網址帶 ?t=demo-1～demo-8 會模擬開通 TEAMS 第 1～8 團、demo-9～demo-14 模擬 COURSE_TEAMS 六位課程領導人，其他碼模擬失效 */
   const demoBound = DEMO === 'none' ? [] : ['蘇姐團隊','珠珠姐','小可（牛角筋絡）','緹林（泰式高床）'];
   const demoTeamRows = (t)=>{
     const kw = courseKwOf(t);
@@ -457,7 +458,7 @@
   }
   async function claim(t){
     if(DEMO){
-      const m = /^demo-([1-9]|1[0-3])$/.exec(t), n = m ? +m[1] : 0;
+      const m = /^demo-([1-9]|1[0-4])$/.exec(t), n = m ? +m[1] : 0;
       const team = n >= 9 ? COURSE_TEAMS[n-9].team : n ? TEAMS[n-1] : '';
       if(!team) return { data:null, error:{ message:'這個連結已經失效或不完整，請向 Sky 老師要新的連結' } };
       /* 帶專屬連結進來＝只管這一團的團隊長，示範時只綁這一團 */
