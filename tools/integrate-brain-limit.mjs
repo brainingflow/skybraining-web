@@ -1,5 +1,5 @@
 // 《腦力極限-初階課》：把課程站的上線版輸出（site-release/）帶進官網 /<目的路徑>/，加官網頁首頁尾、noindex、學員門禁。
-// 用法（在網站根目錄）：node tools/integrate-brain-limit.mjs [課程站輸出資料夾] [--no-videos] [--out=brain-limit] [--course=brain-limit-basic] [--intro=/course-brain-limit.html]
+// 用法（在網站根目錄）：node tools/integrate-brain-limit.mjs [課程站輸出資料夾] [--no-videos] [--out=brain-limit] [--course=brain-limit-basic] [--intro=/course-brain-training-basic.html]
 //   本機 mp4 的影片位一律寫成「影片製作中」佔位；只在 localhost 預覽、且 <目的路徑>/videos-local.json 說有帶影片時才換回 <video>。
 //   --no-videos：不帶本機 mp4（本機預覽也顯示佔位）。兩種模式產出的頁面一字不差，都可以 commit。
 //   Vimeo 影片（課程站 videos.json 有 ID 的）是 player.vimeo.com 內嵌，照原樣保留。
@@ -21,8 +21,8 @@ const OUT_NAME = opt('out', 'brain-limit');
 if (!/^[a-z0-9-]+$/.test(OUT_NAME)) { console.error('--out 只能用小寫英文、數字、連字號'); process.exit(1); }
 const OUT = path.join(ROOT, OUT_NAME);
 const COURSE_ID = opt('course', 'brain-limit-basic');
-// 介紹頁還沒做（等文案規格），先用這個網址；做好後用 --intro= 換或改這裡
-const INTRO_URL = opt('intro', '/course-brain-limit.html');
+// 介紹頁（T1282 第四輪做好）；要換網址用 --intro= 或改這裡
+const INTRO_URL = opt('intro', '/course-brain-training-basic.html');
 // 誰看得到：本人（會員編號底下）有這門課，或有下面「算數」的任何一門課。
 // 老闆 12-10：「購買任何課程都連結一起開通」「實體班 開通 體驗場不行」。免費課、婦女再就業課程老闆沒提，維持不算。
 // 納入清單＋排除清單（排除優先）；member.html 與 watch.html 有同一份結果清單（BL_GIFT），改這裡要一起改。

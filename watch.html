@@ -410,7 +410,7 @@
       }
       if(BL_GIFT.includes(courseId)){
         const back=document.querySelector('#content .back-dash');
-        if(back) back.insertAdjacentHTML('beforebegin', `<div class="next-step"><p class="ns-h">你也可以看《腦力極限-初階課》</p><div class="btns"><a class="btn btn-buy teal" href="/brain-limit/index.html">進入《腦力極限-初階課》 →</a></div></div>`);
+        if(back) back.insertAdjacentHTML('beforebegin', `<div class="next-step"><p class="ns-h">你已經買過強腦力的課：這門直接幫你開通</p><div class="btns"><a class="btn btn-buy teal" href="/brain-limit/index.html">進入《腦力極限-初階課》 →</a></div></div>`);
       }
     }else if((course.price||0)===0 && hasHtml && chapters){
       // 免費 HTML 簡報課：登入就直接看，背後自動開通放進「我的課程」（開通失敗也照樣能看）
