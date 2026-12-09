@@ -106,6 +106,8 @@ document.querySelectorAll('[data-sbx-logout]').forEach(a=>a.addEventListener('cl
   else if(sb){try{await sb.auth.signOut();}catch(x){}}
   location.href='/login.html';
 }));
+// 網路卡住時不讓學員一直看轉圈：20 秒還沒結果就先顯示「暫時無法確認」，之後結果回來照樣蓋過去
+setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock'))oops();},20000);
 (async()=>{
   if(TEST){if(TEST==='anon')return toLogin();return TEST==='buy'?open():deny();}
   try{
