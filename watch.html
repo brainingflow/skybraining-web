@@ -180,9 +180,13 @@
     price:0, level:0, accent:'free', category:'brain', intro_url:'mindmap-free.html',
     episodes:{ v:2, chapters:[{ title:'第 1 堂', lessons:[{ title:'心智圖，把思考畫出來（教學簡報 58 頁）', type:'html', html_url:'lessons/mindmap-free-7q4k/slides.html', vimeo_id:'', ratio:'16:9', preview:false, duration:'' }] }] } };
   const courseId = LOCAL_PREVIEW ? 'mindmap-free' : new URLSearchParams(location.search).get('course');
+  // 老闆 12-10：買任何課都一起開通《腦力極限-初階課》；算數的課跟 tools/integrate-brain-limit.mjs 的 GIFT、member.html 的 BL_GIFT 同步
+  const BL_ID = 'brain-limit-basic', BL_GIFT = ['super-memory','super-thinking','strong-thinking-basic','bundle-all','onsite-basic','onsite-advanced'];
 
   (async ()=>{
     if(!courseId){ $('content').innerHTML = msg('缺少課程參數','請從「我的課程」點選要觀看的課程。'); return; }
+    // 《腦力極限-初階課》的內容不在這裡播，教室在 /brain-limit/（那裡自己有門禁）
+    if(courseId===BL_ID){ location.replace('/brain-limit/index.html'); return; }
 
     // 必須登入
     const { data:{ session } } = LOCAL_PREVIEW ? { data:{ session:{ user:{ id:'local-preview' } } } } : await supabase.auth.getSession();
@@ -403,6 +407,10 @@
           <div class="owned-note">${ownedNote}</div>
           ${nextStep}
           <a class="back-dash" href="member.html">← 回我的課程</a>`;
+      }
+      if(BL_GIFT.includes(courseId)){
+        const back=document.querySelector('#content .back-dash');
+        if(back) back.insertAdjacentHTML('beforebegin', `<div class="next-step"><p class="ns-h">你也可以看《腦力極限-初階課》</p><div class="btns"><a class="btn btn-buy teal" href="/brain-limit/index.html">進入《腦力極限-初階課》 →</a></div></div>`);
       }
     }else if((course.price||0)===0 && hasHtml && chapters){
       // 免費 HTML 簡報課：登入就直接看，背後自動開通放進「我的課程」（開通失敗也照樣能看）

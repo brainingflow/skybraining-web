@@ -324,8 +324,13 @@
       owned = new Set((enroll||[]).filter(e=>e.user_id===uid).map(e=>e.course_id));
     }
 
-    const ownedCourses = (courses||[]).filter(c=>owned.has(c.id));
-    const otherCourses = (courses||[]).filter(c=>!owned.has(c.id));
+    const allCourses = (courses||[]).slice();
+    if(owned.has(BL_ID) || BL_GIFT.some(id=>owned.has(id))){
+      owned.add(BL_ID);
+      if(!allCourses.some(c=>c.id===BL_ID)) allCourses.unshift(BL_FALLBACK);
+    }
+    const ownedCourses = allCourses.filter(c=>owned.has(c.id));
+    const otherCourses = allCourses.filter(c=>!owned.has(c.id));
 
     let html = '';
     if(mergedNow > 0){
@@ -451,17 +456,22 @@
     };
   }
 
+  // 老闆 12-10：買任何課都一起開通《腦力極限-初階課》；算數的課跟 tools/integrate-brain-limit.mjs 的 GIFT、watch.html 的 BL_GIFT 同步
+  const BL_ID = 'brain-limit-basic', BL_GIFT = ['super-memory','super-thinking','strong-thinking-basic','bundle-all','onsite-basic','onsite-advanced'];
+  // 介紹頁還沒做（等文案規格），網址先放這裡
+  const BL_INTRO = 'course-brain-limit.html';
+  const BL_FALLBACK = { id:BL_ID, name:'腦力極限-初階課', subtitle:'', description:'', level:1, accent:'teal', price:680 };
   function card(c, owned){
     const ACCENTS = ['amber','teal','violet','indigo','free','rose','gold','grape','crimson','plum','techblue','jade','ember'];
     const color = ACCENTS.includes(c.accent) ? (c.accent==='free'?'violet':c.accent) : 'amber';
     const intro = c.id==='super-memory' ? '課程介紹-過目不忘' : (c.id==='super-thinking' ? '課程介紹-瘋狂心智圖' : '');
     const INTRO_MAP = {'super-memory':'course-memory.html','super-thinking':'course-thinking.html','strong-thinking-basic':'course-strong-thinking.html','onsite-basic':'course-onsite-basic.html','onsite-advanced':'course-onsite-advanced.html','bundle-all':'course-bundle.html'};
-    const introHref = INTRO_MAP[c.id] || 'courses.html';
+    const introHref = c.id===BL_ID ? BL_INTRO : (INTRO_MAP[c.id] || 'courses.html');
     const COVER = { 'free-warmup':'cover-free.webp', 'super-memory':'cover-course-memory.webp', 'super-thinking':'cover-course-thinking.webp', 'strong-thinking-basic':'cover-course-strong-thinking.webp', 'onsite-basic':'cover-course-onsite-basic.webp', 'onsite-advanced':'cover-course-onsite-advanced.webp', 'bundle-all':'cover-course-bundle.webp' };
     const cover = COVER[c.id];
     const isFree = (c.price||0)===0;
     const action = owned
-      ? `<a class="btn btn-watch ${color}" href="watch.html?course=${encodeURIComponent(c.id)}">▶ 開始觀看</a>`
+      ? `<a class="btn btn-watch ${color}" href="${c.id===BL_ID ? '/brain-limit/index.html' : 'watch.html?course='+encodeURIComponent(c.id)}">▶ 開始觀看</a>`
       : (isFree
           ? `<a class="btn btn-watch ${color}" href="watch.html?course=${encodeURIComponent(c.id)}">免費開通・立即觀看 →</a>`
           : `<a class="btn btn-buy ${color}" href="${introHref}">了解課程 · NT$${c.price.toLocaleString()} →</a>`);

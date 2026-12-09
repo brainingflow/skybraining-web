@@ -2,3 +2,7 @@
 node_modules/
 .vercel
 *.log
+
+# 《腦力極限-初階課》本機影片（約 3 GB，正式影片走 Vimeo）與本機預覽開關
+brain-limit/videos/
+brain-limit/videos-local.json

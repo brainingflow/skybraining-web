@@ -6,3 +6,7 @@ supabase
 
 # 批次腳本（公告片段插入）只在本機用，不上網站
 tools/
+
+# 《腦力極限-初階課》本機影片，不上網站
+brain-limit/videos
+brain-limit/videos-local.json

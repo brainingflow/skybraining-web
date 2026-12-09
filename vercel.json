@@ -41,6 +41,18 @@
       ]
     },
     {
+      "source": "/brain-limit",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+      ]
+    },
+    {
+      "source": "/brain-limit/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+      ]
+    },
+    {
       "source": "/lessons/(.*)",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
@@ -72,6 +84,7 @@
   ],
   "rewrites": [
     { "source": "/wedding", "destination": "/wedding/index.html" },
+    { "source": "/brain-limit", "destination": "/brain-limit/index.html" },
     { "source": "/:page([A-Za-z0-9_-]+)", "destination": "/:page.html" }
   ]
 }
