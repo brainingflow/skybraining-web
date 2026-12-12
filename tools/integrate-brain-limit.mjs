@@ -257,6 +257,6 @@ if (!NO_VIDEOS) {
   if (lost.size) fail('本機影片檔缺：\n' + [...lost].join('\n'));
 }
 // 給本機預覽看的開關檔（不進 git、不上線）
-fs.writeFileSync(path.join(OUT, 'videos-local.json'), JSON.stringify({ videos: !NO_VIDEOS && videoFiles > 0 }) + '\n');
+fs.writeFileSync(path.join(OUT, 'videos-local.json'), JSON.stringify({ videos: !NO_VIDEOS && videoFiles > 0 && videoSwapped > 0 }) + '\n');
 console.log(`完成：${written.length} 頁、${imgs} 張圖 → ${OUT_NAME}/（站內連結 ${known.size} 個都存在）；來源 ${SRC}`);
-console.log(`影片：Vimeo 內嵌 ${vimeo} 支；本機影片位 ${videoSwapped} 個（頁面一律寫成「影片製作中」佔位）；` + (NO_VIDEOS ? '--no-videos：本機預覽也顯示佔位' : `本機影片檔 ${videoFiles} 個帶進 ${OUT_NAME}/videos/（不進 git），本機預覽會換回可播的影片`));
+console.log(`影片：Vimeo 內嵌 ${vimeo} 支；本機影片位 ${videoSwapped} 個（頁面一律寫成「影片製作中」佔位，本機有影片檔時預覽才換回）；` + (NO_VIDEOS ? '--no-videos：本機預覽也顯示佔位' : `本機影片檔 ${videoFiles} 個帶進 ${OUT_NAME}/videos/（不進 git），本機預覽會換回可播的影片`));

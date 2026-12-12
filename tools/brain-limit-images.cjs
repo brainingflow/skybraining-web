@@ -32,9 +32,7 @@ async function make(src, name, w, h, opt = {}) {
     const x = Math.round(m.width * 0.4), w = m.width - x, h = Math.round(w / 2);
     await make(hero, `${P}-hero-m.webp`, 800, 400, { extract: { left: x, top: Math.round((m.height - h) / 2), width: w, height: h } });
   }
-  const cover = path.join(PAGE_SRC, `${P}-cover.png`);
-  await make(cover, `${P}-cover.webp`, 1600, 840);
-  await make(cover, `${P}-cover-800.webp`, 800, 420);
+  // 首頁卡封面要壓課名，改由 tools/brain-limit-cover.mjs 產生
   const who = path.join(PAGE_SRC, `${P}-who.png`);
   await make(who, `${P}-who.webp`, 1200, 900);
   await make(who, `${P}-who-600.webp`, 600, 450);
@@ -45,8 +43,9 @@ async function make(src, name, w, h, opt = {}) {
   }
   for (const [i, n] of [[1, 'watch'], [2, 'practice'], [3, 'answer']]) {
     const s = path.join(STEP_SRC, `step-${i}.png`);
-    await make(s, `${P}-step-${i}-${n}.webp`, 1280, 800, { q: 85, position: 'top' });
-    await make(s, `${P}-step-${i}-${n}-640.webp`, 640, 400, { q: 85, position: 'top' });
+    // 局部特寫，4:3；大圖給「點開看大圖」
+    await make(s, `${P}-step-${i}-${n}.webp`, 1200, 900, { q: 86, position: 'top' });
+    await make(s, `${P}-step-${i}-${n}-640.webp`, 640, 480, { q: 86, position: 'top' });
   }
   console.log(jobs.join('\n'));
   if (jobs.some((j) => j.startsWith('缺'))) process.exitCode = 2;

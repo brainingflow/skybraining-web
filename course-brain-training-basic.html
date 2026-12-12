@@ -92,7 +92,7 @@
   .one{margin-top:12px;font-size:18px;color:rgba(255,255,255,.86);line-height:1.75;}
   .one strong{color:var(--gold-2);}
   .price-line{margin-top:18px;font-size:17px;color:rgba(255,255,255,.86);}
-  .price-line b{font-family:var(--round);font-weight:800;font-size:36px;color:#fff;vertical-align:-3px;}
+  .price-line .price-num{font-family:var(--round);font-weight:800;font-size:36px;color:#fff;vertical-align:-3px;}
   .login-line{margin-top:14px;font-size:15px;}
   .hero .login-line a{color:var(--gold-2);text-decoration:underline;text-underline-offset:4px;display:inline-block;min-height:44px;line-height:44px;}
   .trust{margin-top:2px;font-size:14px;color:rgba(255,255,255,.72);}
@@ -135,11 +135,14 @@
   /* 怎麼上 */
   .how{padding:clamp(56px,8vw,92px) 0;}
   .how h2{text-align:center;}
+  .how .wrap{max-width:1320px;}
   .steps{list-style:none;counter-reset:st;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
-  .steps li{counter-increment:st;background:#fff;border:1px solid var(--hair);border-radius:20px;padding:20px;box-shadow:var(--sh-sm);display:flex;flex-direction:column;gap:14px;}
-  .steps .step-t{position:relative;padding-left:44px;font-weight:700;font-size:16.5px;color:var(--indigo);line-height:1.6;min-height:34px;}
+  .steps li{counter-increment:st;background:#fff;border:1px solid var(--hair);border-radius:20px;overflow:hidden;box-shadow:var(--sh-sm);display:flex;flex-direction:column;}
+  .steps .step-t{position:relative;margin:20px 20px 16px;padding-left:44px;font-weight:700;font-size:16.5px;color:var(--indigo);line-height:1.6;min-height:34px;}
   .steps .step-t::before{content:counter(st);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--indigo);color:var(--gold-2);font-family:var(--round);font-weight:800;display:grid;place-items:center;}
-  .steps img{border-radius:12px;border:1px solid var(--hair);margin-top:auto;}
+  .steps .zoom{position:relative;display:block;margin-top:auto;border-top:1px solid var(--hair);}
+  .steps .zoom img{width:100%;}
+  .zoom-hint{position:absolute;right:10px;bottom:10px;font-size:13px;font-weight:700;color:#fff;background:rgba(21,23,49,.78);border-radius:20px;padding:4px 12px;}
   .how .small{margin-top:18px;}
   /* 講師 */
   .teacher{background:var(--paper-2);padding:clamp(56px,8vw,92px) 0;}
@@ -211,7 +214,7 @@
     .spec{font-size:15px;margin-top:12px;}
     .one{font-size:16px;margin-top:6px;}
     .price-line{margin-top:10px;}
-    .price-line b{font-size:30px;}
+    .price-line .price-num{font-size:30px;}
     .cta-row{margin-top:14px;gap:10px;}
     .btn-main,.btn-ghost{font-size:16px;padding:12px 20px;}
     .hero .cta-row .btn-main{flex:1 1 100%;}
@@ -227,6 +230,9 @@
     .qa h3{font-size:18px;}
   }
   .menu-toggle{min-width:44px;min-height:44px;}
+  .h1-2{display:inline-block;}
+  .nav-cta{white-space:nowrap;}
+  @media(max-width:360px){.nav-cta{font-size:13px;padding:8px 12px;}.nav-in .nav-cta{margin-right:8px;}}
 
 /* ── 導覽改版 2026-09-03：兩個重點連結 ＋ 三條線選單 ── */
 .nav-quick{display:flex;align-items:center;gap:24px;margin-left:auto;margin-right:18px;font-weight:500;font-size:15px;}
@@ -292,11 +298,11 @@
   <picture class="hero-bg" aria-hidden="true"><source media="(min-width:760px)" srcset="skybraining-brain-training-basic-hero-960.webp 960w, skybraining-brain-training-basic-hero.webp 1600w" sizes="(max-width:1200px) 70vw, 900px"><img src="skybraining-brain-training-basic-hero.webp" width="1600" height="900" alt="" fetchpriority="high" decoding="async"></picture>
   <div class="wrap hero-in">
     <p class="kicker">翻轉人生必學</p>
-    <h1>《腦力極限-初階課》腦力訓練線上課</h1>
+    <h1>《腦力極限-初階課》<span class="h1-2">腦力訓練線上課</span></h1>
     <figure class="hero-m"><img src="skybraining-brain-training-basic-hero-m.webp" width="800" height="400" alt="腦力極限-初階課 六堂腦力訓練課程" fetchpriority="high" decoding="async"></figure>
     <p class="spec">6 堂課｜30 個實戰單元｜36 支影片｜互動測驗</p>
     <p class="one">先看一支影片、動手做一題、再對答案，<strong>你的腦袋是練出來的。</strong></p>
-    <p class="price-line"><b>NT$680</b>　買任何一門課，這門直接送你。</p>
+    <p class="price-line"><span class="price-num">NT$680</span>　買任何一門課，這門直接送你。</p>
     <div class="cta-row">
       <a class="btn-main" href="checkout.html?course=brain-limit-basic" data-bl-buy data-cta="hero">立即開通 NT$680</a>
       <a class="btn-ghost" href="#content">看六堂課內容 ↓</a>
@@ -428,9 +434,9 @@
   <div class="wrap">
     <h2 class="reveal">三、線上腦力課怎麼上：看影片、動手做、對答案</h2>
     <ol class="steps">
-      <li class="reveal"><span class="step-t">看理論影片：一堂一支，約 7～8 分鐘</span><img src="skybraining-brain-training-basic-step-1-watch.webp" srcset="skybraining-brain-training-basic-step-1-watch-640.webp 640w, skybraining-brain-training-basic-step-1-watch.webp 1280w" sizes="(max-width:900px) 100vw, 340px" width="1280" height="800" alt="腦力極限-初階課 理論影片畫面" loading="lazy" decoding="async"></li>
-      <li class="reveal"><span class="step-t">在網頁上直接作答：題目限時出現、計時作答、對答案；魚骨圖那堂用互動魚骨圖</span><img src="skybraining-brain-training-basic-step-2-practice.webp" srcset="skybraining-brain-training-basic-step-2-practice-640.webp 640w, skybraining-brain-training-basic-step-2-practice.webp 1280w" sizes="(max-width:900px) 100vw, 340px" width="1280" height="800" alt="腦力極限-初階課 實戰作答畫面：限時出現的題目" loading="lazy" decoding="async"></li>
-      <li class="reveal"><span class="step-t">看講解影片：每個實戰一支，約 3～4 分鐘</span><img src="skybraining-brain-training-basic-step-3-answer.webp" srcset="skybraining-brain-training-basic-step-3-answer-640.webp 640w, skybraining-brain-training-basic-step-3-answer.webp 1280w" sizes="(max-width:900px) 100vw, 340px" width="1280" height="800" alt="腦力極限-初階課 講解影片畫面" loading="lazy" decoding="async"></li>
+      <li class="reveal"><span class="step-t">看理論影片：一堂一支，約 7～8 分鐘</span><a class="zoom" href="skybraining-brain-training-basic-step-1-watch.webp" target="_blank" rel="noopener" aria-label="開大圖：腦力極限-初階課 理論影片與跳到文字版各節的按鈕"><img src="skybraining-brain-training-basic-step-1-watch.webp" srcset="skybraining-brain-training-basic-step-1-watch-640.webp 640w, skybraining-brain-training-basic-step-1-watch.webp 1200w" sizes="(max-width:900px) 100vw, 400px" width="1200" height="900" alt="腦力極限-初階課 理論影片與跳到文字版各節的按鈕" loading="lazy" decoding="async"><span class="zoom-hint">點開看大圖</span></a></li>
+      <li class="reveal"><span class="step-t">在網頁上直接作答：題目限時出現、計時作答、對答案；魚骨圖那堂用互動魚骨圖</span><a class="zoom" href="skybraining-brain-training-basic-step-2-practice.webp" target="_blank" rel="noopener" aria-label="開大圖：腦力極限-初階課 實戰作答中：題目限時出現、倒數計時"><img src="skybraining-brain-training-basic-step-2-practice.webp" srcset="skybraining-brain-training-basic-step-2-practice-640.webp 640w, skybraining-brain-training-basic-step-2-practice.webp 1200w" sizes="(max-width:900px) 100vw, 400px" width="1200" height="900" alt="腦力極限-初階課 實戰作答中：題目限時出現、倒數計時" loading="lazy" decoding="async"><span class="zoom-hint">點開看大圖</span></a></li>
+      <li class="reveal"><span class="step-t">看講解影片：每個實戰一支，約 3～4 分鐘</span><a class="zoom" href="skybraining-brain-training-basic-step-3-answer.webp" target="_blank" rel="noopener" aria-label="開大圖：腦力極限-初階課 講解展開：講解影片與文字版講解"><img src="skybraining-brain-training-basic-step-3-answer.webp" srcset="skybraining-brain-training-basic-step-3-answer-640.webp 640w, skybraining-brain-training-basic-step-3-answer.webp 1200w" sizes="(max-width:900px) 100vw, 400px" width="1200" height="900" alt="腦力極限-初階課 講解展開：講解影片與文字版講解" loading="lazy" decoding="async"><span class="zoom-hint">點開看大圖</span></a></li>
     </ol>
     <p class="small center reveal">全課 36 支影片，約 2.5 小時。</p>
   </div>
@@ -533,19 +539,42 @@
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 <script>
-/* 《腦力極限-初階課》資料庫還沒上架時，購買鈕改成「即將開放」不能按；只讀 anon 看得到的 courses 公開欄位（未上架的列 anon 讀不到） */
+/* 購買鈕三種狀態，先判斷權限、再判斷上架：
+   1. 已登入且有這門課或任何算數的課（跟教室門禁、member.html、watch.html 同一份清單）→「你已開通，進教室 →」
+   2. 資料庫還沒上架（只讀 anon 看得到的 courses 公開欄位，未上架的列讀不到）→「即將開放」不能按
+   3. 其他 → 原本的購買鈕 */
 (function(){
   var btns=document.querySelectorAll('[data-bl-buy]');
   if(!btns.length||!window.fetch)return;
-  fetch('https://gfuqizxzihgydzyqywun.supabase.co/rest/v1/courses?select=id,price,is_published&id=eq.brain-limit-basic',{headers:{apikey:'sb_publishable_4OkL-CDoS542x8odCTWbtQ_DzKR7dMv'}})
-    .then(function(r){return r.ok?r.json():null})
-    .then(function(rows){
-      if(!(rows instanceof Array))return;
-      var c=rows[0];
-      if(c&&c.is_published&&c.price>0)return;
-      btns.forEach(function(a){a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.classList.add('is-soon');a.textContent='即將開放';});
-    })
-    .catch(function(){});
+  var SB='https://gfuqizxzihgydzyqywun.supabase.co',KEY='sb_publishable_4OkL-CDoS542x8odCTWbtQ_DzKR7dMv';
+  var COURSE='brain-limit-basic',GIFT=['super-memory','super-thinking','strong-thinking-basic','bundle-all','onsite-basic','onsite-advanced'];
+  function setAll(text,href){btns.forEach(function(a){if(href){a.setAttribute('href',href);a.removeAttribute('aria-disabled');a.classList.remove('is-soon');}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.classList.add('is-soon');}a.textContent=text;});}
+  // 沒有登入紀錄的訪客不載入 supabase-js，直接看上架狀態
+  var hasToken=false;
+  try{for(var i=0;i<localStorage.length;i++){if(/^sb-.+-auth-token$/.test(localStorage.key(i))){hasToken=true;break;}}}catch(e){}
+  function owned(){
+    if(!hasToken)return Promise.resolve(false);
+    return import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm').then(function(m){
+      var sb=m.createClient(SB,KEY);
+      return sb.auth.getSession().then(function(r){
+        var s=r.data&&r.data.session;if(!s)return false;
+        return sb.rpc('member_course_ids').then(function(x){
+          if(!x.error&&x.data instanceof Array)return x.data.map(function(v){return (v&&typeof v==='object')?v.member_course_ids:v;});
+          return sb.from('enrollments').select('course_id').eq('user_id',s.user.id).then(function(y){return (y.data||[]).map(function(e){return e.course_id;});});
+        }).then(function(ids){return ids.some(function(id){return id===COURSE||GIFT.indexOf(id)>-1;});});
+      });
+    }).catch(function(){return false;});
+  }
+  function published(){
+    return fetch(SB+'/rest/v1/courses?select=id,price,is_published&id=eq.'+COURSE,{headers:{apikey:KEY}})
+      .then(function(r){return r.ok?r.json():null})
+      .then(function(rows){if(!(rows instanceof Array))return true;var c=rows[0];return !!(c&&c.is_published&&c.price>0);})
+      .catch(function(){return true;});
+  }
+  owned().then(function(yes){
+    if(yes){setAll('你已開通，進教室 →','/brain-limit/index.html');return;}
+    return published().then(function(ok){if(!ok)setAll('即將開放',null);});
+  });
 })();
 </script>
 <script>
