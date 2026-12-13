@@ -159,7 +159,8 @@ begin
 end;
 $fn$;
 
-revoke all on function public.lesson_course_total(text) from anon;
+-- Postgres 預設把函式執行權給 PUBLIC（沒登入的 anon 也算），只收回 anon 不夠，要連 PUBLIC 一起收
+revoke execute on function public.lesson_course_total(text) from public, anon;
 grant execute on function public.lesson_course_total(text) to authenticated;
 
 -- 4) 後台：某會員某課的上課進度 ---------------------------------
@@ -209,5 +210,5 @@ begin
 end;
 $fn$;
 
-revoke all on function public.admin_lesson_progress(text, text) from anon;
+revoke execute on function public.admin_lesson_progress(text, text) from public, anon;
 grant execute on function public.admin_lesson_progress(text, text) to authenticated;
