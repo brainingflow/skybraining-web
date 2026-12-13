@@ -14,6 +14,8 @@ const BRAND_PAGES = [
   'free.html', 'mindmap-free.html', 'mindmap.html', 'memory-science.html',
 ];
 
+const KEEP_H1 = ['course-brain-training-basic.html'];
+
 const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
 const inSitemap = (f) => {
   const loc = f === 'index.html' ? `${SITE}/` : `${SITE}/${f}`;
@@ -42,7 +44,9 @@ function toText(fragment) {
   let s = fragment
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<(script|style|svg|noscript|template|form|button|iframe|select|textarea|dialog)\b[\s\S]*?<\/\1>/gi, '')
-    .replace(/<(input|img|source|video|audio)\b[^>]*>/gi, '');
+    .replace(/<(input|img|source|video|audio)\b[^>]*>/gi, '')
+    .replace(/<div\b[^>]*role=["']navigation["'][^>]*>[\s\S]*?<\/div>/gi, '')
+    .replace(/<a\b[^>]*class=["'][^"']*\bzoom\b[^"']*["'][^>]*>[\s\S]*?<\/a>/gi, '');
 
   s = s.replace(/<a\b[^>]*href=["'](https?:\/\/[^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi, (m, href, text) => {
     const t = inline(text);
@@ -92,7 +96,8 @@ function extract(file) {
     const start = clean.search(/<\/nav>/i);
     const end = clean.lastIndexOf('<footer');
     body = clean.slice(start >= 0 ? start + 6 : clean.search(/<body\b/i), end > 0 ? end : undefined);
-    body = body.replace(/<h1\b[\s\S]*?<\/h1>/i, '');
+    // 只對 KEEP_H1 的頁保留 H1：其他課程頁的 H1 要不要進全文檔還沒審過
+    if (!KEEP_H1.includes(file)) body = body.replace(/<h1\b[\s\S]*?<\/h1>/i, '');
   }
   return { url, title, desc, modified, text: toText(body) };
 }
