@@ -647,11 +647,11 @@ function introPage() {
   const cta = GATE === 'login' ? { t: '登入就能上課 →', href: LOGIN_NEXT }
     : PRICE ? { t: `立即開通 ${PRICE}`, href: `checkout.html?course=${CFG.courseId}` } : { t: '即將開放', href: null };
   const btn = (cls, extra) => cta.href ? `<a class="${cls}" href="${esc(cta.href)}" data-mk-cta ${extra}>${esc(cta.t)}</a>` : `<a class="${cls} is-soon" aria-disabled="true" data-mk-cta ${extra}>${esc(cta.t)}</a>`;
-  const priceNote = GATE === 'login' ? '現在登入就能先上。' : PRICE ? '買斷，永久觀看。' : '價格即將公布。';
+  const priceNote = GATE === 'login' ? (PRICE ? '現在登入就能先上。' : '價格即將公布，現在登入就能先上。') : PRICE ? '買斷，永久觀看。' : '價格即將公布。';
   const titleTag = `行銷課程${BOOK}12 章線上課：定位到漏斗一次學｜強腦力`;
-  const desc = `行銷課程${BOOK}：12 章帶你學定位、痛點行銷、FAB、說服六原則、定價、銷售流程、異議處理、網路行銷、內容、短影音、名單與行銷漏斗。每章用真實品牌案例拆解，再用台灣小生意的情境讓你在網頁上直接作答。`;
+  const desc = `行銷課程${BOOK}：12 章帶你學定位、痛點行銷、FAB、說服六原則、定價、銷售流程、異議處理、網路行銷、內容、短影音、名單與行銷漏斗。每章用真實案例拆解，再用台灣小生意的情境讓你在網頁上直接作答。`;
   const ogT = `${BOOK}行銷線上課｜12 章從定位到漏斗`;
-  const ogD = '每章五段：理論、案例、檢討、反思、舉例。真實品牌案例附來源，作答表在網頁上直接寫。';
+  const ogD = '每章五段：理論、案例、檢討、反思、舉例。真實案例附來源，作答表在網頁上直接寫。';
   const chCards = chapters.map((c) => {
     const badges = trackOf(c.no).map(({ t, pos }) => `<span class="mk-tk ${t.key}">${t.tag} ${pos}</span>`).join('');
     return `<article class="mk-ch reveal" id="ch${c.nn}"><img src="${CFG.out}/images/640/${c.diaName}" width="640" height="360" alt="行銷課程第 ${c.no} 章 ${esc(c.title)} 圖解" loading="lazy" decoding="async"><div class="mk-ch-b"><p class="mk-ch-no">第 ${c.no} 章 ${badges}</p><h3>${esc(c.title)}</h3><p>${esc(plain(c.sub))}</p></div></article>`;
@@ -659,10 +659,10 @@ function introPage() {
   const routes = TRACKS.map((t) => `<div class="mk-route reveal"><h3><span class="mk-tk ${t.key}">${t.tag}</span>${esc(t.name)}<small>${t.chapters.length} 章</small></h3><p class="mk-who">${esc(t.who)}</p><ol>${t.chapters.map((n) => `<li><a href="#ch${byNo(n).nn}">第 ${n} 章 ${esc(byNo(n).title)}</a><span>${esc(plain(byNo(n).sub))}</span></li>`).join('')}</ol><p class="mk-flow">${esc(t.flow)}</p></div>`).join('\n');
   const shared = TRACKS[0].chapters.filter((n) => TRACKS[1].chapters.includes(n));
   const faq = [
-    [`${BOOK}要多少錢？`, PRICE ? [`${PRICE}，買斷，永久觀看。`] : GATE === 'login' ? ['價格即將公布。現在登入就能先上，想第一個知道開課消息，加 LINE 官方帳號問我們。'] : ['價格即將公布。想第一個知道，加 LINE 官方帳號問我們。']],
+    [`${BOOK}要多少錢？`, PRICE ? [`${PRICE}，買斷，永久觀看。`] : GATE === 'login' ? ['價格即將公布。現在登入就能先上，想第一個知道價格，加 LINE 官方帳號問我們。'] : ['價格即將公布。想第一個知道，加 LINE 官方帳號問我們。']],
     ['我該走哪一條路線？', TRACKS.map((t) => `${t.tag}路線「${t.name}」：${t.who}`)],
     ['這門行銷課適合誰？', ['自己開店、接案、當業務，或是想把產品、服務、課程賣出去的你。', '每章的舉例都是台灣小生意的情境，例如巷口早餐店、手作甜點、健身教練、民宿。']],
-    ['案例是真的嗎？', ['標「真實案例」的都是公開、查得到的品牌故事，章末列出來源，你可以自己點開看。', '「舉例」裡的店名、人物、數字，是為了讓你練習設計的情境。']],
+    ['案例是真的嗎？', ['沒標「舉例」的案例，都是公開、查得到的真實品牌故事或研究，每章最後列出來源，你可以自己點開看。', '這些品牌跟強腦力沒有合作關係，是拿來當教材拆給你看的。', '「舉例」裡的店名、人物、數字，是為了讓你練習設計的情境。']],
     ['作答表寫的答案會不見嗎？', ['答案會自動存在你這台裝置的瀏覽器，重新整理、明天再回來都還在。', '換一台手機、或清除瀏覽資料就看不到，重要的答案記得另外抄下來。']],
     ['要準備什麼？手機可以上嗎？', ['手機、平板、電腦都能上，作答表直接在畫面上寫。登入就能開始。']],
   ];
@@ -765,10 +765,10 @@ ${nav}
   <div class="wrap hero-in">
     <p class="kicker">小生意行銷實戰</p>
     <h1>${esc(BOOK)}<span class="h1-2">行銷線上課</span></h1>
-    <figure class="hero-m"><picture><source media="(min-width:760px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="${P}-hero-m.webp" width="800" height="400" alt="${esc(NAME)} 行銷課程：在網路上教課的老闆看著自己的行銷漏斗" fetchpriority="high" decoding="async"></picture></figure>
+    <figure class="hero-m"><picture><source media="(min-width:760px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="${P}-hero-m.webp" width="800" height="400" alt="${esc(NAME)} 行銷課程：在家拍片賣線上烘焙課的小店老闆" fetchpriority="high" decoding="async"></picture></figure>
     <p class="spec">12 章｜每章五段：理論、案例、檢討、反思、舉例｜網頁上直接作答</p>
-    <p class="one">每章先用真實品牌案例拆給你看，再丟一個台灣小生意的情境讓你動手寫，<strong>寫完就是你自己的行銷草稿。</strong></p>
-    <p class="price-line"><span class="price-num">${esc(PRICE || '即將開放')}</span>　${esc(priceNote)}</p>
+    <p class="one">每章先用真實案例拆給你看，再丟一個台灣小生意的情境讓你動手寫，<strong>寫完就是你自己的行銷草稿。</strong></p>
+    <p class="price-line"><span class="price-num">${esc(PRICE || (GATE === 'login' ? '搶先開放' : '即將開放'))}</span>　${esc(priceNote)}</p>
     <div class="cta-row">
       ${btn('btn-main', 'data-cta="hero"')}
       <a class="btn-ghost" href="#content">看 12 章內容 ↓</a>
@@ -781,7 +781,7 @@ ${nav}
 <section class="def">
   <div class="wrap">
     <p>${esc(BOOK)}是強腦力 SkyBraining 的線上行銷課程：12 章，從定位、痛點行銷、FAB、說服六原則、定價與報價、銷售流程、異議處理，一路到網路行銷、內容行銷、短影音、Email／LINE 名單與行銷漏斗。</p>
-    <p>你可以選「從零到成交」或「網路行銷為主」其中一條路線照順序學，兩條各 8 章，合起來是完整 12 章。</p>
+    ${NAME.includes('百億') ? '<p>課名的「百億」，說的是課裡拆給你看的 Apple、Costco、Amazon 這些品牌；你學的是它們用過、小店也搬得動的方法。' : '<p>'}你可以選「從零到成交」或「網路行銷為主」其中一條路線照順序學，兩條各 8 章，合起來是完整 12 章。</p>
   </div>
 </section>
 
@@ -789,8 +789,8 @@ ${nav}
   <div class="wrap">
     <h2 class="reveal">一、行銷課程亮點：每一章都有這六樣</h2>
     <ul class="mk-hl reveal">
-      <li><b>一張理論圖解</b><span>每個方法畫成一張圖，加上三個步驟，看一眼就記得住。</span></li>
-      <li><b>真實品牌案例</b><span>當時遇到什麼問題、做了什麼、發生了什麼，章末列出來源。</span></li>
+      <li><b>一張理論圖解</b><span>每個方法畫成一張圖，再拆成 3～5 個照著做的步驟，看一眼就記得住。</span></li>
+      <li><b>真實案例</b><span>當時遇到什麼問題、做了什麼、發生了什麼，章末列出來源。</span></li>
       <li><b>案例檢討</b><span>哪裡做對、哪裡是運氣，換到台灣小生意還能不能用。</span></li>
       <li><b>反思題</b><span>每題都問你自己的生意，答案直接寫在頁面上。</span></li>
       <li><b>舉例情境＋作答表</b><span>一個台灣小生意的情境讓你動手寫，<strong>寫完再點開參考答案對照。</strong></span></li>
