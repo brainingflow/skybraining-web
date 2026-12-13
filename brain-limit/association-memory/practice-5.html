@@ -439,6 +439,16 @@ td .blank{width:100%;min-width:4.5em;}
 .sbx-btn.main{color:#fff;background:linear-gradient(135deg,#16B0A8,#0d8a83);box-shadow:0 12px 28px rgba(22,176,168,.32);}
 .sbx-btn.ghost{background:var(--paper-2);color:var(--indigo);}
 .sbx-test{position:fixed;left:10px;bottom:10px;z-index:99;background:#b3261e;color:#fff;font-size:12px;padding:4px 10px;border-radius:8px;}
+.cf-ov{position:fixed;inset:0;z-index:9995;background:rgba(21,23,49,.55);display:flex;align-items:center;justify-content:center;padding:20px;animation:cfIn .2s ease;}
+.cf-box{width:min(420px,100%);background:var(--paper);border-radius:24px;padding:34px 24px 22px;text-align:center;box-shadow:0 24px 60px rgba(21,23,49,.3);border-top:6px solid var(--orange);}
+.cf-ch{font-size:14px;color:var(--ink-soft);margin:0 0 6px;overflow-wrap:anywhere;}
+.cf-t{font-family:var(--round);font-weight:800;font-size:clamp(28px,7.4vw,36px);line-height:1.3;color:var(--indigo);margin:0 0 24px;}
+.cf-btns{display:flex;flex-direction:column;gap:8px;}
+.cf-go{min-height:56px;font-family:var(--round);font-weight:800;font-size:19px;color:#fff;background:linear-gradient(135deg,#FFB020,#FF8A3D);border:0;border-radius:40px;cursor:pointer;box-shadow:0 12px 28px rgba(255,138,61,.32);}
+.cf-no{min-height:48px;font-family:var(--sans);font-weight:700;font-size:15px;color:var(--ink-soft);background:none;border:0;border-radius:40px;cursor:pointer;}
+.cf-go:focus-visible,.cf-no:focus-visible{outline:3px solid var(--teal);outline-offset:3px;}
+@keyframes cfIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.cf-ov{animation:none}}
 /* ── 社群追蹤按鈕（頁尾）── */
 .sb-social{width:100%;flex-basis:100%;max-width:1180px;margin:0 auto 26px;padding:0 22px 22px;box-sizing:border-box;border-bottom:1px solid rgba(140,140,155,.28);text-align:center;}
 .sb-social.sb-alone{border-bottom:0;border-top:1px solid rgba(140,140,155,.25);margin:34px auto 0;padding:26px 22px 4px;}
@@ -469,7 +479,7 @@ td .blank{width:100%;min-width:4.5em;}
 <div class="tm-cover" hidden><p>時間到，內容已經蓋起來了。</p><button type="button" class="mini">重新開始這一題</button></div>
 </div><p>馬關條約的畫面：</p><div class="w-ans" data-w="ans" data-k="a-oi5d8s"><textarea rows="2" style="--rows:2" aria-label="馬關條約的畫面：" placeholder="在這裡寫下你的答案"></textarea><div class="w-row"><span class="saved" aria-live="polite"></span></div></div><p>玉山的畫面：</p><div class="w-ans" data-w="ans" data-k="a-5x4wv1"><textarea rows="2" style="--rows:2" aria-label="玉山的畫面：" placeholder="在這裡寫下你的答案"></textarea><div class="w-row"><span class="saved" aria-live="polite"></span></div></div><p>練習密碼的聯想鏈：</p><div class="w-ans" data-w="ans" data-k="a-o2vpnp"><textarea rows="3" style="--rows:3" aria-label="練習密碼的聯想鏈：" placeholder="在這裡寫下你的答案"></textarea><div class="w-row"><span class="saved" aria-live="polite"></span></div></div><div class="w-box w-timer" data-w="timer" data-k="m-18k31se" data-sec="240"><div class="w-top"><span class="w-title">計時 4 分鐘</span><span class="clock" role="timer"></span><button type="button" class="mini" data-act="go">開始</button><button type="button" class="mini" data-act="reset">重設</button></div><div class="tbar"><i></i></div><div class="over" role="alert" hidden>時間到！</div></div><p class="w-hint">時間到，先不要往上看你寫的畫面，直接憑記憶寫</p><p>寫出來：馬關條約 <input class="blank" type="text" data-w="blank" data-k="b-3r3w1x" aria-label="填空"> 年；玉山主峰約 <input class="blank" type="text" data-w="blank" data-k="b-3r3w1x-2" aria-label="填空"> 公尺；練習密碼 <input class="blank" type="text" data-w="blank" data-k="b-3r3w1x-3" aria-label="填空"> <input class="blank" type="text" data-w="blank" data-k="b-3r3w1x-4" aria-label="填空"></p><div class="w-reveal" data-w="reveal"><button type="button" class="mini" aria-expanded="false">對答案</button><div class="rv" hidden><b>參考答案</b>1895、3,952、7408 2613</div></div><p>密碼倒著唸（從最後一碼往前）：</p><div class="w-ans" data-w="ans" data-k="a-1ofk67i"><textarea rows="1" style="--rows:1" aria-label="密碼倒著唸（從最後一碼往前）：" placeholder="在這裡寫下你的答案"></textarea><div class="w-row"><span class="saved" aria-live="polite"></span></div></div><div class="w-reveal" data-w="reveal"><button type="button" class="mini" aria-expanded="false">對答案</button><div class="rv" hidden><b>參考答案</b>3162 8047</div></div></section><details class="stuck"><summary>卡住時看這裡</summary><div class="in"><ul><li>數字一個一個翻成替身之後，就跟實戰一一樣了：每次只連 2 個，撞上、變成、跑出來。</li><li>年代和高度不要只記數字，要讓「馬關條約」或「玉山」本身也出現在畫面裡，不然你會記得數字，卻忘了它是誰的數字。</li></ul></div></details>
 <div class="gate no-print"><h2>做完了嗎？</h2><p>先自己做完再看講解，效果最好。想先看也可以，不會擋你。</p><button type="button" class="btn" id="explain-btn" aria-expanded="false" aria-controls="explain">我做完了，看講解</button></div>
-<section id="explain" class="explain" hidden><h2 class="explain-h"><span class="tag">講解五</span>數字：年代、高度、密碼，一次搞定</h2><div class="explain-video"><div class="vid"><iframe src="https://player.vimeo.com/video/1253999258?title=0&amp;byline=0&amp;portrait=0" title="冠軍記憶學｜講解五影片" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div><p class="textver-h"><b>文字版講解</b></p><p><strong>這題在練什麼：</strong>把數字變成看得見的畫面，年代、密碼都好記。</p><h3 class="lbl">一步一步做給你看</h3><ol><li><strong>先翻替身。</strong>1895 可以兩兩一組唸成「一爸揪舞」（聲音像的）。</li><li><strong>跟事件撞在一起。</strong>一匹馬卡在城門的關口（馬關），馬背上一個爸爸揪著大家跳舞（一爸揪舞，1895）。事件本身要在畫面裡，數字才不會變成孤兒。</li><li><strong>高度也一樣。</strong>3952：唸成「山鳩舞兒」。玉山的山頂上，一隻斑鳩（山鳩）帶著牠的鳥兒子在跳舞（舞兒）。也可以用替身表：一把傘（3）下長出韭菜（9），韭菜在跳舞（5），跳到冒出一對大耳朵（2）。</li><li><strong>長密碼用聯想鏈。</strong>7408 2613 → 旗、絲、鈴、爸、耳、柳、衣、傘，每次只連 2 個：一面旗子上綁著一條絲巾，絲巾末端掛著一個鈴鐺，爸爸一搖鈴鐺「叮叮叮」；鈴聲大到爸爸的耳朵豎起來，耳朵上長出一棵柳樹，柳樹上晾著一件衣服，衣服一撐開，變成一把傘。</li><li><strong>蓋起來，順著、倒著各一次。</strong>倒著唸是 3162 8047：傘、衣、柳、耳、爸、鈴、絲、旗。</li></ol><h3 class="lbl">示範答案（這只是其中一種，你自己想的最好記）</h3><ul><li>馬關條約 1895：路線一「一爸揪舞」（上面的示範）；路線二用替身表：衣（1）、爸（8）、韭（9）、舞（5）——爸爸穿著衣服，手上拿韭菜在跳舞，跳到一匹馬卡在關口看傻了。</li><li>玉山 3,952 公尺：路線一「山鳩舞兒」；路線二替身表「傘、韭、舞、耳」。</li><li>密碼 7408 2613：路線一聯想鏈（上面的示範）；路線二兩兩一組——74「旗絲」、08「鈴爸」、26「耳柳」、13「衣傘」，四組放在你身體的頭頂、鼻子、嘴巴、肩膀。</li></ul><p>正解：馬關條約 1895 年（1895 年 4 月 17 日簽訂）；玉山主峰海拔約 3,952 公尺；練習密碼 7408 2613，倒著是 3162 8047。</p><h3 class="lbl">常見卡點與怎麼解</h3><ul><li><strong>記得數字，忘了是誰的。</strong>事件或地方一定要在畫面裡：馬關要有馬和關口，玉山要有山頂。</li><li><strong>兩個數字的替身混在一起。</strong>例如 4 和 9 都用動物，很容易搞混。替身表固定下來，一個數字一個東西，用久了就不用想。</li><li><strong>數字順序顛倒。</strong>用聯想鏈或位置，順序就跟著畫面走；倒著唸一次，可以檢查每一格有沒有黏住。</li></ul><p><strong>再進一步：</strong>把替身表貼在書桌前一週，每天用它翻一個你生活裡的數字（車牌、門牌、公車號碼）。真正的密碼與帳號，請不要寫在任何紙上或給別人看。</p></section>
+<section id="explain" class="explain" hidden><h2 class="explain-h"><span class="tag">講解五</span>數字：年代、高度、密碼，一次搞定</h2><div class="explain-video"><div class="vid"><iframe data-sbx-src="https://player.vimeo.com/video/1253999258?title=0&amp;byline=0&amp;portrait=0" title="冠軍記憶學｜講解五影片" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div><p class="textver-h"><b>文字版講解</b></p><p><strong>這題在練什麼：</strong>把數字變成看得見的畫面，年代、密碼都好記。</p><h3 class="lbl">一步一步做給你看</h3><ol><li><strong>先翻替身。</strong>1895 可以兩兩一組唸成「一爸揪舞」（聲音像的）。</li><li><strong>跟事件撞在一起。</strong>一匹馬卡在城門的關口（馬關），馬背上一個爸爸揪著大家跳舞（一爸揪舞，1895）。事件本身要在畫面裡，數字才不會變成孤兒。</li><li><strong>高度也一樣。</strong>3952：唸成「山鳩舞兒」。玉山的山頂上，一隻斑鳩（山鳩）帶著牠的鳥兒子在跳舞（舞兒）。也可以用替身表：一把傘（3）下長出韭菜（9），韭菜在跳舞（5），跳到冒出一對大耳朵（2）。</li><li><strong>長密碼用聯想鏈。</strong>7408 2613 → 旗、絲、鈴、爸、耳、柳、衣、傘，每次只連 2 個：一面旗子上綁著一條絲巾，絲巾末端掛著一個鈴鐺，爸爸一搖鈴鐺「叮叮叮」；鈴聲大到爸爸的耳朵豎起來，耳朵上長出一棵柳樹，柳樹上晾著一件衣服，衣服一撐開，變成一把傘。</li><li><strong>蓋起來，順著、倒著各一次。</strong>倒著唸是 3162 8047：傘、衣、柳、耳、爸、鈴、絲、旗。</li></ol><h3 class="lbl">示範答案（這只是其中一種，你自己想的最好記）</h3><ul><li>馬關條約 1895：路線一「一爸揪舞」（上面的示範）；路線二用替身表：衣（1）、爸（8）、韭（9）、舞（5）——爸爸穿著衣服，手上拿韭菜在跳舞，跳到一匹馬卡在關口看傻了。</li><li>玉山 3,952 公尺：路線一「山鳩舞兒」；路線二替身表「傘、韭、舞、耳」。</li><li>密碼 7408 2613：路線一聯想鏈（上面的示範）；路線二兩兩一組——74「旗絲」、08「鈴爸」、26「耳柳」、13「衣傘」，四組放在你身體的頭頂、鼻子、嘴巴、肩膀。</li></ul><p>正解：馬關條約 1895 年（1895 年 4 月 17 日簽訂）；玉山主峰海拔約 3,952 公尺；練習密碼 7408 2613，倒著是 3162 8047。</p><h3 class="lbl">常見卡點與怎麼解</h3><ul><li><strong>記得數字，忘了是誰的。</strong>事件或地方一定要在畫面裡：馬關要有馬和關口，玉山要有山頂。</li><li><strong>兩個數字的替身混在一起。</strong>例如 4 和 9 都用動物，很容易搞混。替身表固定下來，一個數字一個東西，用久了就不用想。</li><li><strong>數字順序顛倒。</strong>用聯想鏈或位置，順序就跟著畫面走；倒著唸一次，可以檢查每一格有沒有黏住。</li></ul><p><strong>再進一步：</strong>把替身表貼在書桌前一週，每天用它翻一個你生活裡的數字（車牌、門牌、公車號碼）。真正的密碼與帳號，請不要寫在任何紙上或給別人看。</p></section>
 <div class="donebar"><p>這一篇做完、講解也看過了，就把它記下來。</p><button type="button" class="btn ghost" data-done-btn aria-pressed="false">標記為完成</button></div>
 <div class="clearpage no-print"><button type="button" class="linkbtn" data-clear-page>清除這一頁的作答</button></div>
 <nav class="pager" aria-label="上一篇、下一篇"><a href="/brain-limit/association-memory/practice-4.html"><small>上一篇</small><b>實戰四　課本知識：台灣五大山脈＋位置法入門</b></a><a class="next" href="/brain-limit/association-memory/index.html"><small>全部做完</small><b>回到冠軍記憶學主題首頁</b></a></nav>
@@ -763,12 +773,56 @@ const gate=document.getElementById('sbx-gate'),lab=document.getElementById('sbx-
 const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 // 本機測試開關（localStorage sbx_lab_test = anon／nobuy／buy）：hostname 不是 localhost／127.0.0.1 一律無效
 let TEST=null;
-if(LOCAL){try{TEST=localStorage.getItem('sbx_lab_test');}catch(e){}if(!['anon','nobuy','buy'].includes(TEST))TEST=null;}
+if(LOCAL){try{const q=new URLSearchParams(location.search);if(['anon','nobuy','buy'].includes(q.get('sbx_test')))localStorage.setItem('sbx_lab_test',q.get('sbx_test'));if(q.get('sbx_reset')==='1')localStorage.removeItem('sbx_cf:local-test:'+COURSE_ID);TEST=localStorage.getItem('sbx_lab_test');}catch(e){}if(!['anon','nobuy','buy'].includes(TEST))TEST=null;}
 if(TEST){const b=document.createElement('div');b.className='sbx-test';b.textContent='本機測試模式：'+TEST;document.body.appendChild(b);}
 let sb=null;
 const toLogin=()=>location.replace('/login.html?next='+encodeURIComponent(location.href));
-const open=()=>{gate.remove();lab.hidden=false;window.dispatchEvent(new Event('resize'));
+// Vimeo 一律等門禁（和確認窗）過了才設 src，沒按確定不載入影片；fresh＝剛按確定，理論影片自動播
+const open=(fresh)=>{gate.remove();lab.hidden=false;
+  document.querySelectorAll('iframe[data-sbx-src]').forEach(f=>{let u=f.getAttribute('data-sbx-src');if(fresh&&f.closest('.theory-video'))u+='&autoplay=1';f.src=u;f.removeAttribute('data-sbx-src');});
+  window.dispatchEvent(new Event('resize'));
   if(location.hash){const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView();}};
+// 退費規則「上課未超過六分之一」靠這份紀錄算（老闆 11-30／12-14）：理論頁、實戰頁各算一章，第一次打開要按「確定」才載入，按過就算上過。
+// 寫入失敗也照樣讓學員看課，只在主控台留錯誤；本機記一份，同一台瀏覽器不會因為寫入失敗一直被問。本機測試模式只記在瀏覽器、不寫資料庫。
+const UNIT=(()=>{const t=document.body.dataset.topic||'',p=document.body.dataset.page||'';return /^[a-z-]+$/.test(t)&&/^(theory|p[1-5])$/.test(p)?t+'/'+p:'';})();
+const UNIT_TITLE=document.title.replace(/｜(腦力極限-初階課|強腦力)/g,'');
+const leave=()=>{let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(e){}
+  if(same&&history.length>1)history.back();else location.href='/brain-limit/'+document.body.dataset.topic+'/index.html';};
+const ask=()=>new Promise(res=>{
+  const ov=document.createElement('div');ov.className='cf-ov';
+  ov.innerHTML='<div class="cf-box" role="dialog" aria-modal="true" aria-labelledby="cfT"><p class="cf-ch"></p><h2 class="cf-t" id="cfT">衝啊！繼續下一章！</h2><div class="cf-btns"><button type="button" class="cf-go">確定</button><button type="button" class="cf-no">先不要</button></div></div>';
+  ov.querySelector('.cf-ch').textContent=UNIT_TITLE;
+  const done=(ok)=>{document.removeEventListener('keydown',key,true);ov.remove();res(ok);};
+  const key=(e)=>{if(e.key==='Escape'){e.preventDefault();done(false);}else if(e.key==='Tab'){const b=[...ov.querySelectorAll('button')],i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?b.length-1:1))%b.length].focus();}};
+  ov.querySelector('.cf-go').onclick=()=>done(true);
+  ov.querySelector('.cf-no').onclick=()=>done(false);
+  document.addEventListener('keydown',key,true);
+  document.body.appendChild(ov);
+  ov.querySelector('.cf-go').focus({preventScroll:true});
+});
+const unitGate=async(uid)=>{
+  if(!UNIT)return open(false);
+  const store='sb_cf:'+uid+':'+COURSE_ID;let keys=[];
+  try{keys=JSON.parse(localStorage.getItem(store)||'[]');}catch(e){}
+  if(!Array.isArray(keys))keys=[];
+  if(keys.includes(UNIT))return open(false);
+  if(!TEST){
+    try{
+      const {data,error}=await sb.from('lesson_confirms').select('chapter_key').eq('course_id',COURSE_ID).eq('chapter_key',UNIT);
+      if(error)throw error;
+      if(data&&data.length)return open(false);
+    }catch(e){console.error('[lesson_confirms] 讀取已確認章節失敗（不影響看課）',e);}
+  }
+  gate.innerHTML='';
+  if(!(await ask()))return leave();
+  keys.push(UNIT);try{localStorage.setItem(store,JSON.stringify(keys));}catch(e){}
+  if(!TEST){
+    sb.from('lesson_confirms').insert({course_id:COURSE_ID,chapter_key:UNIT,chapter_title:UNIT_TITLE.slice(0,200)})
+      .then(({error})=>{if(error&&error.code!=='23505'&&!/duplicate|unique/i.test(error.message||''))console.error('[lesson_confirms] 寫入失敗（不影響看課）',error);})
+      .catch(e=>console.error('[lesson_confirms] 寫入失敗（不影響看課）',e));
+  }
+  open(true);
+};
 const card=(ic,h,p,btns)=>{gate.innerHTML='<div class="sbx-lock"><div class="ic">'+ic+'</div><h2>'+h+'</h2><p>'+p+'</p><div class="sbx-btns">'+btns+'</div></div>';};
 const deny=()=>card('🔒','這是《腦力極限-初階課》學員內容','開通《腦力極限-初階課》就能看。',
   '<a class="sbx-btn main" href="/course-brain-training-basic.html">看《腦力極限-初階課》介紹 →</a><a class="sbx-btn ghost" href="/member.html">回我的課程</a>');
@@ -780,9 +834,9 @@ document.querySelectorAll('[data-sbx-logout]').forEach(a=>a.addEventListener('cl
   location.href='/login.html';
 }));
 // 網路卡住時不讓學員一直看轉圈：20 秒還沒結果就先顯示「暫時無法確認」，之後結果回來照樣蓋過去
-setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock'))oops();},20000);
+setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock')&&!document.querySelector('.cf-ov'))oops();},20000);
 (async()=>{
-  if(TEST){if(TEST==='anon')return toLogin();return TEST==='buy'?open():deny();}
+  if(TEST){if(TEST==='anon')return toLogin();return TEST==='buy'?unitGate('local-test'):deny();}
   try{
     const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
     sb=createClient('https://gfuqizxzihgydzyqywun.supabase.co','sb_publishable_4OkL-CDoS542x8odCTWbtQ_DzKR7dMv');
@@ -798,7 +852,7 @@ setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock'
     }
     const hit=(id)=>id===COURSE_ID||GIFT.some(g=>g.endsWith('*')?String(id).startsWith(g.slice(0,-1)):g===id);
     const owned=ids.some(hit);
-    owned?open():deny();
+    owned?unitGate(session.user.id):deny();
   }catch(e){oops();}
 })();
 </script>

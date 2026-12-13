@@ -439,6 +439,16 @@ td .blank{width:100%;min-width:4.5em;}
 .sbx-btn.main{color:#fff;background:linear-gradient(135deg,#16B0A8,#0d8a83);box-shadow:0 12px 28px rgba(22,176,168,.32);}
 .sbx-btn.ghost{background:var(--paper-2);color:var(--indigo);}
 .sbx-test{position:fixed;left:10px;bottom:10px;z-index:99;background:#b3261e;color:#fff;font-size:12px;padding:4px 10px;border-radius:8px;}
+.cf-ov{position:fixed;inset:0;z-index:9995;background:rgba(21,23,49,.55);display:flex;align-items:center;justify-content:center;padding:20px;animation:cfIn .2s ease;}
+.cf-box{width:min(420px,100%);background:var(--paper);border-radius:24px;padding:34px 24px 22px;text-align:center;box-shadow:0 24px 60px rgba(21,23,49,.3);border-top:6px solid var(--orange);}
+.cf-ch{font-size:14px;color:var(--ink-soft);margin:0 0 6px;overflow-wrap:anywhere;}
+.cf-t{font-family:var(--round);font-weight:800;font-size:clamp(28px,7.4vw,36px);line-height:1.3;color:var(--indigo);margin:0 0 24px;}
+.cf-btns{display:flex;flex-direction:column;gap:8px;}
+.cf-go{min-height:56px;font-family:var(--round);font-weight:800;font-size:19px;color:#fff;background:linear-gradient(135deg,#FFB020,#FF8A3D);border:0;border-radius:40px;cursor:pointer;box-shadow:0 12px 28px rgba(255,138,61,.32);}
+.cf-no{min-height:48px;font-family:var(--sans);font-weight:700;font-size:15px;color:var(--ink-soft);background:none;border:0;border-radius:40px;cursor:pointer;}
+.cf-go:focus-visible,.cf-no:focus-visible{outline:3px solid var(--teal);outline-offset:3px;}
+@keyframes cfIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.cf-ov{animation:none}}
 /* ── 社群追蹤按鈕（頁尾）── */
 .sb-social{width:100%;flex-basis:100%;max-width:1180px;margin:0 auto 26px;padding:0 22px 22px;box-sizing:border-box;border-bottom:1px solid rgba(140,140,155,.28);text-align:center;}
 .sb-social.sb-alone{border-bottom:0;border-top:1px solid rgba(140,140,155,.25);margin:34px auto 0;padding:26px 22px 4px;}
@@ -465,7 +475,7 @@ td .blank{width:100%;min-width:4.5em;}
 <article class="prose">
 <h2 class="lbl">情境</h2><p>你和室友小凱共用一個廚房，水槽裡堆了兩天的碗。兩個人都不想洗。各自選「洗」或「不洗」：一起洗各分一半工作（各 3 分）；對方洗、自己不洗最爽（4 分），自己洗、對方不洗有點吃虧（2 分）；兩個人都不洗，碗發臭、招蟑螂，兩個人都最慘（0 分）。</p><div class="tbl matrix" tabindex="0" role="region" aria-label="表格"><table><thead><tr><th scope="col">你 ＼ 小凱</th><th scope="col">洗</th><th scope="col">不洗</th></tr></thead><tbody><tr><td>洗</td><td>(3, 3)</td><td>(2, 4)</td></tr><tr><td>不洗</td><td>(4, 2)</td><td>(0, 0)</td></tr></tbody></table></div><p>每格括號：<strong>前面是你的分數，後面是小凱的分數。</strong></p><h2 class="lbl">你的任務</h2><ol><li>你有沒有優勢策略？這個賽局的納許均衡是哪幾格？</li><li>你明天一早要出差三天，車票買好了。等於你「先動」選了「不洗」，而且改不了。小凱接著會怎麼選？你們各得幾分？</li><li>如果你沒有出差，只是對小凱放話「我絕對不會洗」。這句話可信嗎？請用表裡的數字說明。最後，寫一個讓兩個人都不用僵持的做法。</li></ol><section class="work"><h2 class="lbl">作答區</h2><p>第 1 題：</p><div class="w-ans" data-w="ans" data-k="a-wo94bc"><textarea rows="3" style="--rows:3" aria-label="第 1 題：" placeholder="在這裡寫下你的答案"></textarea><div class="w-row"><span class="saved" aria-live="polite"></span></div></div><div class="w-reveal" data-w="reveal"><button type="button" class="mini" aria-expanded="false">對答案</button><div class="rv" hidden><b>參考答案</b>你沒有優勢策略（小凱洗時你選不洗 4＞3，小凱不洗時你選洗 2＞0）；納許均衡有 2 個：(洗, 不洗) 與 (不洗, 洗)</div></div><p>第 2 題：</p><div class="w-ans" data-w="ans" data-k="a-wob7qz"><textarea rows="3" style="--rows:3" aria-label="第 2 題：" placeholder="在這裡寫下你的答案"></textarea><div class="w-row"><span class="saved" aria-live="polite"></span></div></div><div class="w-reveal" data-w="reveal"><button type="button" class="mini" aria-expanded="false">對答案</button><div class="rv" hidden><b>參考答案</b>小凱選洗（2＞0），你得 4 分，小凱得 2 分</div></div><p>第 3 題：</p><div class="w-ans" data-w="ans" data-k="a-11pqd4v"><textarea rows="6" style="--rows:6" aria-label="第 3 題：" placeholder="在這裡寫下你的答案"></textarea><div class="w-row"><span class="saved" aria-live="polite"></span></div></div></section><details class="stuck"><summary>卡住時看這裡</summary><div class="in"><ul><li>第 2 題：你已經不在家，你的「不洗」那一列定了，小凱只能在這一列裡選，比一下「洗」跟「不洗」對他各幾分。</li><li>第 3 題：假設小凱真的也不洗，你看到滿水槽發臭的碗，那時候你自己會不會改口？</li></ul></div></details>
 <div class="gate no-print"><h2>做完了嗎？</h2><p>先自己做完再看講解，效果最好。想先看也可以，不會擋你。</p><button type="button" class="btn" id="explain-btn" aria-expanded="false" aria-controls="explain">我做完了，看講解</button></div>
-<section id="explain" class="explain" hidden><h2 class="explain-h"><span class="tag">講解四</span>膽小鬼賽局與承諾：室友誰先洗碗</h2><div class="explain-video"><div class="vid"><iframe src="https://player.vimeo.com/video/1254001069?title=0&amp;byline=0&amp;portrait=0" title="賽局理論實戰｜講解四影片" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div><p class="textver-h"><b>文字版講解</b></p><h3 class="lbl">這題在練什麼</h3><p>誰先洗碗？看懂先動和承諾怎麼決定結果。</p><h3 class="lbl">一步一步做給你看</h3><ol><li><strong>你的最佳回應：</strong><ul><li>小凱洗：你洗 3、不洗 4 → 不洗。</li><li>小凱不洗：你洗 2、不洗 0 → 洗。<br>兩次答案不同 → <strong>你沒有優勢策略</strong>。小凱也一樣（表是對稱的）。</li></ul></li><li><strong>逐格檢查：</strong><ul><li>(洗, 洗) (3, 3)：你改不洗得 4＞3，想改 → 不是。</li><li>(洗, 不洗) (2, 4)：你改不洗得 0＜2；小凱改洗得 3＜4 → <strong>均衡</strong>。</li><li>(不洗, 洗) (4, 2)：你改洗得 3＜4；小凱改不洗得 0＜2 → <strong>均衡</strong>。</li><li>(不洗, 不洗) (0, 0)：你改洗得 2＞0，想改 → 不是。<br>→ <strong>2 個均衡，都是一個洗、一個不洗。</strong>兩個人都想落在「對方洗」那一個。</li></ul></li><li><strong>先動：你出差。</strong> 你的「不洗」已經定了、改不了。小凱只能在「不洗」那一列裡選：洗得 2、不洗得 0 → 小凱會洗。結果 (不洗, 洗)：<strong>你 4 分、小凱 2 分</strong>。</li><li><strong>放話可不可信？</strong> 假設小凱真的不洗，你們落在 (0, 0)。這時你改去洗能拿 2 分，比 0 好——所以到時候你自己會改口。小凱也想得到這一點，<strong>所以「我絕對不會洗」不可信</strong>。出差不一樣，人不在，真的改不了，所以可信。</li><li><strong>不用僵持的做法。</strong> 膽小鬼賽局最怕兩個都硬撐落在 (0, 0)。最好的解法是事先約定：排輪值表、一人一天，或「煮飯的人不洗碗」。這等於兩個人一起做出可信的承諾，把每天的僵持變成固定規則。</li></ol><h3 class="lbl">示範答案</h3><ul><li>第 1、2 題有唯一正解：你沒有優勢策略；均衡是 (洗, 不洗) 和 (不洗, 洗)；你出差時小凱會洗，你 4 分、小凱 2 分。</li><li>第 3 題前半有唯一正解：不可信，因為真的兩個都不洗時，你改洗能從 0 分變 2 分。</li><li>第 3 題後半沒有唯一答案，這只是其中幾種：<ul><li>路線一：排輪值表，單日你洗、雙日小凱洗。</li><li>路線二：分工交換，「你煮、我洗」。</li><li>路線三：用完就洗自己的碗，不累積。</li></ul></li></ul><h3 class="lbl">常見卡點與怎麼解</h3><ul><li><strong>以為「狠一點」就會贏。</strong> 只有可信的承諾才有用；被拆穿的放話只會讓兩個人一起掉到 0 分，還傷感情。</li><li><strong>把承諾當成耍手段。</strong> 這裡學的不是騙人，而是懂得「說到做到的承諾」有力量；最好的用法是兩個人一起訂規則。</li><li><strong>以為 (洗, 洗) 是均衡。</strong> 兩個都洗時，各自都會想「那我不洗也行」，所以它不穩。</li></ul><h3 class="lbl">再進一步</h3><p>跟家人分家事時，先找出哪幾件是「誰都在等別人先做」的事，直接排成固定輪值。</p></section>
+<section id="explain" class="explain" hidden><h2 class="explain-h"><span class="tag">講解四</span>膽小鬼賽局與承諾：室友誰先洗碗</h2><div class="explain-video"><div class="vid"><iframe data-sbx-src="https://player.vimeo.com/video/1254001069?title=0&amp;byline=0&amp;portrait=0" title="賽局理論實戰｜講解四影片" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div><p class="textver-h"><b>文字版講解</b></p><h3 class="lbl">這題在練什麼</h3><p>誰先洗碗？看懂先動和承諾怎麼決定結果。</p><h3 class="lbl">一步一步做給你看</h3><ol><li><strong>你的最佳回應：</strong><ul><li>小凱洗：你洗 3、不洗 4 → 不洗。</li><li>小凱不洗：你洗 2、不洗 0 → 洗。<br>兩次答案不同 → <strong>你沒有優勢策略</strong>。小凱也一樣（表是對稱的）。</li></ul></li><li><strong>逐格檢查：</strong><ul><li>(洗, 洗) (3, 3)：你改不洗得 4＞3，想改 → 不是。</li><li>(洗, 不洗) (2, 4)：你改不洗得 0＜2；小凱改洗得 3＜4 → <strong>均衡</strong>。</li><li>(不洗, 洗) (4, 2)：你改洗得 3＜4；小凱改不洗得 0＜2 → <strong>均衡</strong>。</li><li>(不洗, 不洗) (0, 0)：你改洗得 2＞0，想改 → 不是。<br>→ <strong>2 個均衡，都是一個洗、一個不洗。</strong>兩個人都想落在「對方洗」那一個。</li></ul></li><li><strong>先動：你出差。</strong> 你的「不洗」已經定了、改不了。小凱只能在「不洗」那一列裡選：洗得 2、不洗得 0 → 小凱會洗。結果 (不洗, 洗)：<strong>你 4 分、小凱 2 分</strong>。</li><li><strong>放話可不可信？</strong> 假設小凱真的不洗，你們落在 (0, 0)。這時你改去洗能拿 2 分，比 0 好——所以到時候你自己會改口。小凱也想得到這一點，<strong>所以「我絕對不會洗」不可信</strong>。出差不一樣，人不在，真的改不了，所以可信。</li><li><strong>不用僵持的做法。</strong> 膽小鬼賽局最怕兩個都硬撐落在 (0, 0)。最好的解法是事先約定：排輪值表、一人一天，或「煮飯的人不洗碗」。這等於兩個人一起做出可信的承諾，把每天的僵持變成固定規則。</li></ol><h3 class="lbl">示範答案</h3><ul><li>第 1、2 題有唯一正解：你沒有優勢策略；均衡是 (洗, 不洗) 和 (不洗, 洗)；你出差時小凱會洗，你 4 分、小凱 2 分。</li><li>第 3 題前半有唯一正解：不可信，因為真的兩個都不洗時，你改洗能從 0 分變 2 分。</li><li>第 3 題後半沒有唯一答案，這只是其中幾種：<ul><li>路線一：排輪值表，單日你洗、雙日小凱洗。</li><li>路線二：分工交換，「你煮、我洗」。</li><li>路線三：用完就洗自己的碗，不累積。</li></ul></li></ul><h3 class="lbl">常見卡點與怎麼解</h3><ul><li><strong>以為「狠一點」就會贏。</strong> 只有可信的承諾才有用；被拆穿的放話只會讓兩個人一起掉到 0 分，還傷感情。</li><li><strong>把承諾當成耍手段。</strong> 這裡學的不是騙人，而是懂得「說到做到的承諾」有力量；最好的用法是兩個人一起訂規則。</li><li><strong>以為 (洗, 洗) 是均衡。</strong> 兩個都洗時，各自都會想「那我不洗也行」，所以它不穩。</li></ul><h3 class="lbl">再進一步</h3><p>跟家人分家事時，先找出哪幾件是「誰都在等別人先做」的事，直接排成固定輪值。</p></section>
 <div class="donebar"><p>這一篇做完、講解也看過了，就把它記下來。</p><button type="button" class="btn ghost" data-done-btn aria-pressed="false">標記為完成</button></div>
 <div class="clearpage no-print"><button type="button" class="linkbtn" data-clear-page>清除這一頁的作答</button></div>
 <nav class="pager" aria-label="上一篇、下一篇"><a href="/brain-limit/game-theory/practice-3.html"><small>上一篇</small><b>實戰三　協調賽局：沒約好的見面，和選同一套軟體</b></a><a class="next" href="/brain-limit/game-theory/practice-5.html"><small>下一篇</small><b>實戰五　重複賽局：跟同一個同事合作 5 個月</b></a></nav>
@@ -759,12 +769,56 @@ const gate=document.getElementById('sbx-gate'),lab=document.getElementById('sbx-
 const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 // 本機測試開關（localStorage sbx_lab_test = anon／nobuy／buy）：hostname 不是 localhost／127.0.0.1 一律無效
 let TEST=null;
-if(LOCAL){try{TEST=localStorage.getItem('sbx_lab_test');}catch(e){}if(!['anon','nobuy','buy'].includes(TEST))TEST=null;}
+if(LOCAL){try{const q=new URLSearchParams(location.search);if(['anon','nobuy','buy'].includes(q.get('sbx_test')))localStorage.setItem('sbx_lab_test',q.get('sbx_test'));if(q.get('sbx_reset')==='1')localStorage.removeItem('sbx_cf:local-test:'+COURSE_ID);TEST=localStorage.getItem('sbx_lab_test');}catch(e){}if(!['anon','nobuy','buy'].includes(TEST))TEST=null;}
 if(TEST){const b=document.createElement('div');b.className='sbx-test';b.textContent='本機測試模式：'+TEST;document.body.appendChild(b);}
 let sb=null;
 const toLogin=()=>location.replace('/login.html?next='+encodeURIComponent(location.href));
-const open=()=>{gate.remove();lab.hidden=false;window.dispatchEvent(new Event('resize'));
+// Vimeo 一律等門禁（和確認窗）過了才設 src，沒按確定不載入影片；fresh＝剛按確定，理論影片自動播
+const open=(fresh)=>{gate.remove();lab.hidden=false;
+  document.querySelectorAll('iframe[data-sbx-src]').forEach(f=>{let u=f.getAttribute('data-sbx-src');if(fresh&&f.closest('.theory-video'))u+='&autoplay=1';f.src=u;f.removeAttribute('data-sbx-src');});
+  window.dispatchEvent(new Event('resize'));
   if(location.hash){const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView();}};
+// 退費規則「上課未超過六分之一」靠這份紀錄算（老闆 11-30／12-14）：理論頁、實戰頁各算一章，第一次打開要按「確定」才載入，按過就算上過。
+// 寫入失敗也照樣讓學員看課，只在主控台留錯誤；本機記一份，同一台瀏覽器不會因為寫入失敗一直被問。本機測試模式只記在瀏覽器、不寫資料庫。
+const UNIT=(()=>{const t=document.body.dataset.topic||'',p=document.body.dataset.page||'';return /^[a-z-]+$/.test(t)&&/^(theory|p[1-5])$/.test(p)?t+'/'+p:'';})();
+const UNIT_TITLE=document.title.replace(/｜(腦力極限-初階課|強腦力)/g,'');
+const leave=()=>{let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(e){}
+  if(same&&history.length>1)history.back();else location.href='/brain-limit/'+document.body.dataset.topic+'/index.html';};
+const ask=()=>new Promise(res=>{
+  const ov=document.createElement('div');ov.className='cf-ov';
+  ov.innerHTML='<div class="cf-box" role="dialog" aria-modal="true" aria-labelledby="cfT"><p class="cf-ch"></p><h2 class="cf-t" id="cfT">衝啊！繼續下一章！</h2><div class="cf-btns"><button type="button" class="cf-go">確定</button><button type="button" class="cf-no">先不要</button></div></div>';
+  ov.querySelector('.cf-ch').textContent=UNIT_TITLE;
+  const done=(ok)=>{document.removeEventListener('keydown',key,true);ov.remove();res(ok);};
+  const key=(e)=>{if(e.key==='Escape'){e.preventDefault();done(false);}else if(e.key==='Tab'){const b=[...ov.querySelectorAll('button')],i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?b.length-1:1))%b.length].focus();}};
+  ov.querySelector('.cf-go').onclick=()=>done(true);
+  ov.querySelector('.cf-no').onclick=()=>done(false);
+  document.addEventListener('keydown',key,true);
+  document.body.appendChild(ov);
+  ov.querySelector('.cf-go').focus({preventScroll:true});
+});
+const unitGate=async(uid)=>{
+  if(!UNIT)return open(false);
+  const store='sb_cf:'+uid+':'+COURSE_ID;let keys=[];
+  try{keys=JSON.parse(localStorage.getItem(store)||'[]');}catch(e){}
+  if(!Array.isArray(keys))keys=[];
+  if(keys.includes(UNIT))return open(false);
+  if(!TEST){
+    try{
+      const {data,error}=await sb.from('lesson_confirms').select('chapter_key').eq('course_id',COURSE_ID).eq('chapter_key',UNIT);
+      if(error)throw error;
+      if(data&&data.length)return open(false);
+    }catch(e){console.error('[lesson_confirms] 讀取已確認章節失敗（不影響看課）',e);}
+  }
+  gate.innerHTML='';
+  if(!(await ask()))return leave();
+  keys.push(UNIT);try{localStorage.setItem(store,JSON.stringify(keys));}catch(e){}
+  if(!TEST){
+    sb.from('lesson_confirms').insert({course_id:COURSE_ID,chapter_key:UNIT,chapter_title:UNIT_TITLE.slice(0,200)})
+      .then(({error})=>{if(error&&error.code!=='23505'&&!/duplicate|unique/i.test(error.message||''))console.error('[lesson_confirms] 寫入失敗（不影響看課）',error);})
+      .catch(e=>console.error('[lesson_confirms] 寫入失敗（不影響看課）',e));
+  }
+  open(true);
+};
 const card=(ic,h,p,btns)=>{gate.innerHTML='<div class="sbx-lock"><div class="ic">'+ic+'</div><h2>'+h+'</h2><p>'+p+'</p><div class="sbx-btns">'+btns+'</div></div>';};
 const deny=()=>card('🔒','這是《腦力極限-初階課》學員內容','開通《腦力極限-初階課》就能看。',
   '<a class="sbx-btn main" href="/course-brain-training-basic.html">看《腦力極限-初階課》介紹 →</a><a class="sbx-btn ghost" href="/member.html">回我的課程</a>');
@@ -776,9 +830,9 @@ document.querySelectorAll('[data-sbx-logout]').forEach(a=>a.addEventListener('cl
   location.href='/login.html';
 }));
 // 網路卡住時不讓學員一直看轉圈：20 秒還沒結果就先顯示「暫時無法確認」，之後結果回來照樣蓋過去
-setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock'))oops();},20000);
+setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock')&&!document.querySelector('.cf-ov'))oops();},20000);
 (async()=>{
-  if(TEST){if(TEST==='anon')return toLogin();return TEST==='buy'?open():deny();}
+  if(TEST){if(TEST==='anon')return toLogin();return TEST==='buy'?unitGate('local-test'):deny();}
   try{
     const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
     sb=createClient('https://gfuqizxzihgydzyqywun.supabase.co','sb_publishable_4OkL-CDoS542x8odCTWbtQ_DzKR7dMv');
@@ -794,7 +848,7 @@ setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock'
     }
     const hit=(id)=>id===COURSE_ID||GIFT.some(g=>g.endsWith('*')?String(id).startsWith(g.slice(0,-1)):g===id);
     const owned=ids.some(hit);
-    owned?open():deny();
+    owned?unitGate(session.user.id):deny();
   }catch(e){oops();}
 })();
 </script>

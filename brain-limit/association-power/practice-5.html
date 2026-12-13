@@ -439,6 +439,16 @@ td .blank{width:100%;min-width:4.5em;}
 .sbx-btn.main{color:#fff;background:linear-gradient(135deg,#16B0A8,#0d8a83);box-shadow:0 12px 28px rgba(22,176,168,.32);}
 .sbx-btn.ghost{background:var(--paper-2);color:var(--indigo);}
 .sbx-test{position:fixed;left:10px;bottom:10px;z-index:99;background:#b3261e;color:#fff;font-size:12px;padding:4px 10px;border-radius:8px;}
+.cf-ov{position:fixed;inset:0;z-index:9995;background:rgba(21,23,49,.55);display:flex;align-items:center;justify-content:center;padding:20px;animation:cfIn .2s ease;}
+.cf-box{width:min(420px,100%);background:var(--paper);border-radius:24px;padding:34px 24px 22px;text-align:center;box-shadow:0 24px 60px rgba(21,23,49,.3);border-top:6px solid var(--orange);}
+.cf-ch{font-size:14px;color:var(--ink-soft);margin:0 0 6px;overflow-wrap:anywhere;}
+.cf-t{font-family:var(--round);font-weight:800;font-size:clamp(28px,7.4vw,36px);line-height:1.3;color:var(--indigo);margin:0 0 24px;}
+.cf-btns{display:flex;flex-direction:column;gap:8px;}
+.cf-go{min-height:56px;font-family:var(--round);font-weight:800;font-size:19px;color:#fff;background:linear-gradient(135deg,#FFB020,#FF8A3D);border:0;border-radius:40px;cursor:pointer;box-shadow:0 12px 28px rgba(255,138,61,.32);}
+.cf-no{min-height:48px;font-family:var(--sans);font-weight:700;font-size:15px;color:var(--ink-soft);background:none;border:0;border-radius:40px;cursor:pointer;}
+.cf-go:focus-visible,.cf-no:focus-visible{outline:3px solid var(--teal);outline-offset:3px;}
+@keyframes cfIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.cf-ov{animation:none}}
 /* ── 社群追蹤按鈕（頁尾）── */
 .sb-social{width:100%;flex-basis:100%;max-width:1180px;margin:0 auto 26px;padding:0 22px 22px;box-sizing:border-box;border-bottom:1px solid rgba(140,140,155,.28);text-align:center;}
 .sb-social.sb-alone{border-bottom:0;border-top:1px solid rgba(140,140,155,.25);margin:34px auto 0;padding:26px 22px 4px;}
@@ -465,7 +475,7 @@ td .blank{width:100%;min-width:4.5em;}
 <article class="prose">
 <h2 class="lbl">情境</h2><p>你在社區的親子共讀社團當幹部。下個月要辦一場「爸媽和孩子一起讀科學繪本」的週六活動，主題是「天氣」，大約 20 組家庭參加。社長要你在週五前交出 3 個活動名稱，要好記、有畫面、讓人想報名。你先用一個熱身把腦袋打開，再正式想名字。</p><h2 class="lbl">你的任務</h2><ol><li>熱身：從「颱風」走到「生日蛋糕」，最多 6 步，每一步都要說得出理由（例如「颱風 → 停電（因果）」）。在每一步後面標上方向。</li><li>正式：以「天氣」為中心，畫一張放射圖。至少 4 條主幹（可以用四個方向，也可以用四框架），每條至少 3 個詞，最後再加 2 個「最遠」的詞。</li><li>從你的放射圖裡挑詞組合，寫出 3 個活動名稱；每個名稱旁邊寫一句「為什麼家長會想報名」。</li></ol><section class="work"><h2 class="lbl">作答區</h2><p>熱身：颱風 →<input class="blank" type="text" data-w="blank" data-k="b-197z33v" aria-label="填空">→<input class="blank" type="text" data-w="blank" data-k="b-197z33v-2" aria-label="填空">→<input class="blank" type="text" data-w="blank" data-k="b-197z33v-3" aria-label="填空">→<input class="blank" type="text" data-w="blank" data-k="b-197z33v-4" aria-label="填空">→<input class="blank" type="text" data-w="blank" data-k="b-197z33v-5" aria-label="填空">→ 生日蛋糕（每步標方向）</p><div class="w-ans" data-w="ans" data-k="a-iq8nsk"><textarea rows="3" style="--rows:3" aria-label="熱身：颱風 →＿＿→＿＿→＿＿→＿＿→＿＿→ 生日蛋糕（每步標方向）" placeholder="在這裡寫下你的答案"></textarea><div class="w-row"><span class="saved" aria-live="polite"></span></div></div><p>放射圖：中心寫「天氣」，直接在下面的框裡畫，或拿一張紙橫放來畫。</p><div class="w-box w-draw" data-w="draw" data-k="d-66hh13" data-h="340"><div class="w-top"><span class="w-title">畫在這裡</span><button type="button" class="mini" data-tool="pen" aria-pressed="true">筆</button><button type="button" class="mini" data-tool="eraser" aria-pressed="false">橡皮擦</button><button type="button" class="mini" data-act="clear">清空</button></div><canvas aria-label="畫圖區，可以用手指或滑鼠畫"></canvas><label class="paper"><input type="checkbox"> 也可以拿紙畫，畫完打勾</label></div><p>最遠的 2 個詞：</p><div class="w-ans" data-w="ans" data-k="a-neynrc"><textarea rows="1" style="--rows:1" aria-label="最遠的 2 個詞：" placeholder="在這裡寫下你的答案"></textarea><div class="w-row"><span class="saved" aria-live="polite"></span></div></div><p>3 個活動名稱＋理由：</p><div class="w-ans" data-w="ans" data-k="a-1xdhofu"><textarea rows="6" style="--rows:6" aria-label="3 個活動名稱＋理由：" placeholder="在這裡寫下你的答案"></textarea><div class="w-row"><span class="saved" aria-live="polite"></span></div></div></section><details class="stuck"><summary>卡住時看這裡</summary><div class="in"><ul><li>熱身走不通時，從兩頭往中間想：颱風那頭想一個、生日蛋糕那頭想一個，看中間能不能碰到。</li><li>取名字時，試著把一個「近的詞」和一個「遠的詞」放在一起，常常就有新鮮感。</li></ul></div></details><hr class="pb"><hr class="pb">
 <div class="gate no-print"><h2>做完了嗎？</h2><p>先自己做完再看講解，效果最好。想先看也可以，不會擋你。</p><button type="button" class="btn" id="explain-btn" aria-expanded="false" aria-controls="explain">我做完了，看講解</button></div>
-<section id="explain" class="explain" hidden><h2 class="explain-h"><span class="tag">講解五</span>聯想鏈六步走，然後幫社團取名字</h2><div class="explain-video"><div class="vid"><iframe src="https://player.vimeo.com/video/1254000451?title=0&amp;byline=0&amp;portrait=0" title="10 倍想像力｜講解五影片" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div><p class="textver-h"><b>文字版講解</b></p><p><strong>這題在練什麼</strong>：從聯想熱身到取名，交出 3 個讓人想報名的名字。</p><h3 class="lbl">一步一步做給你看</h3><ol><li>熱身，從兩頭往中間想。颱風那頭：停電、放颱風假、泡麵。生日蛋糕那頭：蠟燭、唱歌、許願。「停電」和「蠟燭」碰到了。</li><li>走成一條鏈：颱風 → 停電（因果）→ 蠟燭（接近）→ 生日蛋糕（接近）。3 步就到。</li><li>正式題，中心寫「天氣」，四條主幹用四個方向：<ul><li>相似：天氣像心情、像調色盤、像大自然的臉色。</li><li>對比：晴天／雨天、熱／冷、白天／黑夜。</li><li>接近：彩虹、雲、雨傘、氣象主播、溫度計。</li><li>因果：下雨 → 青蛙叫；太陽曬 → 影子變短；颱風 → 放假。</li><li>最遠的兩個：「雲朵棉花糖」「把雨聲裝進罐子」。</li></ul></li><li>收回來：拿一個近的詞配一個遠的詞，組成名字。</li></ol><p><strong>示範答案</strong>（這只是其中一種，給你三條不同路線）</p><ul><li>路線一（相似＋畫面）：「天空在變臉——親子天氣偵探日」。理由：「偵探」兩個字，小朋友一聽就想玩；家長一看就知道是科學主題。</li><li>路線二（遠距組合）：「雲朵棉花糖實驗室」。理由：有吃的、有實驗，孩子會吵著要來。</li><li>路線三（因果＋行動）：「下雨的時候，青蛙在說什麼？」用問句當名字。理由：問句會讓家長想點進來看答案。</li></ul><h3 class="lbl">常見卡點與怎麼解</h3><ol><li><strong>鏈走到一半斷掉</strong>：回到上一步，換一個方向問。從「停電」問「相反」會走到「燈火通明」，問「接近」才會到「蠟燭」。</li><li><strong>放射圖每條只有一兩個詞</strong>：那條主幹就再放一次煙火，從主幹的詞往外想 3 個。</li><li><strong>名字太普通，例如「天氣親子活動」</strong>：那是只用了近的詞。至少放一個你圖上最遠的詞進去。</li></ol><p><strong>再進一步</strong>：換成你自己的真實任務——小店的新品名稱、班上報告的標題、家族旅遊的行程名，用同樣的五步驟做一次：熱身、放射、分堆、挑遠的、收回來。</p><hr class="pb"></section>
+<section id="explain" class="explain" hidden><h2 class="explain-h"><span class="tag">講解五</span>聯想鏈六步走，然後幫社團取名字</h2><div class="explain-video"><div class="vid"><iframe data-sbx-src="https://player.vimeo.com/video/1254000451?title=0&amp;byline=0&amp;portrait=0" title="10 倍想像力｜講解五影片" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div><p class="textver-h"><b>文字版講解</b></p><p><strong>這題在練什麼</strong>：從聯想熱身到取名，交出 3 個讓人想報名的名字。</p><h3 class="lbl">一步一步做給你看</h3><ol><li>熱身，從兩頭往中間想。颱風那頭：停電、放颱風假、泡麵。生日蛋糕那頭：蠟燭、唱歌、許願。「停電」和「蠟燭」碰到了。</li><li>走成一條鏈：颱風 → 停電（因果）→ 蠟燭（接近）→ 生日蛋糕（接近）。3 步就到。</li><li>正式題，中心寫「天氣」，四條主幹用四個方向：<ul><li>相似：天氣像心情、像調色盤、像大自然的臉色。</li><li>對比：晴天／雨天、熱／冷、白天／黑夜。</li><li>接近：彩虹、雲、雨傘、氣象主播、溫度計。</li><li>因果：下雨 → 青蛙叫；太陽曬 → 影子變短；颱風 → 放假。</li><li>最遠的兩個：「雲朵棉花糖」「把雨聲裝進罐子」。</li></ul></li><li>收回來：拿一個近的詞配一個遠的詞，組成名字。</li></ol><p><strong>示範答案</strong>（這只是其中一種，給你三條不同路線）</p><ul><li>路線一（相似＋畫面）：「天空在變臉——親子天氣偵探日」。理由：「偵探」兩個字，小朋友一聽就想玩；家長一看就知道是科學主題。</li><li>路線二（遠距組合）：「雲朵棉花糖實驗室」。理由：有吃的、有實驗，孩子會吵著要來。</li><li>路線三（因果＋行動）：「下雨的時候，青蛙在說什麼？」用問句當名字。理由：問句會讓家長想點進來看答案。</li></ul><h3 class="lbl">常見卡點與怎麼解</h3><ol><li><strong>鏈走到一半斷掉</strong>：回到上一步，換一個方向問。從「停電」問「相反」會走到「燈火通明」，問「接近」才會到「蠟燭」。</li><li><strong>放射圖每條只有一兩個詞</strong>：那條主幹就再放一次煙火，從主幹的詞往外想 3 個。</li><li><strong>名字太普通，例如「天氣親子活動」</strong>：那是只用了近的詞。至少放一個你圖上最遠的詞進去。</li></ol><p><strong>再進一步</strong>：換成你自己的真實任務——小店的新品名稱、班上報告的標題、家族旅遊的行程名，用同樣的五步驟做一次：熱身、放射、分堆、挑遠的、收回來。</p><hr class="pb"></section>
 <div class="donebar"><p>這一篇做完、講解也看過了，就把它記下來。</p><button type="button" class="btn ghost" data-done-btn aria-pressed="false">標記為完成</button></div>
 <div class="clearpage no-print"><button type="button" class="linkbtn" data-clear-page>清除這一頁的作答</button></div>
 <nav class="pager" aria-label="上一篇、下一篇"><a href="/brain-limit/association-power/practice-4.html"><small>上一篇</small><b>實戰四　三個詞，找一個交集</b></a><a class="next" href="/brain-limit/association-power/index.html"><small>全部做完</small><b>回到10 倍想像力主題首頁</b></a></nav>
@@ -759,12 +769,56 @@ const gate=document.getElementById('sbx-gate'),lab=document.getElementById('sbx-
 const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 // 本機測試開關（localStorage sbx_lab_test = anon／nobuy／buy）：hostname 不是 localhost／127.0.0.1 一律無效
 let TEST=null;
-if(LOCAL){try{TEST=localStorage.getItem('sbx_lab_test');}catch(e){}if(!['anon','nobuy','buy'].includes(TEST))TEST=null;}
+if(LOCAL){try{const q=new URLSearchParams(location.search);if(['anon','nobuy','buy'].includes(q.get('sbx_test')))localStorage.setItem('sbx_lab_test',q.get('sbx_test'));if(q.get('sbx_reset')==='1')localStorage.removeItem('sbx_cf:local-test:'+COURSE_ID);TEST=localStorage.getItem('sbx_lab_test');}catch(e){}if(!['anon','nobuy','buy'].includes(TEST))TEST=null;}
 if(TEST){const b=document.createElement('div');b.className='sbx-test';b.textContent='本機測試模式：'+TEST;document.body.appendChild(b);}
 let sb=null;
 const toLogin=()=>location.replace('/login.html?next='+encodeURIComponent(location.href));
-const open=()=>{gate.remove();lab.hidden=false;window.dispatchEvent(new Event('resize'));
+// Vimeo 一律等門禁（和確認窗）過了才設 src，沒按確定不載入影片；fresh＝剛按確定，理論影片自動播
+const open=(fresh)=>{gate.remove();lab.hidden=false;
+  document.querySelectorAll('iframe[data-sbx-src]').forEach(f=>{let u=f.getAttribute('data-sbx-src');if(fresh&&f.closest('.theory-video'))u+='&autoplay=1';f.src=u;f.removeAttribute('data-sbx-src');});
+  window.dispatchEvent(new Event('resize'));
   if(location.hash){const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView();}};
+// 退費規則「上課未超過六分之一」靠這份紀錄算（老闆 11-30／12-14）：理論頁、實戰頁各算一章，第一次打開要按「確定」才載入，按過就算上過。
+// 寫入失敗也照樣讓學員看課，只在主控台留錯誤；本機記一份，同一台瀏覽器不會因為寫入失敗一直被問。本機測試模式只記在瀏覽器、不寫資料庫。
+const UNIT=(()=>{const t=document.body.dataset.topic||'',p=document.body.dataset.page||'';return /^[a-z-]+$/.test(t)&&/^(theory|p[1-5])$/.test(p)?t+'/'+p:'';})();
+const UNIT_TITLE=document.title.replace(/｜(腦力極限-初階課|強腦力)/g,'');
+const leave=()=>{let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(e){}
+  if(same&&history.length>1)history.back();else location.href='/brain-limit/'+document.body.dataset.topic+'/index.html';};
+const ask=()=>new Promise(res=>{
+  const ov=document.createElement('div');ov.className='cf-ov';
+  ov.innerHTML='<div class="cf-box" role="dialog" aria-modal="true" aria-labelledby="cfT"><p class="cf-ch"></p><h2 class="cf-t" id="cfT">衝啊！繼續下一章！</h2><div class="cf-btns"><button type="button" class="cf-go">確定</button><button type="button" class="cf-no">先不要</button></div></div>';
+  ov.querySelector('.cf-ch').textContent=UNIT_TITLE;
+  const done=(ok)=>{document.removeEventListener('keydown',key,true);ov.remove();res(ok);};
+  const key=(e)=>{if(e.key==='Escape'){e.preventDefault();done(false);}else if(e.key==='Tab'){const b=[...ov.querySelectorAll('button')],i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?b.length-1:1))%b.length].focus();}};
+  ov.querySelector('.cf-go').onclick=()=>done(true);
+  ov.querySelector('.cf-no').onclick=()=>done(false);
+  document.addEventListener('keydown',key,true);
+  document.body.appendChild(ov);
+  ov.querySelector('.cf-go').focus({preventScroll:true});
+});
+const unitGate=async(uid)=>{
+  if(!UNIT)return open(false);
+  const store='sb_cf:'+uid+':'+COURSE_ID;let keys=[];
+  try{keys=JSON.parse(localStorage.getItem(store)||'[]');}catch(e){}
+  if(!Array.isArray(keys))keys=[];
+  if(keys.includes(UNIT))return open(false);
+  if(!TEST){
+    try{
+      const {data,error}=await sb.from('lesson_confirms').select('chapter_key').eq('course_id',COURSE_ID).eq('chapter_key',UNIT);
+      if(error)throw error;
+      if(data&&data.length)return open(false);
+    }catch(e){console.error('[lesson_confirms] 讀取已確認章節失敗（不影響看課）',e);}
+  }
+  gate.innerHTML='';
+  if(!(await ask()))return leave();
+  keys.push(UNIT);try{localStorage.setItem(store,JSON.stringify(keys));}catch(e){}
+  if(!TEST){
+    sb.from('lesson_confirms').insert({course_id:COURSE_ID,chapter_key:UNIT,chapter_title:UNIT_TITLE.slice(0,200)})
+      .then(({error})=>{if(error&&error.code!=='23505'&&!/duplicate|unique/i.test(error.message||''))console.error('[lesson_confirms] 寫入失敗（不影響看課）',error);})
+      .catch(e=>console.error('[lesson_confirms] 寫入失敗（不影響看課）',e));
+  }
+  open(true);
+};
 const card=(ic,h,p,btns)=>{gate.innerHTML='<div class="sbx-lock"><div class="ic">'+ic+'</div><h2>'+h+'</h2><p>'+p+'</p><div class="sbx-btns">'+btns+'</div></div>';};
 const deny=()=>card('🔒','這是《腦力極限-初階課》學員內容','開通《腦力極限-初階課》就能看。',
   '<a class="sbx-btn main" href="/course-brain-training-basic.html">看《腦力極限-初階課》介紹 →</a><a class="sbx-btn ghost" href="/member.html">回我的課程</a>');
@@ -776,9 +830,9 @@ document.querySelectorAll('[data-sbx-logout]').forEach(a=>a.addEventListener('cl
   location.href='/login.html';
 }));
 // 網路卡住時不讓學員一直看轉圈：20 秒還沒結果就先顯示「暫時無法確認」，之後結果回來照樣蓋過去
-setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock'))oops();},20000);
+setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock')&&!document.querySelector('.cf-ov'))oops();},20000);
 (async()=>{
-  if(TEST){if(TEST==='anon')return toLogin();return TEST==='buy'?open():deny();}
+  if(TEST){if(TEST==='anon')return toLogin();return TEST==='buy'?unitGate('local-test'):deny();}
   try{
     const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
     sb=createClient('https://gfuqizxzihgydzyqywun.supabase.co','sb_publishable_4OkL-CDoS542x8odCTWbtQ_DzKR7dMv');
@@ -794,7 +848,7 @@ setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock'
     }
     const hit=(id)=>id===COURSE_ID||GIFT.some(g=>g.endsWith('*')?String(id).startsWith(g.slice(0,-1)):g===id);
     const owned=ids.some(hit);
-    owned?open():deny();
+    owned?unitGate(session.user.id):deny();
   }catch(e){oops();}
 })();
 </script>

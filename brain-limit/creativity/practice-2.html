@@ -439,6 +439,16 @@ td .blank{width:100%;min-width:4.5em;}
 .sbx-btn.main{color:#fff;background:linear-gradient(135deg,#16B0A8,#0d8a83);box-shadow:0 12px 28px rgba(22,176,168,.32);}
 .sbx-btn.ghost{background:var(--paper-2);color:var(--indigo);}
 .sbx-test{position:fixed;left:10px;bottom:10px;z-index:99;background:#b3261e;color:#fff;font-size:12px;padding:4px 10px;border-radius:8px;}
+.cf-ov{position:fixed;inset:0;z-index:9995;background:rgba(21,23,49,.55);display:flex;align-items:center;justify-content:center;padding:20px;animation:cfIn .2s ease;}
+.cf-box{width:min(420px,100%);background:var(--paper);border-radius:24px;padding:34px 24px 22px;text-align:center;box-shadow:0 24px 60px rgba(21,23,49,.3);border-top:6px solid var(--orange);}
+.cf-ch{font-size:14px;color:var(--ink-soft);margin:0 0 6px;overflow-wrap:anywhere;}
+.cf-t{font-family:var(--round);font-weight:800;font-size:clamp(28px,7.4vw,36px);line-height:1.3;color:var(--indigo);margin:0 0 24px;}
+.cf-btns{display:flex;flex-direction:column;gap:8px;}
+.cf-go{min-height:56px;font-family:var(--round);font-weight:800;font-size:19px;color:#fff;background:linear-gradient(135deg,#FFB020,#FF8A3D);border:0;border-radius:40px;cursor:pointer;box-shadow:0 12px 28px rgba(255,138,61,.32);}
+.cf-no{min-height:48px;font-family:var(--sans);font-weight:700;font-size:15px;color:var(--ink-soft);background:none;border:0;border-radius:40px;cursor:pointer;}
+.cf-go:focus-visible,.cf-no:focus-visible{outline:3px solid var(--teal);outline-offset:3px;}
+@keyframes cfIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.cf-ov{animation:none}}
 /* ── 社群追蹤按鈕（頁尾）── */
 .sb-social{width:100%;flex-basis:100%;max-width:1180px;margin:0 auto 26px;padding:0 22px 22px;box-sizing:border-box;border-bottom:1px solid rgba(140,140,155,.28);text-align:center;}
 .sb-social.sb-alone{border-bottom:0;border-top:1px solid rgba(140,140,155,.25);margin:34px auto 0;padding:26px 22px 4px;}
@@ -465,7 +475,7 @@ td .blank{width:100%;min-width:4.5em;}
 <article class="prose">
 <h2 class="lbl">情境</h2><p>台灣常下雨，你家門口的傘桶裡有四把傘。每次出門都有人抱怨：傘太大不好收、濕傘滴得滿地、晚上走路車子看不到人、孩子的傘常常跟同學拿錯。你想用奔馳法，把「一把普通的雨傘」改造出新點子。</p><h2 class="lbl">你的任務</h2><ol><li>用奔馳法七個字母，每個字母至少寫一個雨傘的改造點子。</li><li>從七個裡面，圈出一個你覺得「又新又有用」的。</li><li>用兩三句話說明：這個點子是給誰用的？解決了上面哪一個抱怨？</li></ol><section class="work"><h2 class="lbl">作答區</h2><div class="tbl wide" tabindex="0" role="region" aria-label="表格"><table><thead><tr><th scope="col">字母</th><th scope="col">問自己的問題</th><th scope="col">你的雨傘點子</th></tr></thead><tbody><tr><td>S 替代</td><td>可以換掉哪個材料、零件或做法？</td><td><input class="blank" type="text" data-w="blank" data-k="b-1qyfvbn" aria-label="填空"></td></tr><tr><td>C 結合</td><td>可以跟什麼東西合在一起？</td><td><input class="blank" type="text" data-w="blank" data-k="b-c10502" aria-label="填空"></td></tr><tr><td>A 調整</td><td>可以借用別的東西的做法嗎？</td><td><input class="blank" type="text" data-w="blank" data-k="b-mtqtw1" aria-label="填空"></td></tr><tr><td>M 修改</td><td>放大、縮小、改形狀、改顏色會怎樣？</td><td><input class="blank" type="text" data-w="blank" data-k="b-16xf5jk" aria-label="填空"></td></tr><tr><td>P 移作他用</td><td>不下雨的時候，它還能做什麼？</td><td><input class="blank" type="text" data-w="blank" data-k="b-1hq5nx3" aria-label="填空"></td></tr><tr><td>E 消除</td><td>拿掉哪一個部分會更好？</td><td><input class="blank" type="text" data-w="blank" data-k="b-2spxli" aria-label="填空"></td></tr><tr><td>R 反轉</td><td>順序倒過來、裡外反過來、上下反過來會怎樣？</td><td><input class="blank" type="text" data-w="blank" data-k="b-dlgmhh" aria-label="填空"></td></tr></tbody></table></div><p>我圈的點子，以及它給誰用、解決什麼：</p><div class="w-ans" data-w="ans" data-k="a-1vnjk6f"><textarea rows="4" style="--rows:4" aria-label="我圈的點子，以及它給誰用、解決什麼：" placeholder="在這裡寫下你的答案"></textarea><div class="w-row"><span class="saved" aria-live="polite"></span></div></div></section><details class="stuck"><summary>卡住時看這裡</summary><div class="in"><ul><li>先把雨傘拆成零件：傘布、傘骨、傘柄、傘尖、扣帶、傘套。一個字母配一個零件去問。</li><li>回頭看情境裡的四個抱怨，每個抱怨都可以拿來當問題。</li></ul></div></details>
 <div class="gate no-print"><h2>做完了嗎？</h2><p>先自己做完再看講解，效果最好。想先看也可以，不會擋你。</p><button type="button" class="btn" id="explain-btn" aria-expanded="false" aria-controls="explain">我做完了，看講解</button></div>
-<section id="explain" class="explain" hidden><h2 class="explain-h"><span class="tag">講解二</span>用奔馳法改造一把雨傘</h2><div class="explain-video"><div class="vid"><iframe src="https://player.vimeo.com/video/1253999817?title=0&amp;byline=0&amp;portrait=0" title="創意爆發力｜講解二影片" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div><p class="textver-h"><b>文字版講解</b></p><h3 class="lbl">這題在練什麼</h3><p>用奔馳法七個問題，把普通雨傘逼出新點子。</p><h3 class="lbl">一步一步做給你看</h3><p>第一步，先把雨傘拆成零件：傘布、傘骨、傘柄、傘尖、扣帶、傘套。</p><p>第二步，七個字母一個一個問，每問一個字母，就挑一個零件或一個抱怨來配。</p><p>第三步，七格都寫完以後，再一個一個看：哪一個解決了情境裡的抱怨？哪一個你從來沒看過？</p><h3 class="lbl">示範答案</h3><p>這只是其中一種，沒有標準答案。</p><div class="tbl wide" tabindex="0" role="region" aria-label="表格"><table><thead><tr><th scope="col">字母</th><th scope="col">示範點子</th><th scope="col">解決什麼</th></tr></thead><tbody><tr><td>S 替代</td><td>傘柄換成可以寫名字的白板材質</td><td>孩子的傘不會跟同學拿錯</td></tr><tr><td>C 結合</td><td>傘柄＋小手電筒，按一下會亮</td><td>晚上走路車子看得到你</td></tr><tr><td>A 調整</td><td>借捲尺「一按就收回」的做法，傘套用拉的、放手自動捲回傘柄裡</td><td>傘套不會弄丟</td></tr><tr><td>M 修改</td><td>縮小：折起來只有鉛筆盒那麼長的迷你傘</td><td>書包放得下</td></tr><tr><td>P 移作他用</td><td>晴天把傘倒過來撐開，當成接落葉、曬東西的大碗</td><td>讓傘不下雨也有用</td></tr><tr><td>E 消除</td><td>拿掉尖尖的傘尖，改成圓頭</td><td>擠公車不會戳到人</td></tr><tr><td>R 反轉</td><td>反著收：濕的那一面收在裡面</td><td>濕傘不會滴得滿地</td></tr></tbody></table></div><p>三條不同的路線：</p><ul><li><strong>安全路線：</strong> 圈 C（會亮的傘）＋E（圓頭）。給每天傍晚走路回家的你家孩子，解決「晚上車子看不到」。</li><li><strong>整潔路線：</strong> 圈 R（反著收）。給一家四口的門口，解決「濕傘滴得滿地」。</li><li><strong>不弄丟路線：</strong> 圈 S（可寫名字的傘柄）＋A（自動捲回的傘套）。解決「拿錯傘、傘套不見」。</li></ul><p>你會發現，有些示範點子市面上已經有人做了。這沒關係，代表這個方向是有用的；練習的重點是你自己想得出來。</p><h3 class="lbl">常見卡點與怎麼解</h3><ol><li><strong>「A 調整」跟「M 修改」分不清。</strong> 簡單記：A 是「借別人的做法來用」，M 是「把自己放大、縮小、改形狀」。分不清也沒關係，點子寫出來比放在哪一格重要。</li><li><strong>P 和 R 想不出來。</strong> 這兩個最不直覺。P 就問「不下雨的時候它在幹嘛」，R 就問「把它倒過來、反過來、順序顛倒會怎樣」。</li><li><strong>點子都很好笑、但沒用。</strong> 先留著，最後用「有沒有解決哪一個抱怨」篩一次，留下又新又有用的。</li></ol><h3 class="lbl">再進一步</h3><p>找你家每天都有人抱怨的一樣東西（鬧鐘、餐桌、書包），用同一張奔馳法表格跑一次，挑一個點子這週真的試。</p></section>
+<section id="explain" class="explain" hidden><h2 class="explain-h"><span class="tag">講解二</span>用奔馳法改造一把雨傘</h2><div class="explain-video"><div class="vid"><iframe data-sbx-src="https://player.vimeo.com/video/1253999817?title=0&amp;byline=0&amp;portrait=0" title="創意爆發力｜講解二影片" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div><p class="textver-h"><b>文字版講解</b></p><h3 class="lbl">這題在練什麼</h3><p>用奔馳法七個問題，把普通雨傘逼出新點子。</p><h3 class="lbl">一步一步做給你看</h3><p>第一步，先把雨傘拆成零件：傘布、傘骨、傘柄、傘尖、扣帶、傘套。</p><p>第二步，七個字母一個一個問，每問一個字母，就挑一個零件或一個抱怨來配。</p><p>第三步，七格都寫完以後，再一個一個看：哪一個解決了情境裡的抱怨？哪一個你從來沒看過？</p><h3 class="lbl">示範答案</h3><p>這只是其中一種，沒有標準答案。</p><div class="tbl wide" tabindex="0" role="region" aria-label="表格"><table><thead><tr><th scope="col">字母</th><th scope="col">示範點子</th><th scope="col">解決什麼</th></tr></thead><tbody><tr><td>S 替代</td><td>傘柄換成可以寫名字的白板材質</td><td>孩子的傘不會跟同學拿錯</td></tr><tr><td>C 結合</td><td>傘柄＋小手電筒，按一下會亮</td><td>晚上走路車子看得到你</td></tr><tr><td>A 調整</td><td>借捲尺「一按就收回」的做法，傘套用拉的、放手自動捲回傘柄裡</td><td>傘套不會弄丟</td></tr><tr><td>M 修改</td><td>縮小：折起來只有鉛筆盒那麼長的迷你傘</td><td>書包放得下</td></tr><tr><td>P 移作他用</td><td>晴天把傘倒過來撐開，當成接落葉、曬東西的大碗</td><td>讓傘不下雨也有用</td></tr><tr><td>E 消除</td><td>拿掉尖尖的傘尖，改成圓頭</td><td>擠公車不會戳到人</td></tr><tr><td>R 反轉</td><td>反著收：濕的那一面收在裡面</td><td>濕傘不會滴得滿地</td></tr></tbody></table></div><p>三條不同的路線：</p><ul><li><strong>安全路線：</strong> 圈 C（會亮的傘）＋E（圓頭）。給每天傍晚走路回家的你家孩子，解決「晚上車子看不到」。</li><li><strong>整潔路線：</strong> 圈 R（反著收）。給一家四口的門口，解決「濕傘滴得滿地」。</li><li><strong>不弄丟路線：</strong> 圈 S（可寫名字的傘柄）＋A（自動捲回的傘套）。解決「拿錯傘、傘套不見」。</li></ul><p>你會發現，有些示範點子市面上已經有人做了。這沒關係，代表這個方向是有用的；練習的重點是你自己想得出來。</p><h3 class="lbl">常見卡點與怎麼解</h3><ol><li><strong>「A 調整」跟「M 修改」分不清。</strong> 簡單記：A 是「借別人的做法來用」，M 是「把自己放大、縮小、改形狀」。分不清也沒關係，點子寫出來比放在哪一格重要。</li><li><strong>P 和 R 想不出來。</strong> 這兩個最不直覺。P 就問「不下雨的時候它在幹嘛」，R 就問「把它倒過來、反過來、順序顛倒會怎樣」。</li><li><strong>點子都很好笑、但沒用。</strong> 先留著，最後用「有沒有解決哪一個抱怨」篩一次，留下又新又有用的。</li></ol><h3 class="lbl">再進一步</h3><p>找你家每天都有人抱怨的一樣東西（鬧鐘、餐桌、書包），用同一張奔馳法表格跑一次，挑一個點子這週真的試。</p></section>
 <div class="donebar"><p>這一篇做完、講解也看過了，就把它記下來。</p><button type="button" class="btn ghost" data-done-btn aria-pressed="false">標記為完成</button></div>
 <div class="clearpage no-print"><button type="button" class="linkbtn" data-clear-page>清除這一頁的作答</button></div>
 <nav class="pager" aria-label="上一篇、下一篇"><a href="/brain-limit/creativity/practice-1.html"><small>上一篇</small><b>實戰一　一個寶特瓶的 20 種用途</b></a><a class="next" href="/brain-limit/creativity/practice-3.html"><small>下一篇</small><b>實戰三　強迫聯結：兩個不相干的東西湊成一個新點子</b></a></nav>
@@ -759,12 +769,56 @@ const gate=document.getElementById('sbx-gate'),lab=document.getElementById('sbx-
 const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 // 本機測試開關（localStorage sbx_lab_test = anon／nobuy／buy）：hostname 不是 localhost／127.0.0.1 一律無效
 let TEST=null;
-if(LOCAL){try{TEST=localStorage.getItem('sbx_lab_test');}catch(e){}if(!['anon','nobuy','buy'].includes(TEST))TEST=null;}
+if(LOCAL){try{const q=new URLSearchParams(location.search);if(['anon','nobuy','buy'].includes(q.get('sbx_test')))localStorage.setItem('sbx_lab_test',q.get('sbx_test'));if(q.get('sbx_reset')==='1')localStorage.removeItem('sbx_cf:local-test:'+COURSE_ID);TEST=localStorage.getItem('sbx_lab_test');}catch(e){}if(!['anon','nobuy','buy'].includes(TEST))TEST=null;}
 if(TEST){const b=document.createElement('div');b.className='sbx-test';b.textContent='本機測試模式：'+TEST;document.body.appendChild(b);}
 let sb=null;
 const toLogin=()=>location.replace('/login.html?next='+encodeURIComponent(location.href));
-const open=()=>{gate.remove();lab.hidden=false;window.dispatchEvent(new Event('resize'));
+// Vimeo 一律等門禁（和確認窗）過了才設 src，沒按確定不載入影片；fresh＝剛按確定，理論影片自動播
+const open=(fresh)=>{gate.remove();lab.hidden=false;
+  document.querySelectorAll('iframe[data-sbx-src]').forEach(f=>{let u=f.getAttribute('data-sbx-src');if(fresh&&f.closest('.theory-video'))u+='&autoplay=1';f.src=u;f.removeAttribute('data-sbx-src');});
+  window.dispatchEvent(new Event('resize'));
   if(location.hash){const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView();}};
+// 退費規則「上課未超過六分之一」靠這份紀錄算（老闆 11-30／12-14）：理論頁、實戰頁各算一章，第一次打開要按「確定」才載入，按過就算上過。
+// 寫入失敗也照樣讓學員看課，只在主控台留錯誤；本機記一份，同一台瀏覽器不會因為寫入失敗一直被問。本機測試模式只記在瀏覽器、不寫資料庫。
+const UNIT=(()=>{const t=document.body.dataset.topic||'',p=document.body.dataset.page||'';return /^[a-z-]+$/.test(t)&&/^(theory|p[1-5])$/.test(p)?t+'/'+p:'';})();
+const UNIT_TITLE=document.title.replace(/｜(腦力極限-初階課|強腦力)/g,'');
+const leave=()=>{let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(e){}
+  if(same&&history.length>1)history.back();else location.href='/brain-limit/'+document.body.dataset.topic+'/index.html';};
+const ask=()=>new Promise(res=>{
+  const ov=document.createElement('div');ov.className='cf-ov';
+  ov.innerHTML='<div class="cf-box" role="dialog" aria-modal="true" aria-labelledby="cfT"><p class="cf-ch"></p><h2 class="cf-t" id="cfT">衝啊！繼續下一章！</h2><div class="cf-btns"><button type="button" class="cf-go">確定</button><button type="button" class="cf-no">先不要</button></div></div>';
+  ov.querySelector('.cf-ch').textContent=UNIT_TITLE;
+  const done=(ok)=>{document.removeEventListener('keydown',key,true);ov.remove();res(ok);};
+  const key=(e)=>{if(e.key==='Escape'){e.preventDefault();done(false);}else if(e.key==='Tab'){const b=[...ov.querySelectorAll('button')],i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?b.length-1:1))%b.length].focus();}};
+  ov.querySelector('.cf-go').onclick=()=>done(true);
+  ov.querySelector('.cf-no').onclick=()=>done(false);
+  document.addEventListener('keydown',key,true);
+  document.body.appendChild(ov);
+  ov.querySelector('.cf-go').focus({preventScroll:true});
+});
+const unitGate=async(uid)=>{
+  if(!UNIT)return open(false);
+  const store='sb_cf:'+uid+':'+COURSE_ID;let keys=[];
+  try{keys=JSON.parse(localStorage.getItem(store)||'[]');}catch(e){}
+  if(!Array.isArray(keys))keys=[];
+  if(keys.includes(UNIT))return open(false);
+  if(!TEST){
+    try{
+      const {data,error}=await sb.from('lesson_confirms').select('chapter_key').eq('course_id',COURSE_ID).eq('chapter_key',UNIT);
+      if(error)throw error;
+      if(data&&data.length)return open(false);
+    }catch(e){console.error('[lesson_confirms] 讀取已確認章節失敗（不影響看課）',e);}
+  }
+  gate.innerHTML='';
+  if(!(await ask()))return leave();
+  keys.push(UNIT);try{localStorage.setItem(store,JSON.stringify(keys));}catch(e){}
+  if(!TEST){
+    sb.from('lesson_confirms').insert({course_id:COURSE_ID,chapter_key:UNIT,chapter_title:UNIT_TITLE.slice(0,200)})
+      .then(({error})=>{if(error&&error.code!=='23505'&&!/duplicate|unique/i.test(error.message||''))console.error('[lesson_confirms] 寫入失敗（不影響看課）',error);})
+      .catch(e=>console.error('[lesson_confirms] 寫入失敗（不影響看課）',e));
+  }
+  open(true);
+};
 const card=(ic,h,p,btns)=>{gate.innerHTML='<div class="sbx-lock"><div class="ic">'+ic+'</div><h2>'+h+'</h2><p>'+p+'</p><div class="sbx-btns">'+btns+'</div></div>';};
 const deny=()=>card('🔒','這是《腦力極限-初階課》學員內容','開通《腦力極限-初階課》就能看。',
   '<a class="sbx-btn main" href="/course-brain-training-basic.html">看《腦力極限-初階課》介紹 →</a><a class="sbx-btn ghost" href="/member.html">回我的課程</a>');
@@ -776,9 +830,9 @@ document.querySelectorAll('[data-sbx-logout]').forEach(a=>a.addEventListener('cl
   location.href='/login.html';
 }));
 // 網路卡住時不讓學員一直看轉圈：20 秒還沒結果就先顯示「暫時無法確認」，之後結果回來照樣蓋過去
-setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock'))oops();},20000);
+setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock')&&!document.querySelector('.cf-ov'))oops();},20000);
 (async()=>{
-  if(TEST){if(TEST==='anon')return toLogin();return TEST==='buy'?open():deny();}
+  if(TEST){if(TEST==='anon')return toLogin();return TEST==='buy'?unitGate('local-test'):deny();}
   try{
     const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
     sb=createClient('https://gfuqizxzihgydzyqywun.supabase.co','sb_publishable_4OkL-CDoS542x8odCTWbtQ_DzKR7dMv');
@@ -794,7 +848,7 @@ setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock'
     }
     const hit=(id)=>id===COURSE_ID||GIFT.some(g=>g.endsWith('*')?String(id).startsWith(g.slice(0,-1)):g===id);
     const owned=ids.some(hit);
-    owned?open():deny();
+    owned?unitGate(session.user.id):deny();
   }catch(e){oops();}
 })();
 </script>

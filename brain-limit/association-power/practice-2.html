@@ -439,6 +439,16 @@ td .blank{width:100%;min-width:4.5em;}
 .sbx-btn.main{color:#fff;background:linear-gradient(135deg,#16B0A8,#0d8a83);box-shadow:0 12px 28px rgba(22,176,168,.32);}
 .sbx-btn.ghost{background:var(--paper-2);color:var(--indigo);}
 .sbx-test{position:fixed;left:10px;bottom:10px;z-index:99;background:#b3261e;color:#fff;font-size:12px;padding:4px 10px;border-radius:8px;}
+.cf-ov{position:fixed;inset:0;z-index:9995;background:rgba(21,23,49,.55);display:flex;align-items:center;justify-content:center;padding:20px;animation:cfIn .2s ease;}
+.cf-box{width:min(420px,100%);background:var(--paper);border-radius:24px;padding:34px 24px 22px;text-align:center;box-shadow:0 24px 60px rgba(21,23,49,.3);border-top:6px solid var(--orange);}
+.cf-ch{font-size:14px;color:var(--ink-soft);margin:0 0 6px;overflow-wrap:anywhere;}
+.cf-t{font-family:var(--round);font-weight:800;font-size:clamp(28px,7.4vw,36px);line-height:1.3;color:var(--indigo);margin:0 0 24px;}
+.cf-btns{display:flex;flex-direction:column;gap:8px;}
+.cf-go{min-height:56px;font-family:var(--round);font-weight:800;font-size:19px;color:#fff;background:linear-gradient(135deg,#FFB020,#FF8A3D);border:0;border-radius:40px;cursor:pointer;box-shadow:0 12px 28px rgba(255,138,61,.32);}
+.cf-no{min-height:48px;font-family:var(--sans);font-weight:700;font-size:15px;color:var(--ink-soft);background:none;border:0;border-radius:40px;cursor:pointer;}
+.cf-go:focus-visible,.cf-no:focus-visible{outline:3px solid var(--teal);outline-offset:3px;}
+@keyframes cfIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.cf-ov{animation:none}}
 /* ── 社群追蹤按鈕（頁尾）── */
 .sb-social{width:100%;flex-basis:100%;max-width:1180px;margin:0 auto 26px;padding:0 22px 22px;box-sizing:border-box;border-bottom:1px solid rgba(140,140,155,.28);text-align:center;}
 .sb-social.sb-alone{border-bottom:0;border-top:1px solid rgba(140,140,155,.25);margin:34px auto 0;padding:26px 22px 4px;}
@@ -465,7 +475,7 @@ td .blank{width:100%;min-width:4.5em;}
 <article class="prose">
 <h2 class="lbl">情境</h2><p>你在公司負責新人訓練，主管要你用一個「大家每天都看得到的東西」來說明「公司的共用資料夾要怎麼放」。同事丟給你一個怪題目：「你用冰箱講講看，冰箱跟圖書館有什麼共同點？」你心想：這兩個東西有什麼關係？</p><h2 class="lbl">你的任務</h2><ol><li>寫出「冰箱」和「圖書館」的共同點，目標 10 個。外表、裡面有什麼、怎麼用、會發生什麼事，都可以。</li><li>在你寫的共同點裡，圈出「是一種關係或規則」的（例如「要分類放才找得到」），和「只是長得像」的（例如「都有門」）分開。</li><li>挑一個「關係」型的共同點，寫成一句話，說明共用資料夾要怎麼放。</li></ol><section class="work"><h2 class="lbl">作答區</h2><div class="w-box w-timer" data-w="timer" data-k="m-1ha2mkx" data-sec="300"><div class="w-top"><span class="w-title">計時 5 分鐘</span><span class="clock" role="timer"></span><button type="button" class="mini" data-act="go">開始</button><button type="button" class="mini" data-act="reset">重設</button></div><div class="tbar"><i></i></div><div class="over" role="alert" hidden>時間到！</div></div><div class="w-ans" data-w="ans" data-k="a-wol5nt"><textarea rows="10" style="--rows:10" aria-label="作答區" placeholder="在這裡寫下你的答案"></textarea><div class="w-row"><span class="saved" aria-live="polite"></span></div></div><p>關係型的共同點：</p><div class="w-ans" data-w="ans" data-k="a-12qszob"><textarea rows="3" style="--rows:3" aria-label="關係型的共同點：" placeholder="在這裡寫下你的答案"></textarea><div class="w-row"><span class="saved" aria-live="polite"></span></div></div><p>我寫給新人的一句話：</p><div class="w-ans" data-w="ans" data-k="a-ca824u"><textarea rows="2" style="--rows:2" aria-label="我寫給新人的一句話：" placeholder="在這裡寫下你的答案"></textarea><div class="w-row"><span class="saved" aria-live="polite"></span></div></div></section><details class="stuck"><summary>卡住時看這裡</summary><div class="in"><ul><li>從四框架轉：兩個都「像」什麼？「裡面」都有什麼？東西放進去「然後呢」？</li><li>想一想「放太久」會發生什麼事，兩邊都有答案。</li></ul></div></details><hr class="pb">
 <div class="gate no-print"><h2>做完了嗎？</h2><p>先自己做完再看講解，效果最好。想先看也可以，不會擋你。</p><button type="button" class="btn" id="explain-btn" aria-expanded="false" aria-controls="explain">我做完了，看講解</button></div>
-<section id="explain" class="explain" hidden><h2 class="explain-h"><span class="tag">講解二</span>冰箱和圖書館，有 10 個共同點？</h2><div class="explain-video"><div class="vid"><iframe src="https://player.vimeo.com/video/1254000266?title=0&amp;byline=0&amp;portrait=0" title="10 倍想像力｜講解二影片" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div><p class="textver-h"><b>文字版講解</b></p><p><strong>這題在練什麼</strong>：冰箱和圖書館，找出它們「關係像」的地方。</p><h3 class="lbl">一步一步做給你看</h3><ol><li>先用「外型」：都有門、都有一層一層的架子、打開都有燈。</li><li>再用「內涵」：裡面都裝很多東西、都要分類放、都有人負責整理。</li><li>再用「因果」：東西放太久會出問題（食物過期、書逾期）；亂放就找不到；拿了不放回去，下一個人會找不到。</li><li>最後「跳脫」：都會讓人站在門口發呆想「我要拿什麼」；都有安靜的嗡嗡聲（冰箱的馬達、圖書館的冷氣）。</li></ol><p><strong>示範答案</strong>（這只是其中一種）</p><ol><li>都有門　2. 都有層架　3. 打開有燈　4. 東西要分類放　5. 放太久會出問題　6. 亂放就找不到　7. 拿了要放回去　8. 有人負責定期清理　9. 新東西要放在看得到的地方　10. 大家站在門口找東西</li></ol><p>關係型：4、5、6、7、8、9；長得像型：1、2、3。</p><p>給新人的一句話，三種路線：</p><ul><li>路線一（分類）：「共用資料夾就像冰箱，生鮮、飲料、冷凍分開放，你才不會在裡面翻十分鐘。」</li><li>路線二（過期）：「檔案跟冰箱裡的東西一樣會過期，舊版本每個月清一次。」</li><li>路線三（放回去）：「跟圖書館一樣，拿出來改完要放回原本的位置，下一個人才找得到。」</li></ul><h3 class="lbl">常見卡點與怎麼解</h3><ol><li><strong>只想到 3、4 個外表的共同點</strong>：外表的很快就用完，要轉去問「怎麼用」「會發生什麼事」。</li><li><strong>覺得某個共同點很牽強</strong>：先寫下來，最後再挑。牽強的那個，有時候正是最好記的比喻。</li><li><strong>一句話寫得太長</strong>：只搬一組關係就好，不要一次搬五組。</li></ol><p><strong>再進一步</strong>：換一組怪搭配，例如「手機」和「水族箱」，用同樣的方法找 10 個，再挑一個關係型的拿來說明一件事。</p><hr class="pb"></section>
+<section id="explain" class="explain" hidden><h2 class="explain-h"><span class="tag">講解二</span>冰箱和圖書館，有 10 個共同點？</h2><div class="explain-video"><div class="vid"><iframe data-sbx-src="https://player.vimeo.com/video/1254000266?title=0&amp;byline=0&amp;portrait=0" title="10 倍想像力｜講解二影片" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div><p class="textver-h"><b>文字版講解</b></p><p><strong>這題在練什麼</strong>：冰箱和圖書館，找出它們「關係像」的地方。</p><h3 class="lbl">一步一步做給你看</h3><ol><li>先用「外型」：都有門、都有一層一層的架子、打開都有燈。</li><li>再用「內涵」：裡面都裝很多東西、都要分類放、都有人負責整理。</li><li>再用「因果」：東西放太久會出問題（食物過期、書逾期）；亂放就找不到；拿了不放回去，下一個人會找不到。</li><li>最後「跳脫」：都會讓人站在門口發呆想「我要拿什麼」；都有安靜的嗡嗡聲（冰箱的馬達、圖書館的冷氣）。</li></ol><p><strong>示範答案</strong>（這只是其中一種）</p><ol><li>都有門　2. 都有層架　3. 打開有燈　4. 東西要分類放　5. 放太久會出問題　6. 亂放就找不到　7. 拿了要放回去　8. 有人負責定期清理　9. 新東西要放在看得到的地方　10. 大家站在門口找東西</li></ol><p>關係型：4、5、6、7、8、9；長得像型：1、2、3。</p><p>給新人的一句話，三種路線：</p><ul><li>路線一（分類）：「共用資料夾就像冰箱，生鮮、飲料、冷凍分開放，你才不會在裡面翻十分鐘。」</li><li>路線二（過期）：「檔案跟冰箱裡的東西一樣會過期，舊版本每個月清一次。」</li><li>路線三（放回去）：「跟圖書館一樣，拿出來改完要放回原本的位置，下一個人才找得到。」</li></ul><h3 class="lbl">常見卡點與怎麼解</h3><ol><li><strong>只想到 3、4 個外表的共同點</strong>：外表的很快就用完，要轉去問「怎麼用」「會發生什麼事」。</li><li><strong>覺得某個共同點很牽強</strong>：先寫下來，最後再挑。牽強的那個，有時候正是最好記的比喻。</li><li><strong>一句話寫得太長</strong>：只搬一組關係就好，不要一次搬五組。</li></ol><p><strong>再進一步</strong>：換一組怪搭配，例如「手機」和「水族箱」，用同樣的方法找 10 個，再挑一個關係型的拿來說明一件事。</p><hr class="pb"></section>
 <div class="donebar"><p>這一篇做完、講解也看過了，就把它記下來。</p><button type="button" class="btn ghost" data-done-btn aria-pressed="false">標記為完成</button></div>
 <div class="clearpage no-print"><button type="button" class="linkbtn" data-clear-page>清除這一頁的作答</button></div>
 <nav class="pager" aria-label="上一篇、下一篇"><a href="/brain-limit/association-power/practice-1.html"><small>上一篇</small><b>實戰一　一分鐘自由聯想：你偏哪一邊？</b></a><a class="next" href="/brain-limit/association-power/practice-3.html"><small>下一篇</small><b>實戰三　類比題：關係對了才算數</b></a></nav>
@@ -759,12 +769,56 @@ const gate=document.getElementById('sbx-gate'),lab=document.getElementById('sbx-
 const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 // 本機測試開關（localStorage sbx_lab_test = anon／nobuy／buy）：hostname 不是 localhost／127.0.0.1 一律無效
 let TEST=null;
-if(LOCAL){try{TEST=localStorage.getItem('sbx_lab_test');}catch(e){}if(!['anon','nobuy','buy'].includes(TEST))TEST=null;}
+if(LOCAL){try{const q=new URLSearchParams(location.search);if(['anon','nobuy','buy'].includes(q.get('sbx_test')))localStorage.setItem('sbx_lab_test',q.get('sbx_test'));if(q.get('sbx_reset')==='1')localStorage.removeItem('sbx_cf:local-test:'+COURSE_ID);TEST=localStorage.getItem('sbx_lab_test');}catch(e){}if(!['anon','nobuy','buy'].includes(TEST))TEST=null;}
 if(TEST){const b=document.createElement('div');b.className='sbx-test';b.textContent='本機測試模式：'+TEST;document.body.appendChild(b);}
 let sb=null;
 const toLogin=()=>location.replace('/login.html?next='+encodeURIComponent(location.href));
-const open=()=>{gate.remove();lab.hidden=false;window.dispatchEvent(new Event('resize'));
+// Vimeo 一律等門禁（和確認窗）過了才設 src，沒按確定不載入影片；fresh＝剛按確定，理論影片自動播
+const open=(fresh)=>{gate.remove();lab.hidden=false;
+  document.querySelectorAll('iframe[data-sbx-src]').forEach(f=>{let u=f.getAttribute('data-sbx-src');if(fresh&&f.closest('.theory-video'))u+='&autoplay=1';f.src=u;f.removeAttribute('data-sbx-src');});
+  window.dispatchEvent(new Event('resize'));
   if(location.hash){const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView();}};
+// 退費規則「上課未超過六分之一」靠這份紀錄算（老闆 11-30／12-14）：理論頁、實戰頁各算一章，第一次打開要按「確定」才載入，按過就算上過。
+// 寫入失敗也照樣讓學員看課，只在主控台留錯誤；本機記一份，同一台瀏覽器不會因為寫入失敗一直被問。本機測試模式只記在瀏覽器、不寫資料庫。
+const UNIT=(()=>{const t=document.body.dataset.topic||'',p=document.body.dataset.page||'';return /^[a-z-]+$/.test(t)&&/^(theory|p[1-5])$/.test(p)?t+'/'+p:'';})();
+const UNIT_TITLE=document.title.replace(/｜(腦力極限-初階課|強腦力)/g,'');
+const leave=()=>{let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(e){}
+  if(same&&history.length>1)history.back();else location.href='/brain-limit/'+document.body.dataset.topic+'/index.html';};
+const ask=()=>new Promise(res=>{
+  const ov=document.createElement('div');ov.className='cf-ov';
+  ov.innerHTML='<div class="cf-box" role="dialog" aria-modal="true" aria-labelledby="cfT"><p class="cf-ch"></p><h2 class="cf-t" id="cfT">衝啊！繼續下一章！</h2><div class="cf-btns"><button type="button" class="cf-go">確定</button><button type="button" class="cf-no">先不要</button></div></div>';
+  ov.querySelector('.cf-ch').textContent=UNIT_TITLE;
+  const done=(ok)=>{document.removeEventListener('keydown',key,true);ov.remove();res(ok);};
+  const key=(e)=>{if(e.key==='Escape'){e.preventDefault();done(false);}else if(e.key==='Tab'){const b=[...ov.querySelectorAll('button')],i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?b.length-1:1))%b.length].focus();}};
+  ov.querySelector('.cf-go').onclick=()=>done(true);
+  ov.querySelector('.cf-no').onclick=()=>done(false);
+  document.addEventListener('keydown',key,true);
+  document.body.appendChild(ov);
+  ov.querySelector('.cf-go').focus({preventScroll:true});
+});
+const unitGate=async(uid)=>{
+  if(!UNIT)return open(false);
+  const store='sb_cf:'+uid+':'+COURSE_ID;let keys=[];
+  try{keys=JSON.parse(localStorage.getItem(store)||'[]');}catch(e){}
+  if(!Array.isArray(keys))keys=[];
+  if(keys.includes(UNIT))return open(false);
+  if(!TEST){
+    try{
+      const {data,error}=await sb.from('lesson_confirms').select('chapter_key').eq('course_id',COURSE_ID).eq('chapter_key',UNIT);
+      if(error)throw error;
+      if(data&&data.length)return open(false);
+    }catch(e){console.error('[lesson_confirms] 讀取已確認章節失敗（不影響看課）',e);}
+  }
+  gate.innerHTML='';
+  if(!(await ask()))return leave();
+  keys.push(UNIT);try{localStorage.setItem(store,JSON.stringify(keys));}catch(e){}
+  if(!TEST){
+    sb.from('lesson_confirms').insert({course_id:COURSE_ID,chapter_key:UNIT,chapter_title:UNIT_TITLE.slice(0,200)})
+      .then(({error})=>{if(error&&error.code!=='23505'&&!/duplicate|unique/i.test(error.message||''))console.error('[lesson_confirms] 寫入失敗（不影響看課）',error);})
+      .catch(e=>console.error('[lesson_confirms] 寫入失敗（不影響看課）',e));
+  }
+  open(true);
+};
 const card=(ic,h,p,btns)=>{gate.innerHTML='<div class="sbx-lock"><div class="ic">'+ic+'</div><h2>'+h+'</h2><p>'+p+'</p><div class="sbx-btns">'+btns+'</div></div>';};
 const deny=()=>card('🔒','這是《腦力極限-初階課》學員內容','開通《腦力極限-初階課》就能看。',
   '<a class="sbx-btn main" href="/course-brain-training-basic.html">看《腦力極限-初階課》介紹 →</a><a class="sbx-btn ghost" href="/member.html">回我的課程</a>');
@@ -776,9 +830,9 @@ document.querySelectorAll('[data-sbx-logout]').forEach(a=>a.addEventListener('cl
   location.href='/login.html';
 }));
 // 網路卡住時不讓學員一直看轉圈：20 秒還沒結果就先顯示「暫時無法確認」，之後結果回來照樣蓋過去
-setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock'))oops();},20000);
+setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock')&&!document.querySelector('.cf-ov'))oops();},20000);
 (async()=>{
-  if(TEST){if(TEST==='anon')return toLogin();return TEST==='buy'?open():deny();}
+  if(TEST){if(TEST==='anon')return toLogin();return TEST==='buy'?unitGate('local-test'):deny();}
   try{
     const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
     sb=createClient('https://gfuqizxzihgydzyqywun.supabase.co','sb_publishable_4OkL-CDoS542x8odCTWbtQ_DzKR7dMv');
@@ -794,7 +848,7 @@ setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock'
     }
     const hit=(id)=>id===COURSE_ID||GIFT.some(g=>g.endsWith('*')?String(id).startsWith(g.slice(0,-1)):g===id);
     const owned=ids.some(hit);
-    owned?open():deny();
+    owned?unitGate(session.user.id):deny();
   }catch(e){oops();}
 })();
 </script>

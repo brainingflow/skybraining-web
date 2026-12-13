@@ -439,6 +439,16 @@ td .blank{width:100%;min-width:4.5em;}
 .sbx-btn.main{color:#fff;background:linear-gradient(135deg,#16B0A8,#0d8a83);box-shadow:0 12px 28px rgba(22,176,168,.32);}
 .sbx-btn.ghost{background:var(--paper-2);color:var(--indigo);}
 .sbx-test{position:fixed;left:10px;bottom:10px;z-index:99;background:#b3261e;color:#fff;font-size:12px;padding:4px 10px;border-radius:8px;}
+.cf-ov{position:fixed;inset:0;z-index:9995;background:rgba(21,23,49,.55);display:flex;align-items:center;justify-content:center;padding:20px;animation:cfIn .2s ease;}
+.cf-box{width:min(420px,100%);background:var(--paper);border-radius:24px;padding:34px 24px 22px;text-align:center;box-shadow:0 24px 60px rgba(21,23,49,.3);border-top:6px solid var(--orange);}
+.cf-ch{font-size:14px;color:var(--ink-soft);margin:0 0 6px;overflow-wrap:anywhere;}
+.cf-t{font-family:var(--round);font-weight:800;font-size:clamp(28px,7.4vw,36px);line-height:1.3;color:var(--indigo);margin:0 0 24px;}
+.cf-btns{display:flex;flex-direction:column;gap:8px;}
+.cf-go{min-height:56px;font-family:var(--round);font-weight:800;font-size:19px;color:#fff;background:linear-gradient(135deg,#FFB020,#FF8A3D);border:0;border-radius:40px;cursor:pointer;box-shadow:0 12px 28px rgba(255,138,61,.32);}
+.cf-no{min-height:48px;font-family:var(--sans);font-weight:700;font-size:15px;color:var(--ink-soft);background:none;border:0;border-radius:40px;cursor:pointer;}
+.cf-go:focus-visible,.cf-no:focus-visible{outline:3px solid var(--teal);outline-offset:3px;}
+@keyframes cfIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.cf-ov{animation:none}}
 /* ── 社群追蹤按鈕（頁尾）── */
 .sb-social{width:100%;flex-basis:100%;max-width:1180px;margin:0 auto 26px;padding:0 22px 22px;box-sizing:border-box;border-bottom:1px solid rgba(140,140,155,.28);text-align:center;}
 .sb-social.sb-alone{border-bottom:0;border-top:1px solid rgba(140,140,155,.25);margin:34px auto 0;padding:26px 22px 4px;}
@@ -465,7 +475,7 @@ td .blank{width:100%;min-width:4.5em;}
 <article class="prose">
 <h2 class="lbl">情境</h2><p>你家孩子在寫國語的「類比」題，問你：「為什麼『鳥之於天空』可以對『魚之於水』，不能對『魚之於魚缸』？」你發現自己也講不太清楚。來，先自己做一輪，再陪他做。</p><h2 class="lbl">你的任務</h2><ol><li>先寫出 A 和 B 是什麼關係，再填空。</li><li>選出最好的類比，並說說為什麼。</li><li>自己造兩題類比，給家人或同事猜。</li></ol><section class="work"><h2 class="lbl">作答區</h2><p>第 1 小題（先寫關係，再填空）<br>(1) 醫生之於醫院，就像老師之於<input class="blank" type="text" data-w="blank" data-k="b-197z33v" aria-label="填空">。關係：<input class="blank" type="text" data-w="blank" data-k="b-197z33v-2" aria-label="填空"></p><div class="w-reveal" data-w="reveal"><button type="button" class="mini" aria-expanded="false">對答案</button><div class="rv" hidden><b>參考答案</b>學校（關係：在那裡工作）</div></div><p>(2) 冷之於熱，就像高之於<input class="blank" type="text" data-w="blank" data-k="b-ft9fte" aria-label="填空">。關係：<input class="blank" type="text" data-w="blank" data-k="b-ft9fte-2" aria-label="填空"></p><div class="w-reveal" data-w="reveal"><button type="button" class="mini" aria-expanded="false">對答案</button><div class="rv" hidden><b>參考答案</b>低（關係：相反）</div></div><p>(3) 秒之於分鐘，就像分鐘之於<input class="blank" type="text" data-w="blank" data-k="b-1rl6fze" aria-label="填空">。關係：<input class="blank" type="text" data-w="blank" data-k="b-1rl6fze-2" aria-label="填空"></p><div class="w-reveal" data-w="reveal"><button type="button" class="mini" aria-expanded="false">對答案</button><div class="rv" hidden><b>參考答案</b>小時（關係：60 個小的單位合成 1 個大的單位）</div></div><p>(4) 手套之於手，就像襪子之於<input class="blank" type="text" data-w="blank" data-k="b-1vs9udj" aria-label="填空">。關係：<input class="blank" type="text" data-w="blank" data-k="b-1vs9udj-2" aria-label="填空"></p><div class="w-reveal" data-w="reveal"><button type="button" class="mini" aria-expanded="false">對答案</button><div class="rv" hidden><b>參考答案</b>腳（關係：套在身體那個部位上保護它）</div></div><p>第 2 小題：「心臟之於血液，就像<input class="blank" type="text" data-w="blank" data-k="b-ecq5cv" aria-label="填空">之於水管裡的水。」哪一個最好？</p><div class="w-check" data-w="check" data-k="c-1azbirj" role="group" aria-label="勾選"><label><input type="checkbox"> 水杯</label><label><input type="checkbox"> 抽水馬達</label><label><input type="checkbox"> 水龍頭</label></div><p>為什麼？</p><div class="w-ans" data-w="ans" data-k="a-q63xvv"><textarea rows="2" style="--rows:2" aria-label="為什麼？" placeholder="在這裡寫下你的答案"></textarea><div class="w-row"><span class="saved" aria-live="polite"></span></div></div><div class="w-reveal" data-w="reveal"><button type="button" class="mini" aria-expanded="false">對答案</button><div class="rv" hidden><b>參考答案</b>抽水馬達</div></div><p>第 3 小題：自己造兩題（寫題目、答案、兩者的關係）</p><div class="w-ans" data-w="ans" data-k="a-17zdoj2"><textarea rows="4" style="--rows:4" aria-label="第 3 小題：自己造兩題（寫題目、答案、兩者的關係）" placeholder="在這裡寫下你的答案"></textarea><div class="w-row"><span class="saved" aria-live="polite"></span></div></div></section><details class="stuck"><summary>卡住時看這裡</summary><div class="in"><ul><li>每題先用一句話把 A 和 B 的關係講出來，例如「A 在 B 裡面工作」，再拿這句話去套 C。</li><li>第 2 小題：心臟對血液做了什麼事？三個選項裡，誰對水做了一樣的事？</li></ul></div></details><hr class="pb">
 <div class="gate no-print"><h2>做完了嗎？</h2><p>先自己做完再看講解，效果最好。想先看也可以，不會擋你。</p><button type="button" class="btn" id="explain-btn" aria-expanded="false" aria-controls="explain">我做完了，看講解</button></div>
-<section id="explain" class="explain" hidden><h2 class="explain-h"><span class="tag">講解三</span>類比題：關係對了才算數</h2><div class="explain-video"><div class="vid"><iframe src="https://player.vimeo.com/video/1254000268?title=0&amp;byline=0&amp;portrait=0" title="10 倍想像力｜講解三影片" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div><p class="textver-h"><b>文字版講解</b></p><p><strong>這題在練什麼</strong>：先抓住「關係」，類比題就不用靠猜。</p><h3 class="lbl">一步一步做給你看</h3><ol><li>先把 A 和 B 的關係講成一句話。「醫生之於醫院」：醫生「在」醫院「工作」。</li><li>拿這句話去套 C：老師在哪裡工作？學校。</li><li>回頭檢查：關係有沒有一樣？有，都是「在那裡工作」。</li></ol><p><strong>示範答案</strong>（這一題的第 1、2 小題有正解）</p><ul><li>(1) 學校：關係是「在那裡工作」。</li><li>(2) 低：關係是「相反」，這就是四個方向裡的「對比」。</li><li>(3) 小時：1 分鐘有 60 秒，1 小時有 60 分鐘，關係是「60 個小單位合成 1 個大單位」。</li><li>(4) 腳：手套套在手上，襪子套在腳上，關係是「套在那個部位上保護它」。</li><li>第 2 小題正解是「抽水馬達」。心臟對血液做的事是「用力把它推出去，讓它在管子裡一直流動」。抽水馬達對水做的是同一件事。水杯只是「裝」水；水龍頭是「放」水出來，沒有推著水一直循環。這就是 Gentner 說的：要搬的是關係，不是外表或「都跟水有關」。</li><li>開頭你家孩子問的那題：鳥「在天空裡自由移動」，魚「在水裡自由移動」，關係一樣；魚缸是「人造的、有邊界的容器」，關係已經變了。</li><li>第 3 小題自己造（這只是其中幾種）：<ul><li>種子之於大樹，就像蛋之於雞（關係：會長成）。</li><li>鑰匙之於門，就像密碼之於手機（關係：打開它的東西）。</li><li>指揮之於樂團，就像導演之於劇組（關係：帶著一群人合作的人）。</li></ul></li></ul><h3 class="lbl">常見卡點與怎麼解</h3><ol><li><strong>直接猜答案，不寫關係</strong>：簡單題猜得到，難題就會猜錯。養成先寫關係的習慣。</li><li><strong>被「同一類」騙走</strong>：看到「心臟、血液」就想到另一個身體器官，那是同類，不是同關係。</li><li><strong>自己造題太簡單或太模糊</strong>：好題目的標準是，別人用你的關係句去套，只會得到一個答案。</li></ol><p><strong>再進一步</strong>：下次跟你家孩子解釋一個新觀念時，先說「這就像……」，再一起檢查：哪一組關係搬得過去？哪一組搬不過去？</p><hr class="pb"></section>
+<section id="explain" class="explain" hidden><h2 class="explain-h"><span class="tag">講解三</span>類比題：關係對了才算數</h2><div class="explain-video"><div class="vid"><iframe data-sbx-src="https://player.vimeo.com/video/1254000268?title=0&amp;byline=0&amp;portrait=0" title="10 倍想像力｜講解三影片" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div><p class="textver-h"><b>文字版講解</b></p><p><strong>這題在練什麼</strong>：先抓住「關係」，類比題就不用靠猜。</p><h3 class="lbl">一步一步做給你看</h3><ol><li>先把 A 和 B 的關係講成一句話。「醫生之於醫院」：醫生「在」醫院「工作」。</li><li>拿這句話去套 C：老師在哪裡工作？學校。</li><li>回頭檢查：關係有沒有一樣？有，都是「在那裡工作」。</li></ol><p><strong>示範答案</strong>（這一題的第 1、2 小題有正解）</p><ul><li>(1) 學校：關係是「在那裡工作」。</li><li>(2) 低：關係是「相反」，這就是四個方向裡的「對比」。</li><li>(3) 小時：1 分鐘有 60 秒，1 小時有 60 分鐘，關係是「60 個小單位合成 1 個大單位」。</li><li>(4) 腳：手套套在手上，襪子套在腳上，關係是「套在那個部位上保護它」。</li><li>第 2 小題正解是「抽水馬達」。心臟對血液做的事是「用力把它推出去，讓它在管子裡一直流動」。抽水馬達對水做的是同一件事。水杯只是「裝」水；水龍頭是「放」水出來，沒有推著水一直循環。這就是 Gentner 說的：要搬的是關係，不是外表或「都跟水有關」。</li><li>開頭你家孩子問的那題：鳥「在天空裡自由移動」，魚「在水裡自由移動」，關係一樣；魚缸是「人造的、有邊界的容器」，關係已經變了。</li><li>第 3 小題自己造（這只是其中幾種）：<ul><li>種子之於大樹，就像蛋之於雞（關係：會長成）。</li><li>鑰匙之於門，就像密碼之於手機（關係：打開它的東西）。</li><li>指揮之於樂團，就像導演之於劇組（關係：帶著一群人合作的人）。</li></ul></li></ul><h3 class="lbl">常見卡點與怎麼解</h3><ol><li><strong>直接猜答案，不寫關係</strong>：簡單題猜得到，難題就會猜錯。養成先寫關係的習慣。</li><li><strong>被「同一類」騙走</strong>：看到「心臟、血液」就想到另一個身體器官，那是同類，不是同關係。</li><li><strong>自己造題太簡單或太模糊</strong>：好題目的標準是，別人用你的關係句去套，只會得到一個答案。</li></ol><p><strong>再進一步</strong>：下次跟你家孩子解釋一個新觀念時，先說「這就像……」，再一起檢查：哪一組關係搬得過去？哪一組搬不過去？</p><hr class="pb"></section>
 <div class="donebar"><p>這一篇做完、講解也看過了，就把它記下來。</p><button type="button" class="btn ghost" data-done-btn aria-pressed="false">標記為完成</button></div>
 <div class="clearpage no-print"><button type="button" class="linkbtn" data-clear-page>清除這一頁的作答</button></div>
 <nav class="pager" aria-label="上一篇、下一篇"><a href="/brain-limit/association-power/practice-2.html"><small>上一篇</small><b>實戰二　冰箱和圖書館，有 10 個共同點？</b></a><a class="next" href="/brain-limit/association-power/practice-4.html"><small>下一篇</small><b>實戰四　三個詞，找一個交集</b></a></nav>
@@ -759,12 +769,56 @@ const gate=document.getElementById('sbx-gate'),lab=document.getElementById('sbx-
 const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 // 本機測試開關（localStorage sbx_lab_test = anon／nobuy／buy）：hostname 不是 localhost／127.0.0.1 一律無效
 let TEST=null;
-if(LOCAL){try{TEST=localStorage.getItem('sbx_lab_test');}catch(e){}if(!['anon','nobuy','buy'].includes(TEST))TEST=null;}
+if(LOCAL){try{const q=new URLSearchParams(location.search);if(['anon','nobuy','buy'].includes(q.get('sbx_test')))localStorage.setItem('sbx_lab_test',q.get('sbx_test'));if(q.get('sbx_reset')==='1')localStorage.removeItem('sbx_cf:local-test:'+COURSE_ID);TEST=localStorage.getItem('sbx_lab_test');}catch(e){}if(!['anon','nobuy','buy'].includes(TEST))TEST=null;}
 if(TEST){const b=document.createElement('div');b.className='sbx-test';b.textContent='本機測試模式：'+TEST;document.body.appendChild(b);}
 let sb=null;
 const toLogin=()=>location.replace('/login.html?next='+encodeURIComponent(location.href));
-const open=()=>{gate.remove();lab.hidden=false;window.dispatchEvent(new Event('resize'));
+// Vimeo 一律等門禁（和確認窗）過了才設 src，沒按確定不載入影片；fresh＝剛按確定，理論影片自動播
+const open=(fresh)=>{gate.remove();lab.hidden=false;
+  document.querySelectorAll('iframe[data-sbx-src]').forEach(f=>{let u=f.getAttribute('data-sbx-src');if(fresh&&f.closest('.theory-video'))u+='&autoplay=1';f.src=u;f.removeAttribute('data-sbx-src');});
+  window.dispatchEvent(new Event('resize'));
   if(location.hash){const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView();}};
+// 退費規則「上課未超過六分之一」靠這份紀錄算（老闆 11-30／12-14）：理論頁、實戰頁各算一章，第一次打開要按「確定」才載入，按過就算上過。
+// 寫入失敗也照樣讓學員看課，只在主控台留錯誤；本機記一份，同一台瀏覽器不會因為寫入失敗一直被問。本機測試模式只記在瀏覽器、不寫資料庫。
+const UNIT=(()=>{const t=document.body.dataset.topic||'',p=document.body.dataset.page||'';return /^[a-z-]+$/.test(t)&&/^(theory|p[1-5])$/.test(p)?t+'/'+p:'';})();
+const UNIT_TITLE=document.title.replace(/｜(腦力極限-初階課|強腦力)/g,'');
+const leave=()=>{let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(e){}
+  if(same&&history.length>1)history.back();else location.href='/brain-limit/'+document.body.dataset.topic+'/index.html';};
+const ask=()=>new Promise(res=>{
+  const ov=document.createElement('div');ov.className='cf-ov';
+  ov.innerHTML='<div class="cf-box" role="dialog" aria-modal="true" aria-labelledby="cfT"><p class="cf-ch"></p><h2 class="cf-t" id="cfT">衝啊！繼續下一章！</h2><div class="cf-btns"><button type="button" class="cf-go">確定</button><button type="button" class="cf-no">先不要</button></div></div>';
+  ov.querySelector('.cf-ch').textContent=UNIT_TITLE;
+  const done=(ok)=>{document.removeEventListener('keydown',key,true);ov.remove();res(ok);};
+  const key=(e)=>{if(e.key==='Escape'){e.preventDefault();done(false);}else if(e.key==='Tab'){const b=[...ov.querySelectorAll('button')],i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?b.length-1:1))%b.length].focus();}};
+  ov.querySelector('.cf-go').onclick=()=>done(true);
+  ov.querySelector('.cf-no').onclick=()=>done(false);
+  document.addEventListener('keydown',key,true);
+  document.body.appendChild(ov);
+  ov.querySelector('.cf-go').focus({preventScroll:true});
+});
+const unitGate=async(uid)=>{
+  if(!UNIT)return open(false);
+  const store='sb_cf:'+uid+':'+COURSE_ID;let keys=[];
+  try{keys=JSON.parse(localStorage.getItem(store)||'[]');}catch(e){}
+  if(!Array.isArray(keys))keys=[];
+  if(keys.includes(UNIT))return open(false);
+  if(!TEST){
+    try{
+      const {data,error}=await sb.from('lesson_confirms').select('chapter_key').eq('course_id',COURSE_ID).eq('chapter_key',UNIT);
+      if(error)throw error;
+      if(data&&data.length)return open(false);
+    }catch(e){console.error('[lesson_confirms] 讀取已確認章節失敗（不影響看課）',e);}
+  }
+  gate.innerHTML='';
+  if(!(await ask()))return leave();
+  keys.push(UNIT);try{localStorage.setItem(store,JSON.stringify(keys));}catch(e){}
+  if(!TEST){
+    sb.from('lesson_confirms').insert({course_id:COURSE_ID,chapter_key:UNIT,chapter_title:UNIT_TITLE.slice(0,200)})
+      .then(({error})=>{if(error&&error.code!=='23505'&&!/duplicate|unique/i.test(error.message||''))console.error('[lesson_confirms] 寫入失敗（不影響看課）',error);})
+      .catch(e=>console.error('[lesson_confirms] 寫入失敗（不影響看課）',e));
+  }
+  open(true);
+};
 const card=(ic,h,p,btns)=>{gate.innerHTML='<div class="sbx-lock"><div class="ic">'+ic+'</div><h2>'+h+'</h2><p>'+p+'</p><div class="sbx-btns">'+btns+'</div></div>';};
 const deny=()=>card('🔒','這是《腦力極限-初階課》學員內容','開通《腦力極限-初階課》就能看。',
   '<a class="sbx-btn main" href="/course-brain-training-basic.html">看《腦力極限-初階課》介紹 →</a><a class="sbx-btn ghost" href="/member.html">回我的課程</a>');
@@ -776,9 +830,9 @@ document.querySelectorAll('[data-sbx-logout]').forEach(a=>a.addEventListener('cl
   location.href='/login.html';
 }));
 // 網路卡住時不讓學員一直看轉圈：20 秒還沒結果就先顯示「暫時無法確認」，之後結果回來照樣蓋過去
-setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock'))oops();},20000);
+setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock')&&!document.querySelector('.cf-ov'))oops();},20000);
 (async()=>{
-  if(TEST){if(TEST==='anon')return toLogin();return TEST==='buy'?open():deny();}
+  if(TEST){if(TEST==='anon')return toLogin();return TEST==='buy'?unitGate('local-test'):deny();}
   try{
     const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
     sb=createClient('https://gfuqizxzihgydzyqywun.supabase.co','sb_publishable_4OkL-CDoS542x8odCTWbtQ_DzKR7dMv');
@@ -794,7 +848,7 @@ setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock'
     }
     const hit=(id)=>id===COURSE_ID||GIFT.some(g=>g.endsWith('*')?String(id).startsWith(g.slice(0,-1)):g===id);
     const owned=ids.some(hit);
-    owned?open():deny();
+    owned?unitGate(session.user.id):deny();
   }catch(e){oops();}
 })();
 </script>

@@ -439,6 +439,16 @@ td .blank{width:100%;min-width:4.5em;}
 .sbx-btn.main{color:#fff;background:linear-gradient(135deg,#16B0A8,#0d8a83);box-shadow:0 12px 28px rgba(22,176,168,.32);}
 .sbx-btn.ghost{background:var(--paper-2);color:var(--indigo);}
 .sbx-test{position:fixed;left:10px;bottom:10px;z-index:99;background:#b3261e;color:#fff;font-size:12px;padding:4px 10px;border-radius:8px;}
+.cf-ov{position:fixed;inset:0;z-index:9995;background:rgba(21,23,49,.55);display:flex;align-items:center;justify-content:center;padding:20px;animation:cfIn .2s ease;}
+.cf-box{width:min(420px,100%);background:var(--paper);border-radius:24px;padding:34px 24px 22px;text-align:center;box-shadow:0 24px 60px rgba(21,23,49,.3);border-top:6px solid var(--orange);}
+.cf-ch{font-size:14px;color:var(--ink-soft);margin:0 0 6px;overflow-wrap:anywhere;}
+.cf-t{font-family:var(--round);font-weight:800;font-size:clamp(28px,7.4vw,36px);line-height:1.3;color:var(--indigo);margin:0 0 24px;}
+.cf-btns{display:flex;flex-direction:column;gap:8px;}
+.cf-go{min-height:56px;font-family:var(--round);font-weight:800;font-size:19px;color:#fff;background:linear-gradient(135deg,#FFB020,#FF8A3D);border:0;border-radius:40px;cursor:pointer;box-shadow:0 12px 28px rgba(255,138,61,.32);}
+.cf-no{min-height:48px;font-family:var(--sans);font-weight:700;font-size:15px;color:var(--ink-soft);background:none;border:0;border-radius:40px;cursor:pointer;}
+.cf-go:focus-visible,.cf-no:focus-visible{outline:3px solid var(--teal);outline-offset:3px;}
+@keyframes cfIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.cf-ov{animation:none}}
 /* ── 社群追蹤按鈕（頁尾）── */
 .sb-social{width:100%;flex-basis:100%;max-width:1180px;margin:0 auto 26px;padding:0 22px 22px;box-sizing:border-box;border-bottom:1px solid rgba(140,140,155,.28);text-align:center;}
 .sb-social.sb-alone{border-bottom:0;border-top:1px solid rgba(140,140,155,.25);margin:34px auto 0;padding:26px 22px 4px;}
@@ -465,7 +475,7 @@ td .blank{width:100%;min-width:4.5em;}
 <article class="prose">
 <h2 class="lbl">情境</h2><p>週六下午，你家孩子喝完一瓶 600 毫升的礦泉水，空瓶放在桌上。你問他：「這個瓶子除了裝水，還能拿來做什麼？」他想了三個就說「沒了」。其實你自己也只想到三個。今天你們一起挑戰：5 分鐘寫出 20 種用途。</p><h2 class="lbl">你的任務</h2><ol><li>計時 5 分鐘，寫出一個空寶特瓶的用途，越多越好。可以剪、可以裝東西、可以跟別的東西一起用。先不要管好不好。</li><li>時間到，替自己算「流暢」與「變通」兩個分數。</li><li>如果有家人或同學一起做，互相對照，算出你的「獨特」分數。</li></ol><section class="work"><h2 class="lbl">作答區</h2><div class="w-box w-timer" data-w="timer" data-k="m-1ha2mkx" data-sec="300"><div class="w-top"><span class="w-title">計時 5 分鐘</span><span class="clock" role="timer"></span><button type="button" class="mini" data-act="go">開始</button><button type="button" class="mini" data-act="reset">重設</button></div><div class="tbar"><i></i></div><div class="over" role="alert" hidden>時間到！</div></div><div class="w-ans" data-w="ans" data-k="a-1o3syve"><textarea rows="20" style="--rows:20" aria-label="作答區" placeholder="在這裡寫下你的答案"></textarea><div class="w-row"><span class="saved" aria-live="polite"></span></div></div><p>算分（寫數字）：</p><div class="tbl wide" tabindex="0" role="region" aria-label="表格"><table><thead><tr><th scope="col">向度</th><th scope="col">怎麼算</th><th scope="col">你的分數</th></tr></thead><tbody><tr><td>流暢</td><td>一共寫了幾個用途（重複的只算一次）</td><td><input class="blank" type="text" data-w="blank" data-k="b-v0h0mg" aria-label="填空"></td></tr><tr><td>變通</td><td>把用途分成幾類（例如：容器、工具、玩具、樂器…），一共幾類</td><td><input class="blank" type="text" data-w="blank" data-k="b-yjf90p" aria-label="填空"></td></tr><tr><td>獨特</td><td>跟家人或同學對照，只有你想到的有幾個</td><td><input class="blank" type="text" data-w="blank" data-k="b-426lm" aria-label="填空"></td></tr></tbody></table></div></section><details class="stuck"><summary>卡住時看這裡</summary><div class="in"><ul><li>換一個類別想：它可以發出聲音嗎？可以拿來運動嗎？可以變成美勞作品嗎？</li><li>把瓶子「剪開」或「裝滿別的東西」，用途會一下子變多。</li></ul></div></details>
 <div class="gate no-print"><h2>做完了嗎？</h2><p>先自己做完再看講解，效果最好。想先看也可以，不會擋你。</p><button type="button" class="btn" id="explain-btn" aria-expanded="false" aria-controls="explain">我做完了，看講解</button></div>
-<section id="explain" class="explain" hidden><h2 class="explain-h"><span class="tag">講解一</span>一個寶特瓶的 20 種用途</h2><div class="explain-video"><div class="vid"><iframe src="https://player.vimeo.com/video/1253999771?title=0&amp;byline=0&amp;portrait=0" title="創意爆發力｜講解一影片" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div><p class="textver-h"><b>文字版講解</b></p><h3 class="lbl">這題在練什麼</h3><p>5 分鐘寫滿點子，看出你的想法卡在哪裡。</p><h3 class="lbl">一步一步做給你看</h3><p>第一步，計時一開始，先寫最順手的。前一兩分鐘你通常會寫出「裝水、當花瓶、當筆筒」這一類，這很正常，先寫下來，不要停。</p><p>第二步，寫到卡住的時候，不要硬想「還有什麼」，改問「還有哪一類」。Sky 老師在免費課教過「從一個詞往外放煙火」，這裡就是從寶特瓶往不同方向放：它能裝東西（容器）、能拿來做事（工具）、能拿來玩（遊戲）、能發出聲音（樂器）、能拿來運動、能變成美勞作品。每換一個方向，就又能寫出好幾個。</p><p>第三步，時間到，算分。下面是一份 12 個用途的示範清單，我們一起來算：</p><div class="tbl wide" tabindex="0" role="region" aria-label="表格"><table><thead><tr><th scope="col">編號</th><th scope="col">用途</th><th scope="col">類別</th></tr></thead><tbody><tr><td>1</td><td>裝水</td><td>容器</td></tr><tr><td>2</td><td>當花瓶</td><td>容器</td></tr><tr><td>3</td><td>剪一半當筆筒</td><td>容器</td></tr><tr><td>4</td><td>投幣孔一挖，當撲滿</td><td>容器</td></tr><tr><td>5</td><td>剪開瓶口當漏斗</td><td>工具</td></tr><tr><td>6</td><td>裝滿水當擀麵棍</td><td>工具</td></tr><tr><td>7</td><td>裝沙當小啞鈴</td><td>運動</td></tr><tr><td>8</td><td>排成十個當保齡球瓶</td><td>遊戲</td></tr><tr><td>9</td><td>幾個綁在一起做小船</td><td>遊戲</td></tr><tr><td>10</td><td>裝豆子做沙鈴</td><td>樂器</td></tr><tr><td>11</td><td>對著瓶口吹出聲音</td><td>樂器</td></tr><tr><td>12</td><td>瓶底沾顏料蓋出花朵圖案</td><td>美勞</td></tr></tbody></table></div><ul><li>流暢＝一共幾個＝12。</li><li>變通＝一共幾類：容器、工具、運動、遊戲、樂器、美勞＝6 類。</li><li>獨特：假設你家孩子也寫了一份，你們對照，他也有寫的是裝水、花瓶、筆筒、撲滿、保齡球瓶、沙鈴，那只有你想到的就是第 5、6、7、9、11、12 這 6 個，獨特＝6。</li><li>精緻：陶倫斯測驗還有第四個向度「精緻」，看你寫得夠不夠詳細。像「瓶底沾顏料蓋出花朵圖案」就比「畫畫」精緻。自己練習時不用算分，只要記得：多寫半句「怎麼做」，點子就更清楚。</li></ul><h3 class="lbl">示範答案</h3><p>這只是其中一種，沒有標準答案。給你三條不同路線，讓你看看還能往哪裡想：</p><ul><li><strong>剪開路線：</strong> 剪成長條當書籤、剪成花瓣做吊飾、上半段倒過來插進下半段當種菜的盆子。</li><li><strong>裝別的東西路線：</strong> 裝冰塊當冰敷袋、裝米當門擋、裝有顏色的水當窗邊的彩色燈。</li><li><strong>一群瓶子路線：</strong> 排成一排當跑步的障礙、疊成一面牆當小屋、大小不同的瓶子裝不同的水量敲出音階。</li></ul><h3 class="lbl">常見卡點與怎麼解</h3><ol><li><strong>寫到第 6、7 個就停。</strong> 前幾個大家都想得到，好點子常常在後面。解法：看你的類別數，挑一個你還沒寫過的類別，專心往那邊想三個。</li><li><strong>用途全是同一類。</strong> 流暢 15 個、變通只有 2 類，代表你一直在同一個方向打轉。解法：下次練習時，每寫三個就換一類。</li><li><strong>覺得自己的點子太蠢不敢寫。</strong> 發散的時候不批評，蠢的也先寫。很多好點子是從一個好笑的點子改出來的。</li></ol><h3 class="lbl">再進一步</h3><p>明天換一樣東西（衣架、紙箱、湯匙），再計時 5 分鐘。把每次的流暢、變通記下來，下次就有得跟自己比。</p></section>
+<section id="explain" class="explain" hidden><h2 class="explain-h"><span class="tag">講解一</span>一個寶特瓶的 20 種用途</h2><div class="explain-video"><div class="vid"><iframe data-sbx-src="https://player.vimeo.com/video/1253999771?title=0&amp;byline=0&amp;portrait=0" title="創意爆發力｜講解一影片" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div><p class="textver-h"><b>文字版講解</b></p><h3 class="lbl">這題在練什麼</h3><p>5 分鐘寫滿點子，看出你的想法卡在哪裡。</p><h3 class="lbl">一步一步做給你看</h3><p>第一步，計時一開始，先寫最順手的。前一兩分鐘你通常會寫出「裝水、當花瓶、當筆筒」這一類，這很正常，先寫下來，不要停。</p><p>第二步，寫到卡住的時候，不要硬想「還有什麼」，改問「還有哪一類」。Sky 老師在免費課教過「從一個詞往外放煙火」，這裡就是從寶特瓶往不同方向放：它能裝東西（容器）、能拿來做事（工具）、能拿來玩（遊戲）、能發出聲音（樂器）、能拿來運動、能變成美勞作品。每換一個方向，就又能寫出好幾個。</p><p>第三步，時間到，算分。下面是一份 12 個用途的示範清單，我們一起來算：</p><div class="tbl wide" tabindex="0" role="region" aria-label="表格"><table><thead><tr><th scope="col">編號</th><th scope="col">用途</th><th scope="col">類別</th></tr></thead><tbody><tr><td>1</td><td>裝水</td><td>容器</td></tr><tr><td>2</td><td>當花瓶</td><td>容器</td></tr><tr><td>3</td><td>剪一半當筆筒</td><td>容器</td></tr><tr><td>4</td><td>投幣孔一挖，當撲滿</td><td>容器</td></tr><tr><td>5</td><td>剪開瓶口當漏斗</td><td>工具</td></tr><tr><td>6</td><td>裝滿水當擀麵棍</td><td>工具</td></tr><tr><td>7</td><td>裝沙當小啞鈴</td><td>運動</td></tr><tr><td>8</td><td>排成十個當保齡球瓶</td><td>遊戲</td></tr><tr><td>9</td><td>幾個綁在一起做小船</td><td>遊戲</td></tr><tr><td>10</td><td>裝豆子做沙鈴</td><td>樂器</td></tr><tr><td>11</td><td>對著瓶口吹出聲音</td><td>樂器</td></tr><tr><td>12</td><td>瓶底沾顏料蓋出花朵圖案</td><td>美勞</td></tr></tbody></table></div><ul><li>流暢＝一共幾個＝12。</li><li>變通＝一共幾類：容器、工具、運動、遊戲、樂器、美勞＝6 類。</li><li>獨特：假設你家孩子也寫了一份，你們對照，他也有寫的是裝水、花瓶、筆筒、撲滿、保齡球瓶、沙鈴，那只有你想到的就是第 5、6、7、9、11、12 這 6 個，獨特＝6。</li><li>精緻：陶倫斯測驗還有第四個向度「精緻」，看你寫得夠不夠詳細。像「瓶底沾顏料蓋出花朵圖案」就比「畫畫」精緻。自己練習時不用算分，只要記得：多寫半句「怎麼做」，點子就更清楚。</li></ul><h3 class="lbl">示範答案</h3><p>這只是其中一種，沒有標準答案。給你三條不同路線，讓你看看還能往哪裡想：</p><ul><li><strong>剪開路線：</strong> 剪成長條當書籤、剪成花瓣做吊飾、上半段倒過來插進下半段當種菜的盆子。</li><li><strong>裝別的東西路線：</strong> 裝冰塊當冰敷袋、裝米當門擋、裝有顏色的水當窗邊的彩色燈。</li><li><strong>一群瓶子路線：</strong> 排成一排當跑步的障礙、疊成一面牆當小屋、大小不同的瓶子裝不同的水量敲出音階。</li></ul><h3 class="lbl">常見卡點與怎麼解</h3><ol><li><strong>寫到第 6、7 個就停。</strong> 前幾個大家都想得到，好點子常常在後面。解法：看你的類別數，挑一個你還沒寫過的類別，專心往那邊想三個。</li><li><strong>用途全是同一類。</strong> 流暢 15 個、變通只有 2 類，代表你一直在同一個方向打轉。解法：下次練習時，每寫三個就換一類。</li><li><strong>覺得自己的點子太蠢不敢寫。</strong> 發散的時候不批評，蠢的也先寫。很多好點子是從一個好笑的點子改出來的。</li></ol><h3 class="lbl">再進一步</h3><p>明天換一樣東西（衣架、紙箱、湯匙），再計時 5 分鐘。把每次的流暢、變通記下來，下次就有得跟自己比。</p></section>
 <div class="donebar"><p>這一篇做完、講解也看過了，就把它記下來。</p><button type="button" class="btn ghost" data-done-btn aria-pressed="false">標記為完成</button></div>
 <div class="clearpage no-print"><button type="button" class="linkbtn" data-clear-page>清除這一頁的作答</button></div>
 <nav class="pager" aria-label="上一篇、下一篇"><a href="/brain-limit/creativity/theory.html"><small>上一篇</small><b>創意爆發力｜理論篇</b></a><a class="next" href="/brain-limit/creativity/practice-2.html"><small>下一篇</small><b>實戰二　用奔馳法改造一把雨傘</b></a></nav>
@@ -759,12 +769,56 @@ const gate=document.getElementById('sbx-gate'),lab=document.getElementById('sbx-
 const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 // 本機測試開關（localStorage sbx_lab_test = anon／nobuy／buy）：hostname 不是 localhost／127.0.0.1 一律無效
 let TEST=null;
-if(LOCAL){try{TEST=localStorage.getItem('sbx_lab_test');}catch(e){}if(!['anon','nobuy','buy'].includes(TEST))TEST=null;}
+if(LOCAL){try{const q=new URLSearchParams(location.search);if(['anon','nobuy','buy'].includes(q.get('sbx_test')))localStorage.setItem('sbx_lab_test',q.get('sbx_test'));if(q.get('sbx_reset')==='1')localStorage.removeItem('sbx_cf:local-test:'+COURSE_ID);TEST=localStorage.getItem('sbx_lab_test');}catch(e){}if(!['anon','nobuy','buy'].includes(TEST))TEST=null;}
 if(TEST){const b=document.createElement('div');b.className='sbx-test';b.textContent='本機測試模式：'+TEST;document.body.appendChild(b);}
 let sb=null;
 const toLogin=()=>location.replace('/login.html?next='+encodeURIComponent(location.href));
-const open=()=>{gate.remove();lab.hidden=false;window.dispatchEvent(new Event('resize'));
+// Vimeo 一律等門禁（和確認窗）過了才設 src，沒按確定不載入影片；fresh＝剛按確定，理論影片自動播
+const open=(fresh)=>{gate.remove();lab.hidden=false;
+  document.querySelectorAll('iframe[data-sbx-src]').forEach(f=>{let u=f.getAttribute('data-sbx-src');if(fresh&&f.closest('.theory-video'))u+='&autoplay=1';f.src=u;f.removeAttribute('data-sbx-src');});
+  window.dispatchEvent(new Event('resize'));
   if(location.hash){const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView();}};
+// 退費規則「上課未超過六分之一」靠這份紀錄算（老闆 11-30／12-14）：理論頁、實戰頁各算一章，第一次打開要按「確定」才載入，按過就算上過。
+// 寫入失敗也照樣讓學員看課，只在主控台留錯誤；本機記一份，同一台瀏覽器不會因為寫入失敗一直被問。本機測試模式只記在瀏覽器、不寫資料庫。
+const UNIT=(()=>{const t=document.body.dataset.topic||'',p=document.body.dataset.page||'';return /^[a-z-]+$/.test(t)&&/^(theory|p[1-5])$/.test(p)?t+'/'+p:'';})();
+const UNIT_TITLE=document.title.replace(/｜(腦力極限-初階課|強腦力)/g,'');
+const leave=()=>{let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(e){}
+  if(same&&history.length>1)history.back();else location.href='/brain-limit/'+document.body.dataset.topic+'/index.html';};
+const ask=()=>new Promise(res=>{
+  const ov=document.createElement('div');ov.className='cf-ov';
+  ov.innerHTML='<div class="cf-box" role="dialog" aria-modal="true" aria-labelledby="cfT"><p class="cf-ch"></p><h2 class="cf-t" id="cfT">衝啊！繼續下一章！</h2><div class="cf-btns"><button type="button" class="cf-go">確定</button><button type="button" class="cf-no">先不要</button></div></div>';
+  ov.querySelector('.cf-ch').textContent=UNIT_TITLE;
+  const done=(ok)=>{document.removeEventListener('keydown',key,true);ov.remove();res(ok);};
+  const key=(e)=>{if(e.key==='Escape'){e.preventDefault();done(false);}else if(e.key==='Tab'){const b=[...ov.querySelectorAll('button')],i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?b.length-1:1))%b.length].focus();}};
+  ov.querySelector('.cf-go').onclick=()=>done(true);
+  ov.querySelector('.cf-no').onclick=()=>done(false);
+  document.addEventListener('keydown',key,true);
+  document.body.appendChild(ov);
+  ov.querySelector('.cf-go').focus({preventScroll:true});
+});
+const unitGate=async(uid)=>{
+  if(!UNIT)return open(false);
+  const store='sb_cf:'+uid+':'+COURSE_ID;let keys=[];
+  try{keys=JSON.parse(localStorage.getItem(store)||'[]');}catch(e){}
+  if(!Array.isArray(keys))keys=[];
+  if(keys.includes(UNIT))return open(false);
+  if(!TEST){
+    try{
+      const {data,error}=await sb.from('lesson_confirms').select('chapter_key').eq('course_id',COURSE_ID).eq('chapter_key',UNIT);
+      if(error)throw error;
+      if(data&&data.length)return open(false);
+    }catch(e){console.error('[lesson_confirms] 讀取已確認章節失敗（不影響看課）',e);}
+  }
+  gate.innerHTML='';
+  if(!(await ask()))return leave();
+  keys.push(UNIT);try{localStorage.setItem(store,JSON.stringify(keys));}catch(e){}
+  if(!TEST){
+    sb.from('lesson_confirms').insert({course_id:COURSE_ID,chapter_key:UNIT,chapter_title:UNIT_TITLE.slice(0,200)})
+      .then(({error})=>{if(error&&error.code!=='23505'&&!/duplicate|unique/i.test(error.message||''))console.error('[lesson_confirms] 寫入失敗（不影響看課）',error);})
+      .catch(e=>console.error('[lesson_confirms] 寫入失敗（不影響看課）',e));
+  }
+  open(true);
+};
 const card=(ic,h,p,btns)=>{gate.innerHTML='<div class="sbx-lock"><div class="ic">'+ic+'</div><h2>'+h+'</h2><p>'+p+'</p><div class="sbx-btns">'+btns+'</div></div>';};
 const deny=()=>card('🔒','這是《腦力極限-初階課》學員內容','開通《腦力極限-初階課》就能看。',
   '<a class="sbx-btn main" href="/course-brain-training-basic.html">看《腦力極限-初階課》介紹 →</a><a class="sbx-btn ghost" href="/member.html">回我的課程</a>');
@@ -776,9 +830,9 @@ document.querySelectorAll('[data-sbx-logout]').forEach(a=>a.addEventListener('cl
   location.href='/login.html';
 }));
 // 網路卡住時不讓學員一直看轉圈：20 秒還沒結果就先顯示「暫時無法確認」，之後結果回來照樣蓋過去
-setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock'))oops();},20000);
+setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock')&&!document.querySelector('.cf-ov'))oops();},20000);
 (async()=>{
-  if(TEST){if(TEST==='anon')return toLogin();return TEST==='buy'?open():deny();}
+  if(TEST){if(TEST==='anon')return toLogin();return TEST==='buy'?unitGate('local-test'):deny();}
   try{
     const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
     sb=createClient('https://gfuqizxzihgydzyqywun.supabase.co','sb_publishable_4OkL-CDoS542x8odCTWbtQ_DzKR7dMv');
@@ -794,7 +848,7 @@ setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock'
     }
     const hit=(id)=>id===COURSE_ID||GIFT.some(g=>g.endsWith('*')?String(id).startsWith(g.slice(0,-1)):g===id);
     const owned=ids.some(hit);
-    owned?open():deny();
+    owned?unitGate(session.user.id):deny();
   }catch(e){oops();}
 })();
 </script>

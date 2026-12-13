@@ -128,6 +128,18 @@
   .back-dash{display:inline-block;margin-top:8px;padding-bottom:60px;font-size:14px;color:var(--ink-soft);}
   .next-step{margin-top:18px;padding:22px 20px;background:#fff;border:1px solid var(--hair);border-radius:18px;box-shadow:var(--shadow-sm);text-align:center;}
   .next-step .ns-h{font-family:var(--round);font-weight:700;font-size:16px;color:var(--indigo);margin-bottom:14px;}
+  /* 每章第一次播放前的確認窗 */
+  .cf-ov{position:fixed;inset:0;z-index:9995;background:rgba(21,23,49,.55);display:flex;align-items:center;justify-content:center;padding:20px;animation:cfIn .2s ease;}
+  .cf-box{width:min(420px,100%);background:var(--paper);border-radius:24px;padding:34px 24px 22px;text-align:center;box-shadow:0 24px 60px rgba(21,23,49,.3);border-top:6px solid var(--orange);}
+  .cf-ch{font-size:14px;color:var(--ink-soft);margin-bottom:6px;overflow-wrap:anywhere;}
+  .cf-t{font-family:var(--round);font-weight:800;font-size:clamp(28px,7.4vw,36px);line-height:1.3;color:var(--indigo);margin-bottom:24px;}
+  .cf-btns{display:flex;flex-direction:column;gap:8px;}
+  .cf-go{min-height:56px;font-family:var(--round);font-weight:800;font-size:19px;color:#fff;background:linear-gradient(135deg,#FFB020,#FF8A3D);border:0;border-radius:40px;cursor:pointer;box-shadow:0 12px 28px rgba(255,138,61,.32);}
+  .cf-no{min-height:48px;font-family:var(--sans);font-weight:700;font-size:15px;color:var(--ink-soft);background:none;border:0;border-radius:40px;cursor:pointer;}
+  .cf-go:focus-visible,.cf-no:focus-visible,.cf-start:focus-visible{outline:3px solid var(--teal);outline-offset:3px;}
+  .cf-start{margin-top:14px;min-height:52px;padding:0 28px;font-family:var(--round);font-weight:800;font-size:17px;color:#fff;background:linear-gradient(135deg,#FFB020,#FF8A3D);border:0;border-radius:40px;cursor:pointer;}
+  @keyframes cfIn{from{opacity:0}to{opacity:1}}
+  @media(prefers-reduced-motion:reduce){.cf-ov{animation:none}}
 
   /* ── 社群追蹤按鈕（頁尾）── */
   .sb-social{width:100%;flex-basis:100%;max-width:1180px;margin:0 auto 26px;padding:0 22px 22px;box-sizing:border-box;border-bottom:1px solid rgba(140,140,155,.28);text-align:center;}
@@ -179,7 +191,18 @@
     description:'你登入就能看強腦力高雄初階班的心智圖教學簡報前 58 頁：大腦怎麼記東西、大師的筆記、六大規則與五個步驟。',
     price:0, level:0, accent:'free', category:'brain', intro_url:'mindmap-free.html',
     episodes:{ v:2, chapters:[{ title:'第 1 堂', lessons:[{ title:'心智圖，把思考畫出來（教學簡報 58 頁）', type:'html', html_url:'lessons/mindmap-free-7q4k/slides.html', vimeo_id:'', ratio:'16:9', preview:false, duration:'' }] }] } };
-  const courseId = LOCAL_PREVIEW ? 'mindmap-free' : new URLSearchParams(location.search).get('course');
+  // 本機預覽（T1377）：preview=confirm-demo 模擬「已購付費課」看每章確認窗；確認紀錄只存這台瀏覽器、不寫資料庫，加 &reset=1 清掉重來。只認 localhost
+  const PV_CONFIRM = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get('preview')==='confirm-demo';
+  const CONFIRM_DEMO_COURSE = { id:'confirm-demo', name:'看課確認窗示範', subtitle:'本機預覽假課', description:'（本機預覽假資料）已購付費課：每一章第一次播放前會跳確認窗，按「確定」才載入。',
+    price:4200, level:1, accent:'amber', category:'brain', intro_url:'course-memory.html',
+    episodes:{ v:2, chapters:[
+      { title:'第 1 章', lessons:[
+        { title:'示範單元一', type:'html', html_url:'lessons/mindmap-free-7q4k/slides.html', vimeo_id:'', ratio:'16:9', preview:false, duration:'' },
+        { title:'示範單元二', type:'html', html_url:'lessons/mindmap-free-7q4k/slides.html', vimeo_id:'', ratio:'16:9', preview:false, duration:'' } ] },
+      { title:'第 2 章', lessons:[
+        { title:'示範單元三', type:'html', html_url:'lessons/mindmap-free-7q4k/slides.html', vimeo_id:'', ratio:'16:9', preview:false, duration:'' } ] } ] } };
+  if(PV_CONFIRM) LOCAL_PREVIEW = true;
+  const courseId = PV_CONFIRM ? 'confirm-demo' : LOCAL_PREVIEW ? 'mindmap-free' : new URLSearchParams(location.search).get('course');
   // 老闆 12-10：買任何課都一起開通《腦力極限-初階課》；算數的課跟 tools/integrate-brain-limit.mjs 的 GIFT、member.html 的 BL_GIFT 同步
   const BL_ID = 'brain-limit-basic', BL_GIFT = ['super-memory','super-thinking','strong-thinking-basic','bundle-all','onsite-basic','onsite-advanced'];
 
@@ -193,7 +216,7 @@
     if(!session){ location.href = LOGIN_PAGE + '?next=' + encodeURIComponent(location.href); return; }
 
     // 讀課程資料
-    let { data:course, error:cErr } = LOCAL_PREVIEW ? { data:PREVIEW_COURSE, error:null } : await supabase.from('courses').select('*').eq('id',courseId).maybeSingle();
+    let { data:course, error:cErr } = LOCAL_PREVIEW ? { data:(PV_CONFIRM ? CONFIRM_DEMO_COURSE : PREVIEW_COURSE), error:null } : await supabase.from('courses').select('*').eq('id',courseId).maybeSingle();
     /* PREVIEW-MOCK:START 本機預覽假資料：正式資料庫還沒有心智圖免費課那筆時，本機登入後開 watch?course=mindmap-free 也用內建課程，並照本機預覽模式不寫資料庫。只認 hostname，線上永遠不成立。上線前可整段刪，留著也無害 */
     if(!course && courseId==='mindmap-free' && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)){ course = PREVIEW_COURSE; cErr = null; LOCAL_PREVIEW = true; }
     /* PREVIEW-MOCK:END */
@@ -202,7 +225,7 @@
 
     // === 購買比對：以「會員編號」為單位，同一個人的 Email／Google／LINE 帳號共用課程 ===
     let owned = false;
-    const { data:ownRes, error:ownErr } = LOCAL_PREVIEW ? { data:false, error:null } : await supabase.rpc('member_owns_course', { p_course_id: courseId });
+    const { data:ownRes, error:ownErr } = LOCAL_PREVIEW ? { data:PV_CONFIRM, error:null } : await supabase.rpc('member_owns_course', { p_course_id: courseId });
     if(ownErr){
       // member_scope.sql 尚未部署時的退路
       const { data:enroll } = await supabase.from('enrollments')
@@ -236,7 +259,49 @@
         <div class="h-sub">${course.description||''}</div>
       </div>`;
     const phHtml = (txt)=>`<div class="video-ph"><div><div class="ic">🎬</div><div class="big">影片即將上線</div><div class="small">${txt}</div></div></div>`;
-    const iframeHtml = (vid)=>`<iframe src="https://player.vimeo.com/video/${encodeURIComponent(vid)}?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    const iframeHtml = (vid,auto)=>`<iframe src="https://player.vimeo.com/video/${encodeURIComponent(vid)}?title=0&byline=0&portrait=0${auto?'&autoplay=1':''}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    // 退費規則「上課未超過六分之一」靠這份紀錄算（老闆 11-30／12-14）：付費課每一章第一次播放前要按「確定」，按過就算上過那一章。
+    // 寫入失敗也照樣播放，只在主控台留錯誤；本機有記一份，同一台瀏覽器不會因為寫入失敗一直被問。
+    const CF = { on:false, keys:new Set(), store:'' };
+    const cfInit = async (uid)=>{
+      CF.on = true; CF.store = 'sb_cf:'+uid+':'+courseId;
+      if(PV_CONFIRM && new URLSearchParams(location.search).get('reset')==='1'){ try{ localStorage.removeItem(CF.store); }catch(e){} }
+      try{ JSON.parse(localStorage.getItem(CF.store)||'[]').forEach(k=>CF.keys.add(String(k))); }catch(e){}
+      if(LOCAL_PREVIEW) return;
+      try{
+        const { data, error } = await supabase.from('lesson_confirms').select('chapter_key').eq('course_id',courseId);
+        if(error) throw error;
+        (data||[]).forEach(r=>CF.keys.add(r.chapter_key));
+      }catch(e){ console.error('[lesson_confirms] 讀取已確認章節失敗（不影響看課）', e); }
+    };
+    const cfRecord = (key,label)=>{
+      CF.keys.add(key);
+      try{ localStorage.setItem(CF.store, JSON.stringify([...CF.keys])); }catch(e){}
+      if(LOCAL_PREVIEW) return;
+      supabase.from('lesson_confirms').insert({ course_id:courseId, chapter_key:key, chapter_title:String(label||'').slice(0,200) })
+        .then(({ error })=>{ if(error && error.code!=='23505' && !/duplicate|unique/i.test(error.message||'')) console.error('[lesson_confirms] 寫入失敗（不影響看課）', error); })
+        .catch(e=>console.error('[lesson_confirms] 寫入失敗（不影響看課）', e));
+    };
+    const cfAsk = (label)=>new Promise(res=>{
+      const back=document.activeElement;
+      const ov=document.createElement('div'); ov.className='cf-ov';
+      ov.innerHTML='<div class="cf-box" role="dialog" aria-modal="true" aria-labelledby="cfT"><p class="cf-ch"></p><h2 class="cf-t" id="cfT">衝啊！繼續下一章！</h2><div class="cf-btns"><button type="button" class="cf-go">確定</button><button type="button" class="cf-no">先不要</button></div></div>';
+      ov.querySelector('.cf-ch').textContent=label||'';
+      const done=(ok)=>{ document.removeEventListener('keydown',key,true); ov.remove(); if(!ok && back && back.focus) try{ back.focus({preventScroll:true}); }catch(e){} res(ok); };
+      const key=(e)=>{ if(e.key==='Escape'){ e.preventDefault(); done(false); } else if(e.key==='Tab'){ const b=[...ov.querySelectorAll('button')], i=b.indexOf(document.activeElement); e.preventDefault(); b[(i+(e.shiftKey?b.length-1:1))%b.length].focus(); } };
+      ov.querySelector('.cf-go').onclick=()=>done(true);
+      ov.querySelector('.cf-no').onclick=()=>done(false);
+      document.addEventListener('keydown',key,true);
+      document.body.appendChild(ov);
+      ov.querySelector('.cf-go').focus({preventScroll:true});
+    });
+    // go(fresh)：fresh＝剛按下確定，影片自動播放
+    const cfOpen = (key,label,go)=>{
+      if(!CF.on || CF.keys.has(key)){ go(false); return; }
+      if(document.querySelector('.cf-ov')) return;
+      cfAsk(label).then(ok=>{ if(!ok) return; cfRecord(key,label); go(true); });
+    };
+    const cfWaitHtml = '<div class="video-ph"><div><div class="big">準備好就開始這一章</div><button type="button" class="cf-start">▶ 開始上課</button></div></div>';
     // HTML 簡報只接受本站 lessons/ 底下的檔，後台填錯或被塞外部網址都不載入
     const safeHtml = (u)=>{ const s=String(u||'').trim().replace(/^\//,''); return /^lessons\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\.html$/.test(s) ? '/'+s : ''; };
     const slidesHtml = (src,label)=>`<iframe src="${src}" title="${label.replace(/"/g,'&quot;')}" allow="fullscreen" allowfullscreen></iframe>`;
@@ -292,7 +357,7 @@
           if(!vid && !html){ listHtml+=`<div class="ep soon"><span class="no">${no}</span><span class="et">${t}</span><span class="tag">即將上線</span></div>`; return; }
           if(mode==='preview' && !ls.preview){ listHtml+=`<div class="ep locked"><span class="no">${no}</span><span class="et">${t}</span><span class="tag">🔒 購買解鎖</span></div>`; return; }
           const idx=items.length;
-          items.push(html ? {html, label:no+'・'+t} : {vid, label:no+'・'+t, ratio:(ls.ratio==='9:16'?'9:16':'16:9')});
+          items.push(html ? {html, label:no+'・'+t, key:no} : {vid, label:no+'・'+t, ratio:(ls.ratio==='9:16'?'9:16':'16:9'), key:no});
           const right = mode==='preview'
             ? '<span class="tag" style="background:rgba(22,176,168,.14);color:var(--teal-deep);">免費試看</span>' : dur;
           listHtml+=`<div class="ep" data-idx="${idx}"><span class="no">${no}</span><span class="et">${t}</span>${right}</div>`;
@@ -315,20 +380,29 @@
           <aside class="ep-list">${listHtml}</aside>
         </div>
         <a class="back-dash" href="member.html">← 回我的課程</a>`;
-      const setPlayer=(it,el)=>{
+      const setPlayer=(it,el,fresh)=>{
         const p=$('player');
         p.classList.toggle('v916', it.ratio==='9:16');
         p.classList.toggle('slides', !!it.html);
         document.documentElement.classList.toggle('slides-on', !!it.html);
-        p.innerHTML = it.html ? slidesHtml(it.html, it.label) : iframeHtml(it.vid);
+        p.innerHTML = it.html ? slidesHtml(it.html, it.label) : iframeHtml(it.vid, fresh);
         $('nowPlaying').textContent=(it.html?'▶ 正在看：':'▶ 正在播放：')+it.label;
         document.querySelectorAll('.ep').forEach(x=>x.classList.remove('active'));
         if(el) el.classList.add('active');
       };
+      const play=(it,el)=>{ if(mode==='full') cfOpen(it.key, it.label, (fresh)=>setPlayer(it,el,fresh)); else setPlayer(it,el); };
       document.querySelectorAll('.ep[data-idx]').forEach(el=>{
-        el.onclick=()=>{ setPlayer(items[+el.dataset.idx],el); window.scrollTo({top:0,behavior:'smooth'}); };
+        el.onclick=()=>{ play(items[+el.dataset.idx],el); window.scrollTo({top:0,behavior:'smooth'}); };
       });
-      if(items.length){ setPlayer(items[0], document.querySelector('.ep[data-idx]')); }
+      const firstEl=document.querySelector('.ep[data-idx]');
+      if(items.length && mode==='full' && CF.on && !CF.keys.has(items[0].key)){
+        $('player').innerHTML=cfWaitHtml;
+        $('player').querySelector('.cf-start').onclick=()=>play(items[0],firstEl);
+        $('nowPlaying').textContent='下一章：'+items[0].label;
+        if(firstEl) firstEl.classList.add('active');
+        play(items[0],firstEl);
+      }
+      else if(items.length){ setPlayer(items[0], firstEl); }
       else { $('player').innerHTML = phHtml('單元都排好了，影片上線就會自動出現。'); }
     };
 
@@ -347,6 +421,7 @@
 
     if(owned){
       const eps = Array.isArray(course.episodes) ? course.episodes : [];
+      if((course.price||0)>0) await cfInit(session.user.id);
 
       if(chapters){
         renderChapters('full');
@@ -359,7 +434,7 @@
             listHtml += `<div class="ep-group">第${ep.no}課${ep.title?'・'+ep.title:''}</div>`;
             ep.parts.forEach((pt,i)=>{
               const ptitle = pt.title || ('第'+(i+1)+'部分');
-              if(pt.vimeo_id){ const idx=items.length; items.push({vid:pt.vimeo_id,label:`第${ep.no}課-${i+1}・${ptitle}`});
+              if(pt.vimeo_id){ const idx=items.length; items.push({vid:pt.vimeo_id,label:`第${ep.no}課-${i+1}・${ptitle}`,key:`${ep.no}-${i+1}`});
                 listHtml += `<div class="ep part" data-idx="${idx}"><span class="no">${ep.no}-${i+1}</span><span class="et">${ptitle}</span></div>`;
               } else {
                 listHtml += `<div class="ep part soon"><span class="no">${ep.no}-${i+1}</span><span class="et">${ptitle}</span><span class="tag">即將上線</span></div>`;
@@ -367,7 +442,7 @@
             });
           } else {
             const t = ep.title || '';
-            if(ep.vimeo_id){ const idx=items.length; items.push({vid:ep.vimeo_id,label:`第${ep.no}課・${t}`});
+            if(ep.vimeo_id){ const idx=items.length; items.push({vid:ep.vimeo_id,label:`第${ep.no}課・${t}`,key:`${ep.no}`});
               listHtml += `<div class="ep" data-idx="${idx}"><span class="no">${ep.no}</span><span class="et">${t}</span></div>`;
             } else {
               listHtml += `<div class="ep soon"><span class="no">${ep.no}</span><span class="et">${t}</span><span class="tag">即將上線</span></div>`;
@@ -386,27 +461,42 @@
             <aside class="ep-list">${listHtml}</aside>
           </div>
           <a class="back-dash" href="member.html">← 回我的課程</a>`;
-        const setPlayer=(vid,label,el)=>{
-          $('player').innerHTML = iframeHtml(vid);
+        const setPlayer=(vid,label,el,fresh)=>{
+          $('player').innerHTML = iframeHtml(vid, fresh);
           $('nowPlaying').textContent = label ? ('▶ 正在播放：'+label) : '';
           document.querySelectorAll('.ep').forEach(x=>x.classList.remove('active'));
           if(el) el.classList.add('active');
         };
+        const play=(it,el)=>cfOpen(it.key, it.label, (fresh)=>setPlayer(it.vid,it.label,el,fresh));
         document.querySelectorAll('.ep[data-idx]').forEach(el=>{
-          el.onclick=()=>{ const it=items[+el.dataset.idx]; setPlayer(it.vid,it.label,el); window.scrollTo({top:0,behavior:'smooth'}); };
+          el.onclick=()=>{ play(items[+el.dataset.idx],el); window.scrollTo({top:0,behavior:'smooth'}); };
         });
-        if(items.length){ const first=document.querySelector('.ep[data-idx]'); setPlayer(items[0].vid,items[0].label,first); }
+        const first=document.querySelector('.ep[data-idx]');
+        if(items.length && CF.on && !CF.keys.has(items[0].key)){
+          $('player').innerHTML=cfWaitHtml;
+          $('player').querySelector('.cf-start').onclick=()=>play(items[0],first);
+          $('nowPlaying').textContent='下一章：'+items[0].label;
+          if(first) first.classList.add('active');
+          play(items[0],first);
+        }
+        else if(items.length){ setPlayer(items[0].vid,items[0].label,first); }
         else { $('player').innerHTML = phHtml('單元都排好了，等你把各集的 Vimeo 連結補上就會自動播放。'); }
       } else {
         // ===== 單一影片（沒有分集）=====
         const vimeo = (course.vimeo_id||'').trim();
         const v916 = course.default_ratio==='9:16' ? ' v916' : '';
+        const askOne = !!vimeo && CF.on && !CF.keys.has('1');
         $('content').innerHTML = `
           ${headHtml}
-          <div class="video-frame${v916}">${vimeo ? iframeHtml(vimeo) : phHtml('此課程尚未設定影片。之後把 Vimeo 連結補上就會自動播放。')}</div>
+          <div class="video-frame${v916}" id="player">${askOne ? cfWaitHtml : vimeo ? iframeHtml(vimeo) : phHtml('此課程尚未設定影片。之後把 Vimeo 連結補上就會自動播放。')}</div>
           <div class="owned-note">${ownedNote}</div>
           ${nextStep}
           <a class="back-dash" href="member.html">← 回我的課程</a>`;
+        if(askOne){
+          const go=()=>cfOpen('1', course.name, (fresh)=>{ $('player').innerHTML=iframeHtml(vimeo, fresh); });
+          $('player').querySelector('.cf-start').onclick=go;
+          go();
+        }
       }
       if(BL_GIFT.includes(courseId)){
         const back=document.querySelector('#content .back-dash');

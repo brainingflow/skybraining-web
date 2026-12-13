@@ -439,6 +439,16 @@ td .blank{width:100%;min-width:4.5em;}
 .sbx-btn.main{color:#fff;background:linear-gradient(135deg,#16B0A8,#0d8a83);box-shadow:0 12px 28px rgba(22,176,168,.32);}
 .sbx-btn.ghost{background:var(--paper-2);color:var(--indigo);}
 .sbx-test{position:fixed;left:10px;bottom:10px;z-index:99;background:#b3261e;color:#fff;font-size:12px;padding:4px 10px;border-radius:8px;}
+.cf-ov{position:fixed;inset:0;z-index:9995;background:rgba(21,23,49,.55);display:flex;align-items:center;justify-content:center;padding:20px;animation:cfIn .2s ease;}
+.cf-box{width:min(420px,100%);background:var(--paper);border-radius:24px;padding:34px 24px 22px;text-align:center;box-shadow:0 24px 60px rgba(21,23,49,.3);border-top:6px solid var(--orange);}
+.cf-ch{font-size:14px;color:var(--ink-soft);margin:0 0 6px;overflow-wrap:anywhere;}
+.cf-t{font-family:var(--round);font-weight:800;font-size:clamp(28px,7.4vw,36px);line-height:1.3;color:var(--indigo);margin:0 0 24px;}
+.cf-btns{display:flex;flex-direction:column;gap:8px;}
+.cf-go{min-height:56px;font-family:var(--round);font-weight:800;font-size:19px;color:#fff;background:linear-gradient(135deg,#FFB020,#FF8A3D);border:0;border-radius:40px;cursor:pointer;box-shadow:0 12px 28px rgba(255,138,61,.32);}
+.cf-no{min-height:48px;font-family:var(--sans);font-weight:700;font-size:15px;color:var(--ink-soft);background:none;border:0;border-radius:40px;cursor:pointer;}
+.cf-go:focus-visible,.cf-no:focus-visible{outline:3px solid var(--teal);outline-offset:3px;}
+@keyframes cfIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.cf-ov{animation:none}}
 /* ── 社群追蹤按鈕（頁尾）── */
 .sb-social{width:100%;flex-basis:100%;max-width:1180px;margin:0 auto 26px;padding:0 22px 22px;box-sizing:border-box;border-bottom:1px solid rgba(140,140,155,.28);text-align:center;}
 .sb-social.sb-alone{border-bottom:0;border-top:1px solid rgba(140,140,155,.25);margin:34px auto 0;padding:26px 22px 4px;}
@@ -465,7 +475,7 @@ td .blank{width:100%;min-width:4.5em;}
 <article class="prose">
 <h2 class="lbl">情境</h2><p>明天上午 10 點，你要上台做一場 5 分鐘的報告（如果你是學生，換成明天上午的社會科段考，範圍 2 課）。內容你都讀過了，但還沒有「不看稿講一遍」過。今晚 7 點到 11 點你有時間，明天早上 7 點起床，9 點出門。你最擔心的是：一上台腦袋一片空白。</p><h2 class="lbl">你的任務</h2><ol><li>把明天要講（或要考）的內容切成 3～4 塊，每塊寫一個關鍵字。（用你自己真的要準備的內容；沒有的話，用實戰三那段遺忘曲線課文當作要上台講的內容。）</li><li>排出今晚 7 點到睡覺前的計畫：至少要有 2 次「不看稿回想」、1 次對答案改錯、休息與睡覺時間。</li><li>排出明天早上出門前的 10 分鐘要做什麼。</li></ol><section class="work"><h2 class="lbl">作答區</h2><p>第 1 題：我的 3～4 塊</p><div class="tbl wide" tabindex="0" role="region" aria-label="表格"><table><thead><tr><th scope="col">第幾塊</th><th scope="col">關鍵字</th><th scope="col">這一塊要講（考）的重點</th></tr></thead><tbody><tr><td>1</td><td><input class="blank" type="text" data-w="blank" data-k="b-1jvij5m" aria-label="填空"></td><td><input class="blank" type="text" data-w="blank" data-k="b-1jvij5m-2" aria-label="填空"></td></tr><tr><td>2</td><td><input class="blank" type="text" data-w="blank" data-k="b-zxb7nf" aria-label="填空"></td><td><input class="blank" type="text" data-w="blank" data-k="b-zxb7nf-2" aria-label="填空"></td></tr><tr><td>3</td><td><input class="blank" type="text" data-w="blank" data-k="b-fqtb7c" aria-label="填空"></td><td><input class="blank" type="text" data-w="blank" data-k="b-fqtb7c-2" aria-label="填空"></td></tr><tr><td>4</td><td><input class="blank" type="text" data-w="blank" data-k="b-j9rjll" aria-label="填空"></td><td><input class="blank" type="text" data-w="blank" data-k="b-j9rjll-2" aria-label="填空"></td></tr></tbody></table></div><p>第 2 題：今晚的計畫</p><div class="tbl wide" tabindex="0" role="region" aria-label="表格"><table><thead><tr><th scope="col">時間</th><th scope="col">做什麼</th><th scope="col">看稿還是不看稿</th></tr></thead><tbody><tr><td>19:00</td><td><input class="blank" type="text" data-w="blank" data-k="b-13y3ij5" aria-label="填空"></td><td><input class="blank" type="text" data-w="blank" data-k="b-13y3ij5-2" aria-label="填空"></td></tr><tr><td><input class="blank" type="text" data-w="blank" data-k="b-1o1ru6o" aria-label="填空"></td><td><input class="blank" type="text" data-w="blank" data-k="b-1o1ru6o-2" aria-label="填空"></td><td><input class="blank" type="text" data-w="blank" data-k="b-1o1ru6o-3" aria-label="填空"></td></tr><tr><td><input class="blank" type="text" data-w="blank" data-k="b-1klnd3n" aria-label="填空"></td><td><input class="blank" type="text" data-w="blank" data-k="b-1klnd3n-2" aria-label="填空"></td><td><input class="blank" type="text" data-w="blank" data-k="b-1klnd3n-3" aria-label="填空"></td></tr><tr><td><input class="blank" type="text" data-w="blank" data-k="b-5o7ms2" aria-label="填空"></td><td><input class="blank" type="text" data-w="blank" data-k="b-5o7ms2-2" aria-label="填空"></td><td><input class="blank" type="text" data-w="blank" data-k="b-5o7ms2-3" aria-label="填空"></td></tr><tr><td><input class="blank" type="text" data-w="blank" data-k="b-uptb4l" aria-label="填空"></td><td><input class="blank" type="text" data-w="blank" data-k="b-uptb4l-2" aria-label="填空"></td><td><input class="blank" type="text" data-w="blank" data-k="b-uptb4l-3" aria-label="填空"></td></tr><tr><td><input class="blank" type="text" data-w="blank" data-k="b-1ethms4" aria-label="填空"></td><td>睡覺</td><td>—</td></tr></tbody></table></div><p>第 3 題：明天早上 10 分鐘</p><div class="w-ans" data-w="ans" data-k="a-1qnoo4h"><textarea rows="3" style="--rows:3" aria-label="第 3 題：明天早上 10 分鐘" placeholder="在這裡寫下你的答案"></textarea><div class="w-row"><span class="saved" aria-live="polite"></span></div></div><p>試做一次：現在把稿子收起來、上面的表格也先別看，照你的 3～4 塊講一遍（或寫下來）。</p><div class="w-box w-timer" data-w="timer" data-k="m-1fufr03" data-sec="300"><div class="w-top"><span class="w-title">計時 5 分鐘</span><span class="clock" role="timer"></span><button type="button" class="mini" data-act="go">開始</button><button type="button" class="mini" data-act="reset">重設</button></div><div class="tbar"><i></i></div><div class="over" role="alert" hidden>時間到！</div></div><p>講完（寫完）後，哪一塊卡住了？</p><div class="w-check" data-w="check" data-k="c-1hk4qi7" role="group" aria-label="勾選"><label><input type="checkbox"> 第 1 塊</label><label><input type="checkbox"> 第 2 塊</label><label><input type="checkbox"> 第 3 塊</label><label><input type="checkbox"> 第 4 塊</label><label><input type="checkbox"> 都很順</label></div></section><details class="stuck"><summary>卡住時看這裡</summary><div class="in"><ul><li>一上台空白，通常是因為從來沒有「不看稿」講過。今晚的每一輪，都要先蓋稿講，講完才看稿。</li><li>不要把最後一輪排到半夜兩點。睡覺時大腦在整理今晚學的東西，睡眠也是計畫的一部分。</li></ul></div></details>
 <div class="gate no-print"><h2>做完了嗎？</h2><p>先自己做完再看講解，效果最好。想先看也可以，不會擋你。</p><button type="button" class="btn" id="explain-btn" aria-expanded="false" aria-controls="explain">我做完了，看講解</button></div>
-<section id="explain" class="explain" hidden><h2 class="explain-h"><span class="tag">講解五</span>考試或上台前一天的回想演練計畫</h2><div class="explain-video"><div class="vid"><iframe src="https://player.vimeo.com/video/1253999619?title=0&amp;byline=0&amp;portrait=0" title="記憶續航力｜講解五影片" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div><p class="textver-h"><b>文字版講解</b></p><h3 class="lbl">這題在練什麼</h3><p>排好前一晚的計畫，把「不看稿」先練過一遍。</p><h3 class="lbl">一步一步做給你看</h3><ol><li><strong>先分塊</strong>：用實戰三的遺忘曲線課文當上台內容，切成 3 塊：<ul><li>第 1 塊「實驗」：艾賓浩斯 1885 年、自己背無意義音節、量重背省下多少時間。</li><li>第 2 塊「數字」：20 分鐘將近六成、一天約三分之一、31 天約五分之一。</li><li>第 3 塊「所以呢」：剛學完忘最快、東西還在只是拿不出來、第 1 次複習放當天或隔天。</li></ul></li><li><strong>今晚分輪</strong>：每一輪都是「先蓋稿講 → 再看稿對 → 改錯」，輪和輪之間休息，讓它有一點點忘，再拿出來。</li><li><strong>最後一輪不要太晚</strong>：睡覺時大腦在整理今晚學的東西（Diekelmann 與 Born 2010 的回顧），所以要留給睡眠。</li><li><strong>明天早上只回想，不重讀</strong>：起床後蓋稿把 3 塊講一遍，卡住的那塊才看稿。</li></ol><h3 class="lbl">示範答案</h3><p>這只是其中一種排法：</p><div class="tbl wide" tabindex="0" role="region" aria-label="表格"><table><thead><tr><th scope="col">時間</th><th scope="col">做什麼</th><th scope="col">看稿還是不看稿</th></tr></thead><tbody><tr><td>19:00</td><td>把內容切成 3 塊、寫關鍵字卡</td><td>看稿</td></tr><tr><td>19:20</td><td>第 1 輪：只看關鍵字卡講一遍、計時 5 分鐘</td><td>不看稿</td></tr><tr><td>19:30</td><td>對稿、圈出漏講的地方、改講法</td><td>看稿</td></tr><tr><td>19:45</td><td>休息、吃東西、做別的事（手機可以看）</td><td>—</td></tr><tr><td>20:30</td><td>第 2 輪：連關鍵字卡都不看，從頭講一遍</td><td>不看稿</td></tr><tr><td>20:40</td><td>對稿，只補卡住的那一塊</td><td>看稿</td></tr><tr><td>21:30</td><td>第 3 輪：講給家人聽，請他照稿挑一題問你</td><td>不看稿</td></tr><tr><td>22:30 前</td><td>睡覺</td><td>—</td></tr></tbody></table></div><p>明天早上：起床後蓋稿講一遍 3 塊（5 分鐘），只看卡住的那一塊（3 分鐘），出門前看一眼關鍵字卡（2 分鐘）。</p><p>另外兩種路線：</p><ul><li>路線二（考試版）：把 2 課各切成 3～4 塊，每輪改成「白紙寫出每塊重點 → 翻書對 → 錯的抄到一張『明早必看』小紙條」，早上只看那張紙條。</li><li>路線三（時間很少版）：只排 2 輪不看稿，中間隔 1 小時，加上睡前不熬夜、早上 1 次回想。</li></ul><h3 class="lbl">常見卡點與怎麼解</h3><ul><li>「我只想一直看稿，不敢蓋起來。」上台時手上沒有稿，今晚不練蓋稿，就等於把第一次蓋稿留到台上。</li><li>「第 2 輪比第 1 輪還差，是不是白做了？」中間休息過，本來就會掉一點，這時拿出來最有練到。對完稿改好就好。</li><li>「越練越緊張，想熬夜多練幾輪。」多一輪不如睡飽。最後一輪做完就去睡。</li></ul><h3 class="lbl">再進一步</h3><p>把這份計畫存成你的「考前一天模板」，下次段考、面試、比賽前一天，直接換內容照用。學會強腦力 記憶超省力。</p></section>
+<section id="explain" class="explain" hidden><h2 class="explain-h"><span class="tag">講解五</span>考試或上台前一天的回想演練計畫</h2><div class="explain-video"><div class="vid"><iframe data-sbx-src="https://player.vimeo.com/video/1253999619?title=0&amp;byline=0&amp;portrait=0" title="記憶續航力｜講解五影片" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div><p class="textver-h"><b>文字版講解</b></p><h3 class="lbl">這題在練什麼</h3><p>排好前一晚的計畫，把「不看稿」先練過一遍。</p><h3 class="lbl">一步一步做給你看</h3><ol><li><strong>先分塊</strong>：用實戰三的遺忘曲線課文當上台內容，切成 3 塊：<ul><li>第 1 塊「實驗」：艾賓浩斯 1885 年、自己背無意義音節、量重背省下多少時間。</li><li>第 2 塊「數字」：20 分鐘將近六成、一天約三分之一、31 天約五分之一。</li><li>第 3 塊「所以呢」：剛學完忘最快、東西還在只是拿不出來、第 1 次複習放當天或隔天。</li></ul></li><li><strong>今晚分輪</strong>：每一輪都是「先蓋稿講 → 再看稿對 → 改錯」，輪和輪之間休息，讓它有一點點忘，再拿出來。</li><li><strong>最後一輪不要太晚</strong>：睡覺時大腦在整理今晚學的東西（Diekelmann 與 Born 2010 的回顧），所以要留給睡眠。</li><li><strong>明天早上只回想，不重讀</strong>：起床後蓋稿把 3 塊講一遍，卡住的那塊才看稿。</li></ol><h3 class="lbl">示範答案</h3><p>這只是其中一種排法：</p><div class="tbl wide" tabindex="0" role="region" aria-label="表格"><table><thead><tr><th scope="col">時間</th><th scope="col">做什麼</th><th scope="col">看稿還是不看稿</th></tr></thead><tbody><tr><td>19:00</td><td>把內容切成 3 塊、寫關鍵字卡</td><td>看稿</td></tr><tr><td>19:20</td><td>第 1 輪：只看關鍵字卡講一遍、計時 5 分鐘</td><td>不看稿</td></tr><tr><td>19:30</td><td>對稿、圈出漏講的地方、改講法</td><td>看稿</td></tr><tr><td>19:45</td><td>休息、吃東西、做別的事（手機可以看）</td><td>—</td></tr><tr><td>20:30</td><td>第 2 輪：連關鍵字卡都不看，從頭講一遍</td><td>不看稿</td></tr><tr><td>20:40</td><td>對稿，只補卡住的那一塊</td><td>看稿</td></tr><tr><td>21:30</td><td>第 3 輪：講給家人聽，請他照稿挑一題問你</td><td>不看稿</td></tr><tr><td>22:30 前</td><td>睡覺</td><td>—</td></tr></tbody></table></div><p>明天早上：起床後蓋稿講一遍 3 塊（5 分鐘），只看卡住的那一塊（3 分鐘），出門前看一眼關鍵字卡（2 分鐘）。</p><p>另外兩種路線：</p><ul><li>路線二（考試版）：把 2 課各切成 3～4 塊，每輪改成「白紙寫出每塊重點 → 翻書對 → 錯的抄到一張『明早必看』小紙條」，早上只看那張紙條。</li><li>路線三（時間很少版）：只排 2 輪不看稿，中間隔 1 小時，加上睡前不熬夜、早上 1 次回想。</li></ul><h3 class="lbl">常見卡點與怎麼解</h3><ul><li>「我只想一直看稿，不敢蓋起來。」上台時手上沒有稿，今晚不練蓋稿，就等於把第一次蓋稿留到台上。</li><li>「第 2 輪比第 1 輪還差，是不是白做了？」中間休息過，本來就會掉一點，這時拿出來最有練到。對完稿改好就好。</li><li>「越練越緊張，想熬夜多練幾輪。」多一輪不如睡飽。最後一輪做完就去睡。</li></ul><h3 class="lbl">再進一步</h3><p>把這份計畫存成你的「考前一天模板」，下次段考、面試、比賽前一天，直接換內容照用。學會強腦力 記憶超省力。</p></section>
 <div class="donebar"><p>這一篇做完、講解也看過了，就把它記下來。</p><button type="button" class="btn ghost" data-done-btn aria-pressed="false">標記為完成</button></div>
 <div class="clearpage no-print"><button type="button" class="linkbtn" data-clear-page>清除這一頁的作答</button></div>
 <nav class="pager" aria-label="上一篇、下一篇"><a href="/brain-limit/memory-power/practice-4.html"><small>上一篇</small><b>實戰四　排一張一週的間隔複習表</b></a><a class="next" href="/brain-limit/memory-power/index.html"><small>全部做完</small><b>回到記憶續航力主題首頁</b></a></nav>
@@ -759,12 +769,56 @@ const gate=document.getElementById('sbx-gate'),lab=document.getElementById('sbx-
 const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 // 本機測試開關（localStorage sbx_lab_test = anon／nobuy／buy）：hostname 不是 localhost／127.0.0.1 一律無效
 let TEST=null;
-if(LOCAL){try{TEST=localStorage.getItem('sbx_lab_test');}catch(e){}if(!['anon','nobuy','buy'].includes(TEST))TEST=null;}
+if(LOCAL){try{const q=new URLSearchParams(location.search);if(['anon','nobuy','buy'].includes(q.get('sbx_test')))localStorage.setItem('sbx_lab_test',q.get('sbx_test'));if(q.get('sbx_reset')==='1')localStorage.removeItem('sbx_cf:local-test:'+COURSE_ID);TEST=localStorage.getItem('sbx_lab_test');}catch(e){}if(!['anon','nobuy','buy'].includes(TEST))TEST=null;}
 if(TEST){const b=document.createElement('div');b.className='sbx-test';b.textContent='本機測試模式：'+TEST;document.body.appendChild(b);}
 let sb=null;
 const toLogin=()=>location.replace('/login.html?next='+encodeURIComponent(location.href));
-const open=()=>{gate.remove();lab.hidden=false;window.dispatchEvent(new Event('resize'));
+// Vimeo 一律等門禁（和確認窗）過了才設 src，沒按確定不載入影片；fresh＝剛按確定，理論影片自動播
+const open=(fresh)=>{gate.remove();lab.hidden=false;
+  document.querySelectorAll('iframe[data-sbx-src]').forEach(f=>{let u=f.getAttribute('data-sbx-src');if(fresh&&f.closest('.theory-video'))u+='&autoplay=1';f.src=u;f.removeAttribute('data-sbx-src');});
+  window.dispatchEvent(new Event('resize'));
   if(location.hash){const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView();}};
+// 退費規則「上課未超過六分之一」靠這份紀錄算（老闆 11-30／12-14）：理論頁、實戰頁各算一章，第一次打開要按「確定」才載入，按過就算上過。
+// 寫入失敗也照樣讓學員看課，只在主控台留錯誤；本機記一份，同一台瀏覽器不會因為寫入失敗一直被問。本機測試模式只記在瀏覽器、不寫資料庫。
+const UNIT=(()=>{const t=document.body.dataset.topic||'',p=document.body.dataset.page||'';return /^[a-z-]+$/.test(t)&&/^(theory|p[1-5])$/.test(p)?t+'/'+p:'';})();
+const UNIT_TITLE=document.title.replace(/｜(腦力極限-初階課|強腦力)/g,'');
+const leave=()=>{let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(e){}
+  if(same&&history.length>1)history.back();else location.href='/brain-limit/'+document.body.dataset.topic+'/index.html';};
+const ask=()=>new Promise(res=>{
+  const ov=document.createElement('div');ov.className='cf-ov';
+  ov.innerHTML='<div class="cf-box" role="dialog" aria-modal="true" aria-labelledby="cfT"><p class="cf-ch"></p><h2 class="cf-t" id="cfT">衝啊！繼續下一章！</h2><div class="cf-btns"><button type="button" class="cf-go">確定</button><button type="button" class="cf-no">先不要</button></div></div>';
+  ov.querySelector('.cf-ch').textContent=UNIT_TITLE;
+  const done=(ok)=>{document.removeEventListener('keydown',key,true);ov.remove();res(ok);};
+  const key=(e)=>{if(e.key==='Escape'){e.preventDefault();done(false);}else if(e.key==='Tab'){const b=[...ov.querySelectorAll('button')],i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?b.length-1:1))%b.length].focus();}};
+  ov.querySelector('.cf-go').onclick=()=>done(true);
+  ov.querySelector('.cf-no').onclick=()=>done(false);
+  document.addEventListener('keydown',key,true);
+  document.body.appendChild(ov);
+  ov.querySelector('.cf-go').focus({preventScroll:true});
+});
+const unitGate=async(uid)=>{
+  if(!UNIT)return open(false);
+  const store='sb_cf:'+uid+':'+COURSE_ID;let keys=[];
+  try{keys=JSON.parse(localStorage.getItem(store)||'[]');}catch(e){}
+  if(!Array.isArray(keys))keys=[];
+  if(keys.includes(UNIT))return open(false);
+  if(!TEST){
+    try{
+      const {data,error}=await sb.from('lesson_confirms').select('chapter_key').eq('course_id',COURSE_ID).eq('chapter_key',UNIT);
+      if(error)throw error;
+      if(data&&data.length)return open(false);
+    }catch(e){console.error('[lesson_confirms] 讀取已確認章節失敗（不影響看課）',e);}
+  }
+  gate.innerHTML='';
+  if(!(await ask()))return leave();
+  keys.push(UNIT);try{localStorage.setItem(store,JSON.stringify(keys));}catch(e){}
+  if(!TEST){
+    sb.from('lesson_confirms').insert({course_id:COURSE_ID,chapter_key:UNIT,chapter_title:UNIT_TITLE.slice(0,200)})
+      .then(({error})=>{if(error&&error.code!=='23505'&&!/duplicate|unique/i.test(error.message||''))console.error('[lesson_confirms] 寫入失敗（不影響看課）',error);})
+      .catch(e=>console.error('[lesson_confirms] 寫入失敗（不影響看課）',e));
+  }
+  open(true);
+};
 const card=(ic,h,p,btns)=>{gate.innerHTML='<div class="sbx-lock"><div class="ic">'+ic+'</div><h2>'+h+'</h2><p>'+p+'</p><div class="sbx-btns">'+btns+'</div></div>';};
 const deny=()=>card('🔒','這是《腦力極限-初階課》學員內容','開通《腦力極限-初階課》就能看。',
   '<a class="sbx-btn main" href="/course-brain-training-basic.html">看《腦力極限-初階課》介紹 →</a><a class="sbx-btn ghost" href="/member.html">回我的課程</a>');
@@ -776,9 +830,9 @@ document.querySelectorAll('[data-sbx-logout]').forEach(a=>a.addEventListener('cl
   location.href='/login.html';
 }));
 // 網路卡住時不讓學員一直看轉圈：20 秒還沒結果就先顯示「暫時無法確認」，之後結果回來照樣蓋過去
-setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock'))oops();},20000);
+setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock')&&!document.querySelector('.cf-ov'))oops();},20000);
 (async()=>{
-  if(TEST){if(TEST==='anon')return toLogin();return TEST==='buy'?open():deny();}
+  if(TEST){if(TEST==='anon')return toLogin();return TEST==='buy'?unitGate('local-test'):deny();}
   try{
     const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
     sb=createClient('https://gfuqizxzihgydzyqywun.supabase.co','sb_publishable_4OkL-CDoS542x8odCTWbtQ_DzKR7dMv');
@@ -794,7 +848,7 @@ setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock'
     }
     const hit=(id)=>id===COURSE_ID||GIFT.some(g=>g.endsWith('*')?String(id).startsWith(g.slice(0,-1)):g===id);
     const owned=ids.some(hit);
-    owned?open():deny();
+    owned?unitGate(session.user.id):deny();
   }catch(e){oops();}
 })();
 </script>

@@ -439,6 +439,16 @@ td .blank{width:100%;min-width:4.5em;}
 .sbx-btn.main{color:#fff;background:linear-gradient(135deg,#16B0A8,#0d8a83);box-shadow:0 12px 28px rgba(22,176,168,.32);}
 .sbx-btn.ghost{background:var(--paper-2);color:var(--indigo);}
 .sbx-test{position:fixed;left:10px;bottom:10px;z-index:99;background:#b3261e;color:#fff;font-size:12px;padding:4px 10px;border-radius:8px;}
+.cf-ov{position:fixed;inset:0;z-index:9995;background:rgba(21,23,49,.55);display:flex;align-items:center;justify-content:center;padding:20px;animation:cfIn .2s ease;}
+.cf-box{width:min(420px,100%);background:var(--paper);border-radius:24px;padding:34px 24px 22px;text-align:center;box-shadow:0 24px 60px rgba(21,23,49,.3);border-top:6px solid var(--orange);}
+.cf-ch{font-size:14px;color:var(--ink-soft);margin:0 0 6px;overflow-wrap:anywhere;}
+.cf-t{font-family:var(--round);font-weight:800;font-size:clamp(28px,7.4vw,36px);line-height:1.3;color:var(--indigo);margin:0 0 24px;}
+.cf-btns{display:flex;flex-direction:column;gap:8px;}
+.cf-go{min-height:56px;font-family:var(--round);font-weight:800;font-size:19px;color:#fff;background:linear-gradient(135deg,#FFB020,#FF8A3D);border:0;border-radius:40px;cursor:pointer;box-shadow:0 12px 28px rgba(255,138,61,.32);}
+.cf-no{min-height:48px;font-family:var(--sans);font-weight:700;font-size:15px;color:var(--ink-soft);background:none;border:0;border-radius:40px;cursor:pointer;}
+.cf-go:focus-visible,.cf-no:focus-visible{outline:3px solid var(--teal);outline-offset:3px;}
+@keyframes cfIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.cf-ov{animation:none}}
 /* ── 社群追蹤按鈕（頁尾）── */
 .sb-social{width:100%;flex-basis:100%;max-width:1180px;margin:0 auto 26px;padding:0 22px 22px;box-sizing:border-box;border-bottom:1px solid rgba(140,140,155,.28);text-align:center;}
 .sb-social.sb-alone{border-bottom:0;border-top:1px solid rgba(140,140,155,.25);margin:34px auto 0;padding:26px 22px 4px;}
@@ -465,7 +475,7 @@ td .blank{width:100%;min-width:4.5em;}
 <article class="prose">
 <h2 class="lbl">情境</h2><p>社會課本寫：台灣有五大山脈——中央山脈、雪山山脈、玉山山脈、阿里山山脈、海岸山脈。考卷常常問「台灣五大山脈有哪些」，你家孩子每次都漏掉一兩個。這一篇用最入門的「放到位置上」：把 5 個山脈的替身，放到你身體的 5 個位置上。</p><h2 class="lbl">你的任務</h2><ol><li>替 5 個山脈各找一個替身（聲音像、長得像、意思代表都可以）。</li><li>照順序放到你身體的 5 個位置：頭頂、鼻子、嘴巴、肩膀、膝蓋。每個位置上的畫面都要撞在一起。</li><li>計時結束後先不要往上看，從頭頂往下「摸」一遍，寫出 5 個山脈；再回答跳著問的問題。</li></ol><section class="work"><h2 class="lbl">作答區</h2><div class="coverable" id="p4-cv1"><div class="cv-in"><div class="tbl wide" tabindex="0" role="region" aria-label="表格"><table><thead><tr><th scope="col">位置</th><th scope="col">山脈</th><th scope="col">我的替身</th><th scope="col">放在這個位置的畫面</th></tr></thead><tbody><tr><td>1 頭頂</td><td>中央山脈</td><td><input class="blank" type="text" data-w="blank" data-k="b-bo6j2l" aria-label="填空"></td><td><input class="blank" type="text" data-w="blank" data-k="b-bo6j2l-2" aria-label="填空"></td></tr><tr><td>2 鼻子</td><td>雪山山脈</td><td><input class="blank" type="text" data-w="blank" data-k="b-vruuq4" aria-label="填空"></td><td><input class="blank" type="text" data-w="blank" data-k="b-vruuq4-2" aria-label="填空"></td></tr><tr><td>3 嘴巴</td><td>玉山山脈</td><td><input class="blank" type="text" data-w="blank" data-k="b-sbqdn3" aria-label="填空"></td><td><input class="blank" type="text" data-w="blank" data-k="b-sbqdn3-2" aria-label="填空"></td></tr><tr><td>4 肩膀</td><td>阿里山山脈</td><td><input class="blank" type="text" data-w="blank" data-k="b-1cfepam" aria-label="填空"></td><td><input class="blank" type="text" data-w="blank" data-k="b-1cfepam-2" aria-label="填空"></td></tr><tr><td>5 膝蓋</td><td>海岸山脈</td><td><input class="blank" type="text" data-w="blank" data-k="b-kwgqh5" aria-label="填空"></td><td><input class="blank" type="text" data-w="blank" data-k="b-kwgqh5-2" aria-label="填空"></td></tr></tbody></table></div></div><p class="cv-shut">這段已經收起來了，先憑記憶作答。</p></div><div class="w-box w-timer" data-w="timer" data-k="m-1g5bh2a" data-sec="240"><div class="w-top"><span class="w-title">計時 4 分鐘</span><span class="clock" role="timer"></span><button type="button" class="mini" data-act="go">開始</button><button type="button" class="mini" data-act="reset">重設</button></div><div class="tbar"><i></i></div><div class="over" role="alert" hidden>時間到！</div></div><div class="w-cover" data-w="cover" data-k="v-zc3lfn" data-target="p4-cv1" id="p4-cv1-at"><p class="w-hint">時間到，先不要往上看表格，直接從頭頂往下寫</p><button type="button" class="btn ghost cv-close">我看完了，收起上面的內容，開始作答</button><p class="cv-done" hidden>上面的內容已經收起來了。<button type="button" class="linkbtn cv-relook">再看一次（會記一次）</button><span class="cv-count"></span></p></div><p>從頭頂往下，寫出 5 個山脈：</p><div class="w-ans" data-w="ans" data-k="a-1ywwmh5"><textarea rows="3" style="--rows:3" aria-label="從頭頂往下，寫出 5 個山脈：" placeholder="在這裡寫下你的答案"></textarea><div class="w-row"><span class="saved" aria-live="polite"></span></div></div><div class="w-reveal" data-w="reveal"><button type="button" class="mini" aria-expanded="false">對答案</button><div class="rv" hidden><b>參考答案</b>中央山脈、雪山山脈、玉山山脈、阿里山山脈、海岸山脈</div></div><p>跳著問：放在肩膀的是哪一個？放在鼻子的是哪一個？</p><div class="w-ans" data-w="ans" data-k="a-1erfkzm"><textarea rows="1" style="--rows:1" aria-label="跳著問：放在肩膀的是哪一個？放在鼻子的是哪一個？" placeholder="在這裡寫下你的答案"></textarea><div class="w-row"><span class="saved" aria-live="polite"></span></div></div><div class="w-reveal" data-w="reveal"><button type="button" class="mini" aria-expanded="false">對答案</button><div class="rv" hidden><b>參考答案</b>阿里山山脈、雪山山脈</div></div><p>想再練一次：換成你家的 5 個位置（大門、鞋櫃、沙發、餐桌、冰箱），把同樣 5 個替身重新放一次，畫好後打勾。</p><div class="w-check" data-w="check" data-k="c-l6l3vq" role="group" aria-label="勾選"><label><input type="checkbox"> 我在家裡的 5 個位置放好了</label><label><input type="checkbox"> 我閉上眼睛走一遍，5 個都找得到</label></div></section><details class="stuck"><summary>卡住時看這裡</summary><div class="in"><ul><li>山脈名稱裡本來就有看得到的字：雪、玉、海岸。先從這三個下手，剩下兩個再找替身。</li><li>放到位置上，不是輕輕擺著：東西要在那個位置上「發生一件事」，例如壓住、噴出來、卡住。</li></ul></div></details>
 <div class="gate no-print"><h2>做完了嗎？</h2><p>先自己做完再看講解，效果最好。想先看也可以，不會擋你。</p><button type="button" class="btn" id="explain-btn" aria-expanded="false" aria-controls="explain">我做完了，看講解</button></div>
-<section id="explain" class="explain" hidden><h2 class="explain-h"><span class="tag">講解四</span>課本知識：台灣五大山脈＋位置法入門</h2><div class="explain-video"><div class="vid"><iframe src="https://player.vimeo.com/video/1253999266?title=0&amp;byline=0&amp;portrait=0" title="冠軍記憶學｜講解四影片" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div><p class="textver-h"><b>文字版講解</b></p><p><strong>這題在練什麼：</strong>把五大山脈放到你身上，跳著問也答得出來。</p><h3 class="lbl">一步一步做給你看</h3><ol><li>先找替身。名稱裡有看得到的字，就直接用：雪、玉、海岸。</li><li>剩下的找替身：「中央」用<strong>意思代表的</strong>——正中央插著一根旗桿；「阿里山」用你可能看過照片的阿里山小火車。</li><li>照順序放到身體的位置上，而且每一格都要撞：<ul><li>頭頂：一根旗桿從你的頭頂正中央插上去，旗子飄啊飄（中央山脈）。</li><li>鼻子：一大坨雪塞住你的鼻孔，冰到你打噴嚏（雪山山脈）。</li><li>嘴巴：你咬到一塊綠色的玉，牙齒「叩」一聲（玉山山脈）。</li><li>肩膀：一列小火車嘟嘟嘟開上你的肩膀（阿里山山脈）。</li><li>膝蓋：海浪一波一波打在你的膝蓋上，濕答答（海岸山脈）。</li></ul></li><li>蓋起來，從頭頂往下「摸」一遍：頭頂有旗桿、鼻子有雪、嘴巴有玉、肩膀有火車、膝蓋有海浪。</li><li>跳著問也不用從頭背：肩膀？火車，阿里山山脈。</li></ol><h3 class="lbl">示範答案（這只是其中一種，你自己想的最好記）</h3><ul><li>路線一：身體位置（上面的示範）。</li><li>路線二：你家位置——大門上插一面旗（中央）、鞋櫃裡塞滿雪（雪山）、沙發上坐著一塊會發光的玉（玉山）、餐桌被小火車開過去（阿里山）、冰箱一打開海浪衝出來（海岸）。</li><li>路線三：不用位置，直接串成鏈——旗桿插進雪堆，雪堆融化露出一塊玉，玉滾上小火車，小火車開進海裡。</li></ul><p>正解：中央山脈、雪山山脈、玉山山脈、阿里山山脈、海岸山脈。肩膀＝阿里山山脈；鼻子＝雪山山脈。</p><h3 class="lbl">常見卡點與怎麼解</h3><ul><li><strong>位置的順序自己都會搞混。</strong>位置一定要選順序固定、閉上眼睛走得出來的，身體由上往下就很穩。</li><li><strong>只記得「有一個山」，想不起是哪個山。</strong>替身要能把名字帶回來：玉→玉山，雪→雪山。替身太籠統（例如「一座山」）就換掉。</li><li><strong>畫面只是擺在位置上。</strong>要讓東西跟位置發生一件事：塞住、咬到、開上去、打在上面。</li></ul><p><strong>再進一步：</strong>這一招進階的用法，就是把更多位置排成一條固定路線（記憶宮殿）。現在先用身體的 5 個位置，記你明天要帶的 5 樣東西試試看。</p></section>
+<section id="explain" class="explain" hidden><h2 class="explain-h"><span class="tag">講解四</span>課本知識：台灣五大山脈＋位置法入門</h2><div class="explain-video"><div class="vid"><iframe data-sbx-src="https://player.vimeo.com/video/1253999266?title=0&amp;byline=0&amp;portrait=0" title="冠軍記憶學｜講解四影片" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div><p class="textver-h"><b>文字版講解</b></p><p><strong>這題在練什麼：</strong>把五大山脈放到你身上，跳著問也答得出來。</p><h3 class="lbl">一步一步做給你看</h3><ol><li>先找替身。名稱裡有看得到的字，就直接用：雪、玉、海岸。</li><li>剩下的找替身：「中央」用<strong>意思代表的</strong>——正中央插著一根旗桿；「阿里山」用你可能看過照片的阿里山小火車。</li><li>照順序放到身體的位置上，而且每一格都要撞：<ul><li>頭頂：一根旗桿從你的頭頂正中央插上去，旗子飄啊飄（中央山脈）。</li><li>鼻子：一大坨雪塞住你的鼻孔，冰到你打噴嚏（雪山山脈）。</li><li>嘴巴：你咬到一塊綠色的玉，牙齒「叩」一聲（玉山山脈）。</li><li>肩膀：一列小火車嘟嘟嘟開上你的肩膀（阿里山山脈）。</li><li>膝蓋：海浪一波一波打在你的膝蓋上，濕答答（海岸山脈）。</li></ul></li><li>蓋起來，從頭頂往下「摸」一遍：頭頂有旗桿、鼻子有雪、嘴巴有玉、肩膀有火車、膝蓋有海浪。</li><li>跳著問也不用從頭背：肩膀？火車，阿里山山脈。</li></ol><h3 class="lbl">示範答案（這只是其中一種，你自己想的最好記）</h3><ul><li>路線一：身體位置（上面的示範）。</li><li>路線二：你家位置——大門上插一面旗（中央）、鞋櫃裡塞滿雪（雪山）、沙發上坐著一塊會發光的玉（玉山）、餐桌被小火車開過去（阿里山）、冰箱一打開海浪衝出來（海岸）。</li><li>路線三：不用位置，直接串成鏈——旗桿插進雪堆，雪堆融化露出一塊玉，玉滾上小火車，小火車開進海裡。</li></ul><p>正解：中央山脈、雪山山脈、玉山山脈、阿里山山脈、海岸山脈。肩膀＝阿里山山脈；鼻子＝雪山山脈。</p><h3 class="lbl">常見卡點與怎麼解</h3><ul><li><strong>位置的順序自己都會搞混。</strong>位置一定要選順序固定、閉上眼睛走得出來的，身體由上往下就很穩。</li><li><strong>只記得「有一個山」，想不起是哪個山。</strong>替身要能把名字帶回來：玉→玉山，雪→雪山。替身太籠統（例如「一座山」）就換掉。</li><li><strong>畫面只是擺在位置上。</strong>要讓東西跟位置發生一件事：塞住、咬到、開上去、打在上面。</li></ul><p><strong>再進一步：</strong>這一招進階的用法，就是把更多位置排成一條固定路線（記憶宮殿）。現在先用身體的 5 個位置，記你明天要帶的 5 樣東西試試看。</p></section>
 <div class="donebar"><p>這一篇做完、講解也看過了，就把它記下來。</p><button type="button" class="btn ghost" data-done-btn aria-pressed="false">標記為完成</button></div>
 <div class="clearpage no-print"><button type="button" class="linkbtn" data-clear-page>清除這一頁的作答</button></div>
 <nav class="pager" aria-label="上一篇、下一篇"><a href="/brain-limit/association-memory/practice-3.html"><small>上一篇</small><b>實戰三　新環境認人：5 位的稱呼一次叫對</b></a><a class="next" href="/brain-limit/association-memory/practice-5.html"><small>下一篇</small><b>實戰五　數字：年代、高度、密碼，一次搞定</b></a></nav>
@@ -759,12 +769,56 @@ const gate=document.getElementById('sbx-gate'),lab=document.getElementById('sbx-
 const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 // 本機測試開關（localStorage sbx_lab_test = anon／nobuy／buy）：hostname 不是 localhost／127.0.0.1 一律無效
 let TEST=null;
-if(LOCAL){try{TEST=localStorage.getItem('sbx_lab_test');}catch(e){}if(!['anon','nobuy','buy'].includes(TEST))TEST=null;}
+if(LOCAL){try{const q=new URLSearchParams(location.search);if(['anon','nobuy','buy'].includes(q.get('sbx_test')))localStorage.setItem('sbx_lab_test',q.get('sbx_test'));if(q.get('sbx_reset')==='1')localStorage.removeItem('sbx_cf:local-test:'+COURSE_ID);TEST=localStorage.getItem('sbx_lab_test');}catch(e){}if(!['anon','nobuy','buy'].includes(TEST))TEST=null;}
 if(TEST){const b=document.createElement('div');b.className='sbx-test';b.textContent='本機測試模式：'+TEST;document.body.appendChild(b);}
 let sb=null;
 const toLogin=()=>location.replace('/login.html?next='+encodeURIComponent(location.href));
-const open=()=>{gate.remove();lab.hidden=false;window.dispatchEvent(new Event('resize'));
+// Vimeo 一律等門禁（和確認窗）過了才設 src，沒按確定不載入影片；fresh＝剛按確定，理論影片自動播
+const open=(fresh)=>{gate.remove();lab.hidden=false;
+  document.querySelectorAll('iframe[data-sbx-src]').forEach(f=>{let u=f.getAttribute('data-sbx-src');if(fresh&&f.closest('.theory-video'))u+='&autoplay=1';f.src=u;f.removeAttribute('data-sbx-src');});
+  window.dispatchEvent(new Event('resize'));
   if(location.hash){const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView();}};
+// 退費規則「上課未超過六分之一」靠這份紀錄算（老闆 11-30／12-14）：理論頁、實戰頁各算一章，第一次打開要按「確定」才載入，按過就算上過。
+// 寫入失敗也照樣讓學員看課，只在主控台留錯誤；本機記一份，同一台瀏覽器不會因為寫入失敗一直被問。本機測試模式只記在瀏覽器、不寫資料庫。
+const UNIT=(()=>{const t=document.body.dataset.topic||'',p=document.body.dataset.page||'';return /^[a-z-]+$/.test(t)&&/^(theory|p[1-5])$/.test(p)?t+'/'+p:'';})();
+const UNIT_TITLE=document.title.replace(/｜(腦力極限-初階課|強腦力)/g,'');
+const leave=()=>{let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(e){}
+  if(same&&history.length>1)history.back();else location.href='/brain-limit/'+document.body.dataset.topic+'/index.html';};
+const ask=()=>new Promise(res=>{
+  const ov=document.createElement('div');ov.className='cf-ov';
+  ov.innerHTML='<div class="cf-box" role="dialog" aria-modal="true" aria-labelledby="cfT"><p class="cf-ch"></p><h2 class="cf-t" id="cfT">衝啊！繼續下一章！</h2><div class="cf-btns"><button type="button" class="cf-go">確定</button><button type="button" class="cf-no">先不要</button></div></div>';
+  ov.querySelector('.cf-ch').textContent=UNIT_TITLE;
+  const done=(ok)=>{document.removeEventListener('keydown',key,true);ov.remove();res(ok);};
+  const key=(e)=>{if(e.key==='Escape'){e.preventDefault();done(false);}else if(e.key==='Tab'){const b=[...ov.querySelectorAll('button')],i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?b.length-1:1))%b.length].focus();}};
+  ov.querySelector('.cf-go').onclick=()=>done(true);
+  ov.querySelector('.cf-no').onclick=()=>done(false);
+  document.addEventListener('keydown',key,true);
+  document.body.appendChild(ov);
+  ov.querySelector('.cf-go').focus({preventScroll:true});
+});
+const unitGate=async(uid)=>{
+  if(!UNIT)return open(false);
+  const store='sb_cf:'+uid+':'+COURSE_ID;let keys=[];
+  try{keys=JSON.parse(localStorage.getItem(store)||'[]');}catch(e){}
+  if(!Array.isArray(keys))keys=[];
+  if(keys.includes(UNIT))return open(false);
+  if(!TEST){
+    try{
+      const {data,error}=await sb.from('lesson_confirms').select('chapter_key').eq('course_id',COURSE_ID).eq('chapter_key',UNIT);
+      if(error)throw error;
+      if(data&&data.length)return open(false);
+    }catch(e){console.error('[lesson_confirms] 讀取已確認章節失敗（不影響看課）',e);}
+  }
+  gate.innerHTML='';
+  if(!(await ask()))return leave();
+  keys.push(UNIT);try{localStorage.setItem(store,JSON.stringify(keys));}catch(e){}
+  if(!TEST){
+    sb.from('lesson_confirms').insert({course_id:COURSE_ID,chapter_key:UNIT,chapter_title:UNIT_TITLE.slice(0,200)})
+      .then(({error})=>{if(error&&error.code!=='23505'&&!/duplicate|unique/i.test(error.message||''))console.error('[lesson_confirms] 寫入失敗（不影響看課）',error);})
+      .catch(e=>console.error('[lesson_confirms] 寫入失敗（不影響看課）',e));
+  }
+  open(true);
+};
 const card=(ic,h,p,btns)=>{gate.innerHTML='<div class="sbx-lock"><div class="ic">'+ic+'</div><h2>'+h+'</h2><p>'+p+'</p><div class="sbx-btns">'+btns+'</div></div>';};
 const deny=()=>card('🔒','這是《腦力極限-初階課》學員內容','開通《腦力極限-初階課》就能看。',
   '<a class="sbx-btn main" href="/course-brain-training-basic.html">看《腦力極限-初階課》介紹 →</a><a class="sbx-btn ghost" href="/member.html">回我的課程</a>');
@@ -776,9 +830,9 @@ document.querySelectorAll('[data-sbx-logout]').forEach(a=>a.addEventListener('cl
   location.href='/login.html';
 }));
 // 網路卡住時不讓學員一直看轉圈：20 秒還沒結果就先顯示「暫時無法確認」，之後結果回來照樣蓋過去
-setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock'))oops();},20000);
+setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock')&&!document.querySelector('.cf-ov'))oops();},20000);
 (async()=>{
-  if(TEST){if(TEST==='anon')return toLogin();return TEST==='buy'?open():deny();}
+  if(TEST){if(TEST==='anon')return toLogin();return TEST==='buy'?unitGate('local-test'):deny();}
   try{
     const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
     sb=createClient('https://gfuqizxzihgydzyqywun.supabase.co','sb_publishable_4OkL-CDoS542x8odCTWbtQ_DzKR7dMv');
@@ -794,7 +848,7 @@ setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock'
     }
     const hit=(id)=>id===COURSE_ID||GIFT.some(g=>g.endsWith('*')?String(id).startsWith(g.slice(0,-1)):g===id);
     const owned=ids.some(hit);
-    owned?open():deny();
+    owned?unitGate(session.user.id):deny();
   }catch(e){oops();}
 })();
 </script>

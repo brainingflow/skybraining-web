@@ -439,6 +439,16 @@ td .blank{width:100%;min-width:4.5em;}
 .sbx-btn.main{color:#fff;background:linear-gradient(135deg,#16B0A8,#0d8a83);box-shadow:0 12px 28px rgba(22,176,168,.32);}
 .sbx-btn.ghost{background:var(--paper-2);color:var(--indigo);}
 .sbx-test{position:fixed;left:10px;bottom:10px;z-index:99;background:#b3261e;color:#fff;font-size:12px;padding:4px 10px;border-radius:8px;}
+.cf-ov{position:fixed;inset:0;z-index:9995;background:rgba(21,23,49,.55);display:flex;align-items:center;justify-content:center;padding:20px;animation:cfIn .2s ease;}
+.cf-box{width:min(420px,100%);background:var(--paper);border-radius:24px;padding:34px 24px 22px;text-align:center;box-shadow:0 24px 60px rgba(21,23,49,.3);border-top:6px solid var(--orange);}
+.cf-ch{font-size:14px;color:var(--ink-soft);margin:0 0 6px;overflow-wrap:anywhere;}
+.cf-t{font-family:var(--round);font-weight:800;font-size:clamp(28px,7.4vw,36px);line-height:1.3;color:var(--indigo);margin:0 0 24px;}
+.cf-btns{display:flex;flex-direction:column;gap:8px;}
+.cf-go{min-height:56px;font-family:var(--round);font-weight:800;font-size:19px;color:#fff;background:linear-gradient(135deg,#FFB020,#FF8A3D);border:0;border-radius:40px;cursor:pointer;box-shadow:0 12px 28px rgba(255,138,61,.32);}
+.cf-no{min-height:48px;font-family:var(--sans);font-weight:700;font-size:15px;color:var(--ink-soft);background:none;border:0;border-radius:40px;cursor:pointer;}
+.cf-go:focus-visible,.cf-no:focus-visible{outline:3px solid var(--teal);outline-offset:3px;}
+@keyframes cfIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.cf-ov{animation:none}}
 /* ── 社群追蹤按鈕（頁尾）── */
 .sb-social{width:100%;flex-basis:100%;max-width:1180px;margin:0 auto 26px;padding:0 22px 22px;box-sizing:border-box;border-bottom:1px solid rgba(140,140,155,.28);text-align:center;}
 .sb-social.sb-alone{border-bottom:0;border-top:1px solid rgba(140,140,155,.25);margin:34px auto 0;padding:26px 22px 4px;}
@@ -465,7 +475,7 @@ td .blank{width:100%;min-width:4.5em;}
 <article class="prose">
 <h2 class="lbl">情境</h2><p>這週一晚上，你（或你家孩子）學了 20 個英文單字，下週一早上第一節要小考。你每天晚上能撥出來複習單字的時間只有 10 分鐘，週三晚上還有補習，那天不能排。你要用最少的時間，讓這 20 個字在下週一還拿得出來。</p><h2 class="lbl">你的任務</h2><ol><li>在下表排出你要複習的日子（打 ✓），除了週一學的那次，最多再排 4 次。</li><li>在表格「10 分鐘怎麼做」那一列，寫出每一次你要怎麼做（提示：考自己，不是重看）。</li><li>如果週四臨時有事沒複習到，你會怎麼調整？</li></ol><section class="work"><h2 class="lbl">作答區</h2><div class="tbl wide" tabindex="0" role="region" aria-label="表格"><table><thead><tr><th scope="col"></th><th scope="col">週一</th><th scope="col">週二</th><th scope="col">週三</th><th scope="col">週四</th><th scope="col">週五</th><th scope="col">週六</th><th scope="col">週日</th><th scope="col">下週一</th></tr></thead><tbody><tr><td>要做的事</td><td>學 20 個字</td><td><input class="blank" type="text" data-w="blank" data-k="b-poc6ll" aria-label="填空"></td><td>補習（不能排）</td><td><input class="blank" type="text" data-w="blank" data-k="b-poc6ll-2" aria-label="填空"></td><td><input class="blank" type="text" data-w="blank" data-k="b-poc6ll-3" aria-label="填空"></td><td><input class="blank" type="text" data-w="blank" data-k="b-poc6ll-4" aria-label="填空"></td><td><input class="blank" type="text" data-w="blank" data-k="b-poc6ll-5" aria-label="填空"></td><td>小考</td></tr><tr><td>10 分鐘怎麼做</td><td><input class="blank" type="text" data-w="blank" data-k="b-m5dy7c" aria-label="填空"></td><td><input class="blank" type="text" data-w="blank" data-k="b-m5dy7c-2" aria-label="填空"></td><td>—</td><td><input class="blank" type="text" data-w="blank" data-k="b-m5dy7c-3" aria-label="填空"></td><td><input class="blank" type="text" data-w="blank" data-k="b-m5dy7c-4" aria-label="填空"></td><td><input class="blank" type="text" data-w="blank" data-k="b-m5dy7c-5" aria-label="填空"></td><td><input class="blank" type="text" data-w="blank" data-k="b-m5dy7c-6" aria-label="填空"></td><td>—</td></tr><tr><td>考自己答對幾個</td><td><input class="blank" type="text" data-w="blank" data-k="b-16bvunf" aria-label="填空"></td><td><input class="blank" type="text" data-w="blank" data-k="b-16bvunf-2" aria-label="填空"></td><td>—</td><td><input class="blank" type="text" data-w="blank" data-k="b-16bvunf-3" aria-label="填空"></td><td><input class="blank" type="text" data-w="blank" data-k="b-16bvunf-4" aria-label="填空"></td><td><input class="blank" type="text" data-w="blank" data-k="b-16bvunf-5" aria-label="填空"></td><td><input class="blank" type="text" data-w="blank" data-k="b-16bvunf-6" aria-label="填空"></td><td>—</td></tr></tbody></table></div><p>第 3 題：週四沒複習到，我會</p><div class="w-ans" data-w="ans" data-k="a-1va8sjd"><textarea rows="3" style="--rows:3" aria-label="第 3 題：週四沒複習到，我會" placeholder="在這裡寫下你的答案"></textarea><div class="w-row"><span class="saved" aria-live="polite"></span></div></div></section><details class="stuck"><summary>卡住時看這裡</summary><div class="in"><ul><li>第 1 次複習要多快？回去看理論篇的觀念四與「為什麼有用」第 4 點：一週後要考，間隔大約一週的 20%～40%。</li><li>每次複習，先蓋住中文、看英文寫意思；再蓋住英文、看中文拼出來。答錯的那幾個圈起來，下次先考。</li></ul></div></details>
 <div class="gate no-print"><h2>做完了嗎？</h2><p>先自己做完再看講解，效果最好。想先看也可以，不會擋你。</p><button type="button" class="btn" id="explain-btn" aria-expanded="false" aria-controls="explain">我做完了，看講解</button></div>
-<section id="explain" class="explain" hidden><h2 class="explain-h"><span class="tag">講解四</span>排一張一週的間隔複習表</h2><div class="explain-video"><div class="vid"><iframe src="https://player.vimeo.com/video/1253999690?title=0&amp;byline=0&amp;portrait=0" title="記憶續航力｜講解四影片" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div><p class="textver-h"><b>文字版講解</b></p><h3 class="lbl">這題在練什麼</h3><p>每天 10 分鐘排好複習，讓單字撐到小考那天。</p><h3 class="lbl">一步一步做給你看</h3><ol><li><strong>第 1 次複習放當天或隔天</strong>：這是 Sky 老師的建議，因為剛學完那段忘得最快（遺忘曲線）。週一學完，當晚睡前或週二就先考一次。</li><li><strong>對照研究抓間隔</strong>：Cepeda 等人 2008 年的研究（對象是成人，材料是冷知識）發現，一週後要考，最好的複習間隔大約是一週的 20%～40%。算一下：7 × 0.2 = 1.4 天，7 × 0.4 = 2.8 天，也就是大約隔一天半到三天。</li><li><strong>避開不能排的日子</strong>：週三補習，就把第 2 次放週四。</li><li><strong>考前一天再提取一次</strong>：週日晚上最後考一次，只考之前錯過的與隨機抽 5 個。</li><li><strong>每次都是考自己</strong>：蓋中文寫意思、蓋英文拼字，錯的圈起來，下一次先考圈起來的。</li></ol><h3 class="lbl">示範答案</h3><p>這只是其中一種排法：</p><div class="tbl wide" tabindex="0" role="region" aria-label="表格"><table><thead><tr><th scope="col"></th><th scope="col">週一</th><th scope="col">週二</th><th scope="col">週三</th><th scope="col">週四</th><th scope="col">週五</th><th scope="col">週六</th><th scope="col">週日</th><th scope="col">下週一</th></tr></thead><tbody><tr><td>要做的事</td><td>學 20 個字</td><td>✓ 第 1 次</td><td>補習</td><td>✓ 第 2 次</td><td></td><td>✓ 第 3 次</td><td>✓ 第 4 次</td><td>小考</td></tr><tr><td>10 分鐘怎麼做</td><td>學完當下考自己一輪</td><td>20 個全考</td><td>—</td><td>20 個全考，錯的圈起來</td><td>休息</td><td>先考圈起來的，再全考</td><td>只考錯過的＋隨機 5 個</td><td>—</td></tr></tbody></table></div><p>另外兩種路線：</p><ul><li>路線二（時間更少）：週二、週四、週日三次就好，每次 10 分鐘全考。</li><li>路線三（用卡片）：20 個字做成小卡，答對的往後放一疊、答錯的留在前面一疊，每次先考前面那疊。</li></ul><p>第 3 題（週四沒複習到）的建議：週五補上，不要在週六一次做兩倍。後面的間隔照樣往後推，週日的最後一次不要拿掉。</p><h3 class="lbl">常見卡點與怎麼解</h3><ul><li>「我週日一次念 40 分鐘不是一樣？」總時間一樣，但擠在同一天記不久。Dunlosky 等人 2013 年把 10 種讀書方法放在一起評比，「分散練習」和「練習測驗」被評為高效用的兩種。</li><li>「答對了還要考嗎？」要。答對一次還不算拿得穩，隔幾天再答對一次才算。</li><li>「考自己時一直想偷看。」把中文那欄用一張紙蓋住，想不起來先等 5 秒再看。</li></ul><h3 class="lbl">再進一步</h3><p>把這張表抄到手機行事曆，四次複習各設一個提醒。下次段考，把範圍內每一課都照同樣的節奏排。</p></section>
+<section id="explain" class="explain" hidden><h2 class="explain-h"><span class="tag">講解四</span>排一張一週的間隔複習表</h2><div class="explain-video"><div class="vid"><iframe data-sbx-src="https://player.vimeo.com/video/1253999690?title=0&amp;byline=0&amp;portrait=0" title="記憶續航力｜講解四影片" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div><p class="textver-h"><b>文字版講解</b></p><h3 class="lbl">這題在練什麼</h3><p>每天 10 分鐘排好複習，讓單字撐到小考那天。</p><h3 class="lbl">一步一步做給你看</h3><ol><li><strong>第 1 次複習放當天或隔天</strong>：這是 Sky 老師的建議，因為剛學完那段忘得最快（遺忘曲線）。週一學完，當晚睡前或週二就先考一次。</li><li><strong>對照研究抓間隔</strong>：Cepeda 等人 2008 年的研究（對象是成人，材料是冷知識）發現，一週後要考，最好的複習間隔大約是一週的 20%～40%。算一下：7 × 0.2 = 1.4 天，7 × 0.4 = 2.8 天，也就是大約隔一天半到三天。</li><li><strong>避開不能排的日子</strong>：週三補習，就把第 2 次放週四。</li><li><strong>考前一天再提取一次</strong>：週日晚上最後考一次，只考之前錯過的與隨機抽 5 個。</li><li><strong>每次都是考自己</strong>：蓋中文寫意思、蓋英文拼字，錯的圈起來，下一次先考圈起來的。</li></ol><h3 class="lbl">示範答案</h3><p>這只是其中一種排法：</p><div class="tbl wide" tabindex="0" role="region" aria-label="表格"><table><thead><tr><th scope="col"></th><th scope="col">週一</th><th scope="col">週二</th><th scope="col">週三</th><th scope="col">週四</th><th scope="col">週五</th><th scope="col">週六</th><th scope="col">週日</th><th scope="col">下週一</th></tr></thead><tbody><tr><td>要做的事</td><td>學 20 個字</td><td>✓ 第 1 次</td><td>補習</td><td>✓ 第 2 次</td><td></td><td>✓ 第 3 次</td><td>✓ 第 4 次</td><td>小考</td></tr><tr><td>10 分鐘怎麼做</td><td>學完當下考自己一輪</td><td>20 個全考</td><td>—</td><td>20 個全考，錯的圈起來</td><td>休息</td><td>先考圈起來的，再全考</td><td>只考錯過的＋隨機 5 個</td><td>—</td></tr></tbody></table></div><p>另外兩種路線：</p><ul><li>路線二（時間更少）：週二、週四、週日三次就好，每次 10 分鐘全考。</li><li>路線三（用卡片）：20 個字做成小卡，答對的往後放一疊、答錯的留在前面一疊，每次先考前面那疊。</li></ul><p>第 3 題（週四沒複習到）的建議：週五補上，不要在週六一次做兩倍。後面的間隔照樣往後推，週日的最後一次不要拿掉。</p><h3 class="lbl">常見卡點與怎麼解</h3><ul><li>「我週日一次念 40 分鐘不是一樣？」總時間一樣，但擠在同一天記不久。Dunlosky 等人 2013 年把 10 種讀書方法放在一起評比，「分散練習」和「練習測驗」被評為高效用的兩種。</li><li>「答對了還要考嗎？」要。答對一次還不算拿得穩，隔幾天再答對一次才算。</li><li>「考自己時一直想偷看。」把中文那欄用一張紙蓋住，想不起來先等 5 秒再看。</li></ul><h3 class="lbl">再進一步</h3><p>把這張表抄到手機行事曆，四次複習各設一個提醒。下次段考，把範圍內每一課都照同樣的節奏排。</p></section>
 <div class="donebar"><p>這一篇做完、講解也看過了，就把它記下來。</p><button type="button" class="btn ghost" data-done-btn aria-pressed="false">標記為完成</button></div>
 <div class="clearpage no-print"><button type="button" class="linkbtn" data-clear-page>清除這一頁的作答</button></div>
 <nav class="pager" aria-label="上一篇、下一篇"><a href="/brain-limit/memory-power/practice-3.html"><small>上一篇</small><b>實戰三　把一段課文改成自己考自己的問題</b></a><a class="next" href="/brain-limit/memory-power/practice-5.html"><small>下一篇</small><b>實戰五　考試或上台前一天的回想演練計畫</b></a></nav>
@@ -759,12 +769,56 @@ const gate=document.getElementById('sbx-gate'),lab=document.getElementById('sbx-
 const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 // 本機測試開關（localStorage sbx_lab_test = anon／nobuy／buy）：hostname 不是 localhost／127.0.0.1 一律無效
 let TEST=null;
-if(LOCAL){try{TEST=localStorage.getItem('sbx_lab_test');}catch(e){}if(!['anon','nobuy','buy'].includes(TEST))TEST=null;}
+if(LOCAL){try{const q=new URLSearchParams(location.search);if(['anon','nobuy','buy'].includes(q.get('sbx_test')))localStorage.setItem('sbx_lab_test',q.get('sbx_test'));if(q.get('sbx_reset')==='1')localStorage.removeItem('sbx_cf:local-test:'+COURSE_ID);TEST=localStorage.getItem('sbx_lab_test');}catch(e){}if(!['anon','nobuy','buy'].includes(TEST))TEST=null;}
 if(TEST){const b=document.createElement('div');b.className='sbx-test';b.textContent='本機測試模式：'+TEST;document.body.appendChild(b);}
 let sb=null;
 const toLogin=()=>location.replace('/login.html?next='+encodeURIComponent(location.href));
-const open=()=>{gate.remove();lab.hidden=false;window.dispatchEvent(new Event('resize'));
+// Vimeo 一律等門禁（和確認窗）過了才設 src，沒按確定不載入影片；fresh＝剛按確定，理論影片自動播
+const open=(fresh)=>{gate.remove();lab.hidden=false;
+  document.querySelectorAll('iframe[data-sbx-src]').forEach(f=>{let u=f.getAttribute('data-sbx-src');if(fresh&&f.closest('.theory-video'))u+='&autoplay=1';f.src=u;f.removeAttribute('data-sbx-src');});
+  window.dispatchEvent(new Event('resize'));
   if(location.hash){const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView();}};
+// 退費規則「上課未超過六分之一」靠這份紀錄算（老闆 11-30／12-14）：理論頁、實戰頁各算一章，第一次打開要按「確定」才載入，按過就算上過。
+// 寫入失敗也照樣讓學員看課，只在主控台留錯誤；本機記一份，同一台瀏覽器不會因為寫入失敗一直被問。本機測試模式只記在瀏覽器、不寫資料庫。
+const UNIT=(()=>{const t=document.body.dataset.topic||'',p=document.body.dataset.page||'';return /^[a-z-]+$/.test(t)&&/^(theory|p[1-5])$/.test(p)?t+'/'+p:'';})();
+const UNIT_TITLE=document.title.replace(/｜(腦力極限-初階課|強腦力)/g,'');
+const leave=()=>{let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(e){}
+  if(same&&history.length>1)history.back();else location.href='/brain-limit/'+document.body.dataset.topic+'/index.html';};
+const ask=()=>new Promise(res=>{
+  const ov=document.createElement('div');ov.className='cf-ov';
+  ov.innerHTML='<div class="cf-box" role="dialog" aria-modal="true" aria-labelledby="cfT"><p class="cf-ch"></p><h2 class="cf-t" id="cfT">衝啊！繼續下一章！</h2><div class="cf-btns"><button type="button" class="cf-go">確定</button><button type="button" class="cf-no">先不要</button></div></div>';
+  ov.querySelector('.cf-ch').textContent=UNIT_TITLE;
+  const done=(ok)=>{document.removeEventListener('keydown',key,true);ov.remove();res(ok);};
+  const key=(e)=>{if(e.key==='Escape'){e.preventDefault();done(false);}else if(e.key==='Tab'){const b=[...ov.querySelectorAll('button')],i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?b.length-1:1))%b.length].focus();}};
+  ov.querySelector('.cf-go').onclick=()=>done(true);
+  ov.querySelector('.cf-no').onclick=()=>done(false);
+  document.addEventListener('keydown',key,true);
+  document.body.appendChild(ov);
+  ov.querySelector('.cf-go').focus({preventScroll:true});
+});
+const unitGate=async(uid)=>{
+  if(!UNIT)return open(false);
+  const store='sb_cf:'+uid+':'+COURSE_ID;let keys=[];
+  try{keys=JSON.parse(localStorage.getItem(store)||'[]');}catch(e){}
+  if(!Array.isArray(keys))keys=[];
+  if(keys.includes(UNIT))return open(false);
+  if(!TEST){
+    try{
+      const {data,error}=await sb.from('lesson_confirms').select('chapter_key').eq('course_id',COURSE_ID).eq('chapter_key',UNIT);
+      if(error)throw error;
+      if(data&&data.length)return open(false);
+    }catch(e){console.error('[lesson_confirms] 讀取已確認章節失敗（不影響看課）',e);}
+  }
+  gate.innerHTML='';
+  if(!(await ask()))return leave();
+  keys.push(UNIT);try{localStorage.setItem(store,JSON.stringify(keys));}catch(e){}
+  if(!TEST){
+    sb.from('lesson_confirms').insert({course_id:COURSE_ID,chapter_key:UNIT,chapter_title:UNIT_TITLE.slice(0,200)})
+      .then(({error})=>{if(error&&error.code!=='23505'&&!/duplicate|unique/i.test(error.message||''))console.error('[lesson_confirms] 寫入失敗（不影響看課）',error);})
+      .catch(e=>console.error('[lesson_confirms] 寫入失敗（不影響看課）',e));
+  }
+  open(true);
+};
 const card=(ic,h,p,btns)=>{gate.innerHTML='<div class="sbx-lock"><div class="ic">'+ic+'</div><h2>'+h+'</h2><p>'+p+'</p><div class="sbx-btns">'+btns+'</div></div>';};
 const deny=()=>card('🔒','這是《腦力極限-初階課》學員內容','開通《腦力極限-初階課》就能看。',
   '<a class="sbx-btn main" href="/course-brain-training-basic.html">看《腦力極限-初階課》介紹 →</a><a class="sbx-btn ghost" href="/member.html">回我的課程</a>');
@@ -776,9 +830,9 @@ document.querySelectorAll('[data-sbx-logout]').forEach(a=>a.addEventListener('cl
   location.href='/login.html';
 }));
 // 網路卡住時不讓學員一直看轉圈：20 秒還沒結果就先顯示「暫時無法確認」，之後結果回來照樣蓋過去
-setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock'))oops();},20000);
+setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock')&&!document.querySelector('.cf-ov'))oops();},20000);
 (async()=>{
-  if(TEST){if(TEST==='anon')return toLogin();return TEST==='buy'?open():deny();}
+  if(TEST){if(TEST==='anon')return toLogin();return TEST==='buy'?unitGate('local-test'):deny();}
   try{
     const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
     sb=createClient('https://gfuqizxzihgydzyqywun.supabase.co','sb_publishable_4OkL-CDoS542x8odCTWbtQ_DzKR7dMv');
@@ -794,7 +848,7 @@ setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock'
     }
     const hit=(id)=>id===COURSE_ID||GIFT.some(g=>g.endsWith('*')?String(id).startsWith(g.slice(0,-1)):g===id);
     const owned=ids.some(hit);
-    owned?open():deny();
+    owned?unitGate(session.user.id):deny();
   }catch(e){oops();}
 })();
 </script>

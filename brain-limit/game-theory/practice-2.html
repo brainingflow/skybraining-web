@@ -439,6 +439,16 @@ td .blank{width:100%;min-width:4.5em;}
 .sbx-btn.main{color:#fff;background:linear-gradient(135deg,#16B0A8,#0d8a83);box-shadow:0 12px 28px rgba(22,176,168,.32);}
 .sbx-btn.ghost{background:var(--paper-2);color:var(--indigo);}
 .sbx-test{position:fixed;left:10px;bottom:10px;z-index:99;background:#b3261e;color:#fff;font-size:12px;padding:4px 10px;border-radius:8px;}
+.cf-ov{position:fixed;inset:0;z-index:9995;background:rgba(21,23,49,.55);display:flex;align-items:center;justify-content:center;padding:20px;animation:cfIn .2s ease;}
+.cf-box{width:min(420px,100%);background:var(--paper);border-radius:24px;padding:34px 24px 22px;text-align:center;box-shadow:0 24px 60px rgba(21,23,49,.3);border-top:6px solid var(--orange);}
+.cf-ch{font-size:14px;color:var(--ink-soft);margin:0 0 6px;overflow-wrap:anywhere;}
+.cf-t{font-family:var(--round);font-weight:800;font-size:clamp(28px,7.4vw,36px);line-height:1.3;color:var(--indigo);margin:0 0 24px;}
+.cf-btns{display:flex;flex-direction:column;gap:8px;}
+.cf-go{min-height:56px;font-family:var(--round);font-weight:800;font-size:19px;color:#fff;background:linear-gradient(135deg,#FFB020,#FF8A3D);border:0;border-radius:40px;cursor:pointer;box-shadow:0 12px 28px rgba(255,138,61,.32);}
+.cf-no{min-height:48px;font-family:var(--sans);font-weight:700;font-size:15px;color:var(--ink-soft);background:none;border:0;border-radius:40px;cursor:pointer;}
+.cf-go:focus-visible,.cf-no:focus-visible{outline:3px solid var(--teal);outline-offset:3px;}
+@keyframes cfIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.cf-ov{animation:none}}
 /* ── 社群追蹤按鈕（頁尾）── */
 .sb-social{width:100%;flex-basis:100%;max-width:1180px;margin:0 auto 26px;padding:0 22px 22px;box-sizing:border-box;border-bottom:1px solid rgba(140,140,155,.28);text-align:center;}
 .sb-social.sb-alone{border-bottom:0;border-top:1px solid rgba(140,140,155,.25);margin:34px auto 0;padding:26px 22px 4px;}
@@ -465,7 +475,7 @@ td .blank{width:100%;min-width:4.5em;}
 <article class="prose">
 <h2 class="lbl">情境</h2><p>同一條街上，甲店和乙店兩家飲料店緊挨著。下個月兩家都要決定：「維持原價」還是「降價」。如果只有一家降價，客人會跑過去；兩家都降，客人沒多，賺的反而變少。下面是每家每天的利潤（單位：千元）。</p><div class="tbl matrix" tabindex="0" role="region" aria-label="表格"><table><thead><tr><th scope="col">甲店 ＼ 乙店</th><th scope="col">維持原價</th><th scope="col">降價</th></tr></thead><tbody><tr><td>維持原價</td><td>(10, 10)</td><td>(4, 13)</td></tr><tr><td>降價</td><td>(13, 4)</td><td>(6, 6)</td></tr></tbody></table></div><p>每格括號：<strong>前面是甲店的利潤，後面是乙店的利潤。</strong></p><h2 class="lbl">你的任務</h2><ol><li>甲店有沒有優勢策略？乙店呢？請寫出你比了哪兩次大小。</li><li>納許均衡在哪一格？用「逐格檢查」驗一次：其他三格，各是誰想單獨改？</li><li>把每一格兩家的利潤加起來。這是零和還是非零和？均衡那格比「兩家都維持原價」每家少賺多少？</li></ol><section class="work"><h2 class="lbl">作答區</h2><p>第 1 題：</p><div class="w-ans" data-w="ans" data-k="a-y731bz"><textarea rows="4" style="--rows:4" aria-label="第 1 題：" placeholder="在這裡寫下你的答案"></textarea><div class="w-row"><span class="saved" aria-live="polite"></span></div></div><div class="w-reveal" data-w="reveal"><button type="button" class="mini" aria-expanded="false">對答案</button><div class="rv" hidden><b>參考答案</b>甲店優勢策略是降價（乙維持時 13＞10，乙降價時 6＞4）；乙店同理也是降價</div></div><p>第 2 題：</p><div class="w-ans" data-w="ans" data-k="a-fbrt8d"><textarea rows="5" style="--rows:5" aria-label="第 2 題：" placeholder="在這裡寫下你的答案"></textarea><div class="w-row"><span class="saved" aria-live="polite"></span></div></div><div class="w-reveal" data-w="reveal"><button type="button" class="mini" aria-expanded="false">對答案</button><div class="rv" hidden><b>參考答案</b>均衡是兩家都降價 (6, 6)；(維持, 維持) 甲乙都想改降價（13＞10）；(維持, 降價) 甲想改降價（6＞4）；(降價, 維持) 乙想改降價（6＞4）</div></div><p>第 3 題：</p><div class="w-ans" data-w="ans" data-k="a-woakpm"><textarea rows="3" style="--rows:3" aria-label="第 3 題：" placeholder="在這裡寫下你的答案"></textarea><div class="w-row"><span class="saved" aria-live="polite"></span></div></div><div class="w-reveal" data-w="reveal"><button type="button" class="mini" aria-expanded="false">對答案</button><div class="rv" hidden><b>參考答案</b>四格加總是 20、17、17、12，加總會變，是非零和；均衡每家每天 6 千元，比兩家都維持原價的 10 千元少 4 千元</div></div></section><details class="stuck"><summary>卡住時看這裡</summary><div class="in"><ul><li>先不要管「哪格最好」，只站在甲店老闆的位置：乙店維持原價時我怎麼選？乙店降價時我又怎麼選？</li><li>第 3 題想一想：如果加總永遠一樣，那就是一方多賺、另一方一定少賺。</li></ul></div></details>
 <div class="gate no-print"><h2>做完了嗎？</h2><p>先自己做完再看講解，效果最好。想先看也可以，不會擋你。</p><button type="button" class="btn" id="explain-btn" aria-expanded="false" aria-controls="explain">我做完了，看講解</button></div>
-<section id="explain" class="explain" hidden><h2 class="explain-h"><span class="tag">講解二</span>囚犯困境的生活版：兩家相鄰的飲料店要不要降價</h2><div class="explain-video"><div class="vid"><iframe src="https://player.vimeo.com/video/1254000872?title=0&amp;byline=0&amp;portrait=0" title="賽局理論實戰｜講解二影片" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div><p class="textver-h"><b>文字版講解</b></p><h3 class="lbl">這題在練什麼</h3><p>兩家都選對自己好的，結果兩家一起虧。</p><h3 class="lbl">一步一步做給你看</h3><ol><li><strong>甲店的最佳回應</strong>（比前面數字）：<ul><li>乙維持原價：甲維持 10、降價 13 → 降價。</li><li>乙降價：甲維持 4、降價 6 → 降價。<br>兩次都是降價 → <strong>降價是甲店的優勢策略</strong>。</li></ul></li><li><strong>乙店的最佳回應</strong>（比後面數字）：<ul><li>甲維持原價：乙維持 10、降價 13 → 降價。</li><li>甲降價：乙維持 4、降價 6 → 降價。<br>→ <strong>降價也是乙店的優勢策略</strong>。</li></ul></li><li><strong>均衡：</strong> 兩家都降價，(6, 6)。</li><li><strong>逐格驗算：</strong><ul><li>(維持, 維持) (10, 10)：甲改降價得 13＞10，想改；乙也一樣想改 → 不是均衡。</li><li>(維持, 降價) (4, 13)：甲改降價得 6＞4，想改 → 不是。</li><li>(降價, 維持) (13, 4)：乙改降價得 6＞4，想改 → 不是。</li><li>(降價, 降價) (6, 6)：甲改維持得 4＜6、乙改維持得 4＜6，都不想改 → <strong>是均衡</strong>。</li></ul></li><li><strong>加總：</strong> 10＋10＝20；4＋13＝17；13＋4＝17；6＋6＝12。加總會變 → <strong>非零和</strong>。</li><li><strong>比較：</strong> 兩家都維持原價每家 10 千元，均衡每家 6 千元，<strong>每家每天少 4 千元</strong>，兩家合計少 8 千元。</li></ol><h3 class="lbl">示範答案（唯一正解）</h3><ol><li>甲、乙兩店的優勢策略都是降價。</li><li>均衡是兩家都降價 (6, 6)；其他三格都有人想單獨改。</li><li>非零和；每家每天少賺 4 千元。</li></ol><h3 class="lbl">常見卡點與怎麼解</h3><ul><li><strong>「那兩家都不降不就好了？」</strong> 好問題，這正是重點：每一家自己一想，「對方不降、我偷降」能拿 13，誘惑一直都在。所以只靠「希望對方也不降」站不穩。</li><li><strong>以為均衡就是答案、就是好的。</strong> 均衡只代表「沒人想自己單獨改」，不代表對大家最好。</li><li><strong>以為賽局理論在教你搶客人。</strong> 它真正告訴你的是：只看這一次，會一起掉進 (6, 6)；要跳出來，得改變遊戲本身。</li></ul><h3 class="lbl">再進一步</h3><p>怎麼改遊戲？最直接的是各自做出不同特色（一家主打茶、一家主打果汁），讓客人不只比價錢，兩家就不再搶同一群客人。想一想：你身邊有沒有「大家都加碼、結果大家都更累」的事？</p></section>
+<section id="explain" class="explain" hidden><h2 class="explain-h"><span class="tag">講解二</span>囚犯困境的生活版：兩家相鄰的飲料店要不要降價</h2><div class="explain-video"><div class="vid"><iframe data-sbx-src="https://player.vimeo.com/video/1254000872?title=0&amp;byline=0&amp;portrait=0" title="賽局理論實戰｜講解二影片" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div><p class="textver-h"><b>文字版講解</b></p><h3 class="lbl">這題在練什麼</h3><p>兩家都選對自己好的，結果兩家一起虧。</p><h3 class="lbl">一步一步做給你看</h3><ol><li><strong>甲店的最佳回應</strong>（比前面數字）：<ul><li>乙維持原價：甲維持 10、降價 13 → 降價。</li><li>乙降價：甲維持 4、降價 6 → 降價。<br>兩次都是降價 → <strong>降價是甲店的優勢策略</strong>。</li></ul></li><li><strong>乙店的最佳回應</strong>（比後面數字）：<ul><li>甲維持原價：乙維持 10、降價 13 → 降價。</li><li>甲降價：乙維持 4、降價 6 → 降價。<br>→ <strong>降價也是乙店的優勢策略</strong>。</li></ul></li><li><strong>均衡：</strong> 兩家都降價，(6, 6)。</li><li><strong>逐格驗算：</strong><ul><li>(維持, 維持) (10, 10)：甲改降價得 13＞10，想改；乙也一樣想改 → 不是均衡。</li><li>(維持, 降價) (4, 13)：甲改降價得 6＞4，想改 → 不是。</li><li>(降價, 維持) (13, 4)：乙改降價得 6＞4，想改 → 不是。</li><li>(降價, 降價) (6, 6)：甲改維持得 4＜6、乙改維持得 4＜6，都不想改 → <strong>是均衡</strong>。</li></ul></li><li><strong>加總：</strong> 10＋10＝20；4＋13＝17；13＋4＝17；6＋6＝12。加總會變 → <strong>非零和</strong>。</li><li><strong>比較：</strong> 兩家都維持原價每家 10 千元，均衡每家 6 千元，<strong>每家每天少 4 千元</strong>，兩家合計少 8 千元。</li></ol><h3 class="lbl">示範答案（唯一正解）</h3><ol><li>甲、乙兩店的優勢策略都是降價。</li><li>均衡是兩家都降價 (6, 6)；其他三格都有人想單獨改。</li><li>非零和；每家每天少賺 4 千元。</li></ol><h3 class="lbl">常見卡點與怎麼解</h3><ul><li><strong>「那兩家都不降不就好了？」</strong> 好問題，這正是重點：每一家自己一想，「對方不降、我偷降」能拿 13，誘惑一直都在。所以只靠「希望對方也不降」站不穩。</li><li><strong>以為均衡就是答案、就是好的。</strong> 均衡只代表「沒人想自己單獨改」，不代表對大家最好。</li><li><strong>以為賽局理論在教你搶客人。</strong> 它真正告訴你的是：只看這一次，會一起掉進 (6, 6)；要跳出來，得改變遊戲本身。</li></ul><h3 class="lbl">再進一步</h3><p>怎麼改遊戲？最直接的是各自做出不同特色（一家主打茶、一家主打果汁），讓客人不只比價錢，兩家就不再搶同一群客人。想一想：你身邊有沒有「大家都加碼、結果大家都更累」的事？</p></section>
 <div class="donebar"><p>這一篇做完、講解也看過了，就把它記下來。</p><button type="button" class="btn ghost" data-done-btn aria-pressed="false">標記為完成</button></div>
 <div class="clearpage no-print"><button type="button" class="linkbtn" data-clear-page>清除這一頁的作答</button></div>
 <nav class="pager" aria-label="上一篇、下一篇"><a href="/brain-limit/game-theory/practice-1.html"><small>上一篇</small><b>實戰一　讀懂一張報酬矩陣：兩個同學分工做報告</b></a><a class="next" href="/brain-limit/game-theory/practice-3.html"><small>下一篇</small><b>實戰三　協調賽局：沒約好的見面，和選同一套軟體</b></a></nav>
@@ -759,12 +769,56 @@ const gate=document.getElementById('sbx-gate'),lab=document.getElementById('sbx-
 const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 // 本機測試開關（localStorage sbx_lab_test = anon／nobuy／buy）：hostname 不是 localhost／127.0.0.1 一律無效
 let TEST=null;
-if(LOCAL){try{TEST=localStorage.getItem('sbx_lab_test');}catch(e){}if(!['anon','nobuy','buy'].includes(TEST))TEST=null;}
+if(LOCAL){try{const q=new URLSearchParams(location.search);if(['anon','nobuy','buy'].includes(q.get('sbx_test')))localStorage.setItem('sbx_lab_test',q.get('sbx_test'));if(q.get('sbx_reset')==='1')localStorage.removeItem('sbx_cf:local-test:'+COURSE_ID);TEST=localStorage.getItem('sbx_lab_test');}catch(e){}if(!['anon','nobuy','buy'].includes(TEST))TEST=null;}
 if(TEST){const b=document.createElement('div');b.className='sbx-test';b.textContent='本機測試模式：'+TEST;document.body.appendChild(b);}
 let sb=null;
 const toLogin=()=>location.replace('/login.html?next='+encodeURIComponent(location.href));
-const open=()=>{gate.remove();lab.hidden=false;window.dispatchEvent(new Event('resize'));
+// Vimeo 一律等門禁（和確認窗）過了才設 src，沒按確定不載入影片；fresh＝剛按確定，理論影片自動播
+const open=(fresh)=>{gate.remove();lab.hidden=false;
+  document.querySelectorAll('iframe[data-sbx-src]').forEach(f=>{let u=f.getAttribute('data-sbx-src');if(fresh&&f.closest('.theory-video'))u+='&autoplay=1';f.src=u;f.removeAttribute('data-sbx-src');});
+  window.dispatchEvent(new Event('resize'));
   if(location.hash){const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView();}};
+// 退費規則「上課未超過六分之一」靠這份紀錄算（老闆 11-30／12-14）：理論頁、實戰頁各算一章，第一次打開要按「確定」才載入，按過就算上過。
+// 寫入失敗也照樣讓學員看課，只在主控台留錯誤；本機記一份，同一台瀏覽器不會因為寫入失敗一直被問。本機測試模式只記在瀏覽器、不寫資料庫。
+const UNIT=(()=>{const t=document.body.dataset.topic||'',p=document.body.dataset.page||'';return /^[a-z-]+$/.test(t)&&/^(theory|p[1-5])$/.test(p)?t+'/'+p:'';})();
+const UNIT_TITLE=document.title.replace(/｜(腦力極限-初階課|強腦力)/g,'');
+const leave=()=>{let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(e){}
+  if(same&&history.length>1)history.back();else location.href='/brain-limit/'+document.body.dataset.topic+'/index.html';};
+const ask=()=>new Promise(res=>{
+  const ov=document.createElement('div');ov.className='cf-ov';
+  ov.innerHTML='<div class="cf-box" role="dialog" aria-modal="true" aria-labelledby="cfT"><p class="cf-ch"></p><h2 class="cf-t" id="cfT">衝啊！繼續下一章！</h2><div class="cf-btns"><button type="button" class="cf-go">確定</button><button type="button" class="cf-no">先不要</button></div></div>';
+  ov.querySelector('.cf-ch').textContent=UNIT_TITLE;
+  const done=(ok)=>{document.removeEventListener('keydown',key,true);ov.remove();res(ok);};
+  const key=(e)=>{if(e.key==='Escape'){e.preventDefault();done(false);}else if(e.key==='Tab'){const b=[...ov.querySelectorAll('button')],i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?b.length-1:1))%b.length].focus();}};
+  ov.querySelector('.cf-go').onclick=()=>done(true);
+  ov.querySelector('.cf-no').onclick=()=>done(false);
+  document.addEventListener('keydown',key,true);
+  document.body.appendChild(ov);
+  ov.querySelector('.cf-go').focus({preventScroll:true});
+});
+const unitGate=async(uid)=>{
+  if(!UNIT)return open(false);
+  const store='sb_cf:'+uid+':'+COURSE_ID;let keys=[];
+  try{keys=JSON.parse(localStorage.getItem(store)||'[]');}catch(e){}
+  if(!Array.isArray(keys))keys=[];
+  if(keys.includes(UNIT))return open(false);
+  if(!TEST){
+    try{
+      const {data,error}=await sb.from('lesson_confirms').select('chapter_key').eq('course_id',COURSE_ID).eq('chapter_key',UNIT);
+      if(error)throw error;
+      if(data&&data.length)return open(false);
+    }catch(e){console.error('[lesson_confirms] 讀取已確認章節失敗（不影響看課）',e);}
+  }
+  gate.innerHTML='';
+  if(!(await ask()))return leave();
+  keys.push(UNIT);try{localStorage.setItem(store,JSON.stringify(keys));}catch(e){}
+  if(!TEST){
+    sb.from('lesson_confirms').insert({course_id:COURSE_ID,chapter_key:UNIT,chapter_title:UNIT_TITLE.slice(0,200)})
+      .then(({error})=>{if(error&&error.code!=='23505'&&!/duplicate|unique/i.test(error.message||''))console.error('[lesson_confirms] 寫入失敗（不影響看課）',error);})
+      .catch(e=>console.error('[lesson_confirms] 寫入失敗（不影響看課）',e));
+  }
+  open(true);
+};
 const card=(ic,h,p,btns)=>{gate.innerHTML='<div class="sbx-lock"><div class="ic">'+ic+'</div><h2>'+h+'</h2><p>'+p+'</p><div class="sbx-btns">'+btns+'</div></div>';};
 const deny=()=>card('🔒','這是《腦力極限-初階課》學員內容','開通《腦力極限-初階課》就能看。',
   '<a class="sbx-btn main" href="/course-brain-training-basic.html">看《腦力極限-初階課》介紹 →</a><a class="sbx-btn ghost" href="/member.html">回我的課程</a>');
@@ -776,9 +830,9 @@ document.querySelectorAll('[data-sbx-logout]').forEach(a=>a.addEventListener('cl
   location.href='/login.html';
 }));
 // 網路卡住時不讓學員一直看轉圈：20 秒還沒結果就先顯示「暫時無法確認」，之後結果回來照樣蓋過去
-setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock'))oops();},20000);
+setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock')&&!document.querySelector('.cf-ov'))oops();},20000);
 (async()=>{
-  if(TEST){if(TEST==='anon')return toLogin();return TEST==='buy'?open():deny();}
+  if(TEST){if(TEST==='anon')return toLogin();return TEST==='buy'?unitGate('local-test'):deny();}
   try{
     const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
     sb=createClient('https://gfuqizxzihgydzyqywun.supabase.co','sb_publishable_4OkL-CDoS542x8odCTWbtQ_DzKR7dMv');
@@ -794,7 +848,7 @@ setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock'
     }
     const hit=(id)=>id===COURSE_ID||GIFT.some(g=>g.endsWith('*')?String(id).startsWith(g.slice(0,-1)):g===id);
     const owned=ids.some(hit);
-    owned?open():deny();
+    owned?unitGate(session.user.id):deny();
   }catch(e){oops();}
 })();
 </script>
