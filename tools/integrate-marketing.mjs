@@ -1,5 +1,5 @@
-// 《百億行銷》（暫名）行銷線上課：把講義 02_章節/*.md 與圖 03_視覺/ 產生成官網介紹頁＋教室。
-// 用法（在網站根目錄）：node tools/integrate-marketing.mjs [課程資料夾] [--no-images] [--gate=login|paid]
+// 《百億品牌成交技術：12 堂行銷實戰課》：把講義 02_章節/*.md 與圖 03_視覺/ 產生成官網教室（CFG.intro 有值時另產介紹頁）。
+// 用法（在網站根目錄）：node tools/integrate-marketing.mjs [課程資料夾] [--no-images] [--gate=free|login|paid]
 //   課程資料夾：含 02_章節/ 與 03_視覺/ 的那一夾（預設是 指揮部/AI群/outbox/提案/2026-12-14_百億行銷課）。
 //   --no-images：圖沒換時不重轉圖，只重產頁面。
 //   --gate=：只在測試時臨時覆寫門禁；正式值改下面 CFG.gate。
@@ -11,13 +11,18 @@ import { createRequire } from 'node:module';
 
 /* ===== 設定：老闆定案後只改這一段，再重跑 ===== */
 const CFG = {
-  name: '百億行銷',                 // 課名（不含書名號），介紹頁、教室、確認窗、門禁字卡全部用這個
+  name: '百億品牌成交技術：12 堂行銷實戰課', // 課名（不含書名號），教室首頁標題、介紹頁、確認窗、門禁字卡用這個
+  short: '百億品牌成交技術',         // 短名：麵包屑、分頁標題這類窄的地方
   price: null,                      // 數字＝NT$ 價格（例 3600）；null＝顯示「即將開放」
-  gate: 'login',                    // 'login'＝登入就能看；'paid'＝買了才能看
+  gate: 'free',                     // 'free'＝免登入打開就看（分享網址用）；'login'＝登入就能看；'paid'＝買了才能看
   courseId: 'marketing-basic',      // 課程代號：結帳、開通紀錄、確認窗紀錄都用這個
   paidAlso: [],                     // gate='paid' 時另外算數的課（例 'bundle-all'）
   out: 'marketing',                 // 教室資料夾
-  intro: 'course-marketing.html',   // 介紹頁檔名
+  intro: null,                      // 介紹頁檔名（例 'course-marketing.html'）；null＝不產介紹頁，教室首頁就是入口
+  // 教室首頁那一行「這是哪門課的線上教材」；null＝不放
+  from: { text: '這是周信廷老師「百億成交技術」課程的線上教材。', link: '/course-pro-sales.html', linkText: '看百億成交技術課程 →' },
+  // 每章影片：Vimeo 數字 ID 或網址（不公開影片要帶 ?h= 雜湊，例 'https://vimeo.com/123456789/abcdef1234'）；空字串＝顯示「影片上傳中」
+  videos: { '01': '', '02': '', '03': '', '04': '', '05': '', '06': '', '07': '', '08': '', '09': '', '10': '', '11': '', '12': '' },
 };
 // 兩條學習路線（產品研發 01_行銷方法清單.md 的甲、乙組合，數字是章節檔編號）
 const TRACKS = [
@@ -35,13 +40,22 @@ const ARGS = process.argv.slice(2);
 const opt = (k) => { const a = ARGS.find((x) => x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : null; };
 const NO_IMAGES = ARGS.includes('--no-images');
 const GATE = opt('gate') || CFG.gate;
-if (!['login', 'paid'].includes(GATE)) fail('gate 只能是 login 或 paid');
+if (!['free', 'login', 'paid'].includes(GATE)) fail('gate 只能是 free、login 或 paid');
+const FREE = GATE === 'free';
 const SRC = ARGS.find((a) => !a.startsWith('--')) || 'G:/SKY強腦力網頁專案Claude/指揮部/AI群/outbox/提案/2026-12-14_百億行銷課';
 const MD_DIR = path.join(SRC, '02_章節'), IMG_DIR = path.join(SRC, '03_視覺');
 if (!fs.existsSync(MD_DIR) || !fs.existsSync(IMG_DIR)) fail('課程資料夾要有 02_章節/ 與 03_視覺/：' + SRC);
 if (!/^[a-z0-9-]+$/.test(CFG.out) || !/^[a-z0-9-]+$/.test(CFG.courseId)) fail('out、courseId 只能用小寫英文、數字、連字號');
 const OUT = path.join(ROOT, CFG.out);
-const NAME = CFG.name, BOOK = '《' + NAME + '》';
+const NAME = CFG.name, SHORT = CFG.short || CFG.name, BOOK = '《' + NAME + '》';
+if (CFG.intro && !/^[a-z0-9-]+\.html$/.test(CFG.intro)) fail('intro 要是 xxx.html 或 null');
+const vimeo = (v) => {
+  const s = String(v || '').trim(); if (!s) return null;
+  const id = (s.match(/(?:^|\/)(\d{6,})(?:$|[/?#])/) || [])[1]; if (!id) return 'bad';
+  const h = (s.match(/[?&]h=([0-9a-f]+)/i) || s.match(/vimeo\.com\/\d+\/([0-9a-f]+)/i) || [])[1];
+  return 'https://player.vimeo.com/video/' + id + '?' + (h ? 'h=' + h + '&amp;' : '') + 'title=0&amp;byline=0&amp;portrait=0';
+};
+for (const [k, v] of Object.entries(CFG.videos || {})) if (vimeo(v) === 'bad') fail(`videos['${k}'] 看不出 Vimeo 影片 ID：${v}`);
 const PRICE = CFG.price ? 'NT$' + Number(CFG.price).toLocaleString('en-US') : null;
 const HOME = '/' + CFG.out + '/index.html';
 const IMGB = '/' + CFG.out + '/images';  // 教室一律用絕對路徑：/marketing/ 與 /marketing 兩種網址都要載得到
@@ -293,14 +307,16 @@ async function images() {
   const raw = (nn, slug) => imgFiles.find((x) => new RegExp(`^${P}-${nn}-${slug}-scene\\.(png|jpe?g)$`).test(x));
   const heroSrc = raw('12', byNo(12).slug), ogSrc = raw('01', byNo(1).slug);
   if (!heroSrc || !ogSrc) fail('找不到第 12 章或第 1 章沒有外框的情境原圖（*-scene.png／jpeg）');
+  await sharp(path.join(IMG_DIR, ogSrc)).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 84, mozjpeg: true }).toFile(path.join(ROOT, `${P}-og.jpg`));
+  made.push(`${P}-og.jpg`);
+  if (!CFG.intro) return made;
   const hero = path.join(IMG_DIR, heroSrc);
   await sharp(hero).resize(1600, 900, { fit: 'cover' }).webp({ quality: 80 }).toFile(path.join(ROOT, `${P}-hero.webp`));
   await sharp(hero).resize(960, 540, { fit: 'cover' }).webp({ quality: 80 }).toFile(path.join(ROOT, `${P}-hero-960.webp`));
   const m = await sharp(hero).metadata();
   const x = Math.round(m.width * 0.45), wd = m.width - x, ht = Math.round(wd / 2);
   await sharp(hero).extract({ left: x, top: Math.round((m.height - ht) / 2), width: wd, height: ht }).resize(800, 400).webp({ quality: 80 }).toFile(path.join(ROOT, `${P}-hero-m.webp`));
-  await sharp(path.join(IMG_DIR, ogSrc)).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 84, mozjpeg: true }).toFile(path.join(ROOT, `${P}-og.jpg`));
-  made.push(`${P}-hero.webp`, `${P}-hero-960.webp`, `${P}-hero-m.webp`, `${P}-og.jpg`);
+  made.push(`${P}-hero.webp`, `${P}-hero-960.webp`, `${P}-hero-m.webp`);
   return made;
 }
 
@@ -390,7 +406,7 @@ const unitGate=async(uid)=>{
 };
 const card=(ic,h,p,btns)=>{gate.innerHTML='<div class="sbx-lock"><div class="ic">'+ic+'</div><h2>'+h+'</h2><p>'+p+'</p><div class="sbx-btns">'+btns+'</div></div>';};
 const deny=()=>card('🔒','這是${BOOK}學員內容','開通${BOOK}就能看。',
-  '<a class="sbx-btn main" href="/${CFG.intro}">看${BOOK}介紹 →</a><a class="sbx-btn ghost" href="/member.html">回我的課程</a>');
+  '${CFG.intro ? `<a class="sbx-btn main" href="/${CFG.intro}">看${BOOK}介紹 →</a>` : ''}<a class="sbx-btn ghost" href="/member.html">回我的課程</a>');
 const oops=()=>card('⚠️','暫時無法確認觀看權限','網路可能不穩，請重新整理再試一次。','<a class="sbx-btn ghost" href="/member.html">回我的課程</a>');
 document.querySelectorAll('[data-sbx-logout]').forEach(a=>a.addEventListener('click',async e=>{
   e.preventDefault();
@@ -534,6 +550,7 @@ li>textarea{margin-top:6px;}
 .lab-hero{background:radial-gradient(120% 120% at 15% 0%,#241d10,var(--black) 70%);color:#F3ECDD;padding:clamp(30px,5vw,56px) 0;}
 .lab-hero h1{font-size:clamp(32px,5.6vw,52px);font-weight:800;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin:10px 0 6px;}
 .lab-hero p{font-size:17px;max-width:40em;}
+.lab-hero h1 .nw{display:inline-block;}
 .sec-h{font-size:clamp(24px,3.4vw,30px);font-weight:800;margin:clamp(30px,5vw,50px) 0 16px;}
 .routes{display:grid;gap:18px;}
 @media(min-width:860px){.routes{grid-template-columns:1fr 1fr;}}
@@ -554,10 +571,19 @@ li>textarea{margin-top:6px;}
 .card-no{font-family:var(--round);font-weight:800;font-size:13px;letter-spacing:.1em;color:#8a5a0f;}
 .card h3{font-size:19px;font-weight:800;margin:2px 0;}
 .card p{font-size:14.5px;color:var(--ink-soft);line-height:1.65;}
-${GATE_CSS}
+.lab-hero p.lab-from{font-size:15.5px;margin-top:12px;color:rgba(243,236,221,.85);}
+.lab-from a{color:var(--gold-2);font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;margin-left:.4em;}
+/* 影片 */
+.vid{position:relative;aspect-ratio:16/9;margin:22px 0 0;border-radius:18px;overflow:hidden;background:#141236;box-shadow:var(--sh-md);}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.vid-soon{display:grid;place-items:center;text-align:center;padding:20px;background:radial-gradient(120% 120% at 15% 0%,#241d10,var(--black) 70%);color:#F3ECDD;}
+.vid-soon .ic{font-size:clamp(30px,6vw,44px);line-height:1;margin-bottom:10px;}
+.vid-soon b{display:block;font-family:var(--round);font-weight:800;font-size:clamp(18px,3vw,24px);color:var(--gold-2);}
+${FREE ? '' : GATE_CSS}
 ${FOOT_CSS}`;
 
-function labHead(title) {
+// 分享網址貼到 LINE／FB 要有預覽；頁面本身 noindex，不放 JSON-LD
+function labHead(title, desc, url) {
   return `<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -566,6 +592,17 @@ ${GA_HEAD}
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="強腦力 SkyBraining">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${esc(url)}">
+<meta property="og:image" content="${SITE}/${P}-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
 ${ICONS}
 ${FONTS}
 <style>
@@ -575,12 +612,14 @@ ${LAB_CSS}
 }
 function labNav(crumbs) {
   const c = crumbs.map((x) => (x.href ? `<a href="${x.href}">${esc(x.t)}</a>` : `<span aria-current="page">${esc(x.t)}</span>`)).join('<span class="sep">›</span>');
+  if (FREE) return `<header class="nav"><div class="nav-in"><a class="brand" href="/">強<span class="acc">腦</span>力</a><nav class="crumb" aria-label="你在這裡">${c}</nav></div></header>`;
   return `<header class="nav"><div class="nav-in"><a class="brand" href="/">強<span class="acc">腦</span>力</a><nav class="crumb" aria-label="你在這裡"><a href="/member.html">我的課程</a><span class="sep">›</span>${c}</nav><a class="sbx-out" href="/login.html" data-sbx-logout>登出</a></div></header>`;
 }
+const LAB_OPEN = FREE ? '<div id="sbx-lab">' : GATE_HTML + '\n<div id="sbx-lab" hidden>';
 function labTail(extraJs = '') {
   return `${FOOT_HTML}
 ${FOOT_JS}
-${extraJs}${GATE_JS}
+${extraJs}${FREE ? '' : GATE_JS}
 </body>
 </html>
 `;
@@ -595,11 +634,14 @@ function chapterPage(ch) {
     const n = t.chapters[pos];
     return n ? `<a href="${byNo(n).page}">${t.tag}路線下一章：第 ${n} 章 ${esc(byNo(n).title)} →</a>` : `<a href="${HOME}">${t.tag}路線走完了，回課程首頁 →</a>`;
   }).join('');
-  return `${labHead(`第 ${ch.no} 章　${ch.title}｜${NAME}｜強腦力`)}
+  const src = vimeo((CFG.videos || {})[ch.nn]);
+  const video = src
+    ? `<div class="vid"><iframe src="${src}" title="第 ${ch.no} 章 ${esc(ch.title)}｜影片" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
+    : `<div class="vid vid-soon" role="note"><div><div class="ic" aria-hidden="true">🎬</div><b>影片上傳中，稍後回來看</b></div></div>`;
+  return `${labHead(`第 ${ch.no} 章　${ch.title}｜${SHORT}｜強腦力`, `${BOOK}第 ${ch.no} 章 ${ch.title}：${plain(ch.sub)}`, SITE + ch.page)}
 <body data-chapter="${ch.key}">
-${labNav([{ t: NAME, href: HOME }, { t: `第 ${ch.no} 章` }])}
-${GATE_HTML}
-<div id="sbx-lab" hidden>
+${labNav([{ t: SHORT, href: HOME }, { t: `第 ${ch.no} 章` }])}
+${LAB_OPEN}
 <div class="ch-hero"><div class="wrap">
 <span class="ch-no">第 ${ch.no} 章</span>
 <h1>${esc(ch.title)}</h1>
@@ -609,6 +651,7 @@ ${goal ? `<p class="ch-goal">${inline(goal)}</p>` : ''}
 </div></div>
 <nav class="toc" aria-label="這一章的段落"><div class="wrap"><a href="#theory">一 理論</a><a href="#case">二 案例</a><a href="#review">三 檢討</a><a href="#reflect">四 反思</a><a href="#example">五 舉例</a><a href="#sources">來源</a></div></nav>
 <main class="wrap">
+${video}
 ${html}
 <div class="pager">${prev ? `<a class="pg" href="${prev.page}"><small>← 上一章</small><b>第 ${prev.no} 章 ${esc(prev.title)}</b></a>` : `<a class="pg" href="${HOME}"><small>←</small><b>回課程首頁</b></a>`}${next ? `<a class="pg next" href="${next.page}"><small>下一章 →</small><b>第 ${next.no} 章 ${esc(next.title)}</b></a>` : `<a class="pg next" href="${HOME}"><small>→</small><b>回課程首頁</b></a>`}</div>
 <p class="route-next">${routeNext}</p>
@@ -620,15 +663,15 @@ ${labTail(ANS_JS(ch) + '\n')}`;
 function labIndex() {
   const routes = TRACKS.map((t) => `<div class="route"><h3><span class="tk ${t.key}">${t.tag}</span>${esc(t.name)}（${t.chapters.length} 章）</h3><p>${esc(t.who)}</p><ol>${t.chapters.map((n) => `<li><a href="${byNo(n).page}">第 ${n} 章 ${esc(byNo(n).title)}</a></li>`).join('')}</ol></div>`).join('');
   const cards = chapters.map((c) => `<a class="card" href="${c.page}"><img src="${IMGB}/640/${c.diaName}" width="640" height="360" alt="第 ${c.no} 章 ${esc(c.title)} 圖解" loading="lazy" decoding="async"><div class="card-b"><span class="card-no">第 ${c.no} 章</span><h3>${esc(c.title)}</h3><p>${esc(plain(c.sub))}</p></div></a>`).join('');
-  return `${labHead(`${NAME}｜課程首頁｜強腦力`)}
+  const from = CFG.from ? `\n<p class="lab-from">${esc(CFG.from.text)}${CFG.from.link ? `<a href="${esc(CFG.from.link)}">${esc(CFG.from.linkText)}</a>` : ''}</p>` : '';
+  return `${labHead(`${NAME}｜強腦力`, `${BOOK}12 章：${chapters.map((c) => c.title).join('、')}。每章五段：理論、案例、檢討、反思、舉例。`, `${SITE}/${CFG.out}`)}
 <body>
-${labNav([{ t: NAME }])}
-${GATE_HTML}
-<div id="sbx-lab" hidden>
+${labNav([{ t: SHORT }])}
+${LAB_OPEN}
 <div class="lab-hero"><div class="wrap wide">
 <span class="ch-no">線上課教室</span>
-<h1>${esc(BOOK)}</h1>
-<p>12 章，每章五段：理論、案例、檢討、反思、舉例。挑一條路線照順序走，也可以直接點你最想學的那一章。作答表寫的答案，會自動存在這台裝置的瀏覽器。</p>
+<h1>${NAME.includes('：') ? `<span class="nw">《${esc(NAME.split('：')[0])}：</span><span class="nw">${esc(NAME.split('：').slice(1).join('：'))}》</span>` : esc(BOOK)}</h1>
+<p>12 章，每章五段：理論、案例、檢討、反思、舉例。挑一條路線照順序走，也可以直接點你最想學的那一章。作答表寫的答案，會自動存在這台裝置的瀏覽器。</p>${from}
 </div></div>
 <main class="wrap wide">
 <h2 class="sec-h">選一條路線</h2>
@@ -885,7 +928,7 @@ fs.mkdirSync(OUT, { recursive: true });
 const imgs = NO_IMAGES ? [] : await images();
 for (const ch of chapters) { fs.writeFileSync(path.join(OUT, ch.fileName), chapterPage(ch)); made.push(`${CFG.out}/${ch.fileName}`); }
 fs.writeFileSync(path.join(OUT, 'index.html'), labIndex()); made.push(`${CFG.out}/index.html`);
-fs.writeFileSync(path.join(ROOT, CFG.intro), introPage()); made.push(CFG.intro);
+if (CFG.intro) { fs.writeFileSync(path.join(ROOT, CFG.intro), introPage()); made.push(CFG.intro); }
 
 // 檢查：頁面裡站內的圖與連結都要存在
 const missing = new Set();
@@ -901,5 +944,5 @@ for (const rel of made) {
   }
 }
 if (missing.size) fail('連到不存在的檔：\n' + [...missing].join('\n'));
-console.log(`完成：${made.length} 頁（介紹頁 /${CFG.intro}、教室 /${CFG.out}/ 首頁＋12 章）；圖 ${NO_IMAGES ? '沿用（--no-images）' : imgs.length + ' 張'}`);
-console.log(`課名 ${BOOK}｜價格 ${PRICE || '即將開放'}｜門禁 ${GATE === 'login' ? '登入就能看' : '買了才能看'}｜課程代號 ${CFG.courseId}｜講義 ${MD_DIR}`);
+console.log(`完成：${made.length} 頁（${CFG.intro ? `介紹頁 /${CFG.intro}、` : ''}教室 /${CFG.out}/ 首頁＋12 章）；圖 ${NO_IMAGES ? '沿用（--no-images）' : imgs.length + ' 張'}`);
+console.log(`課名 ${BOOK}｜價格 ${PRICE || '即將開放'}｜門禁 ${FREE ? '免登入' : GATE === 'login' ? '登入就能看' : '買了才能看'}｜影片 ${Object.values(CFG.videos || {}).filter(Boolean).length}/12｜課程代號 ${CFG.courseId}｜講義 ${MD_DIR}`);
