@@ -288,6 +288,7 @@ footer .script{font-size:38px;color:var(--gold);margin-top:16px}
 .letter-body .lp:last-child .hi{margin:.6em 0 .1em}
 .letter-body .closing{display:block;text-align:center;font-weight:600;font-size:18px;letter-spacing:.1em;line-height:1.8;color:var(--gold-d)}
 .letter-body .emo{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;font-weight:400;letter-spacing:0;padding-left:.12em}
+.letter-body .nw{white-space:nowrap}
 /* 信裡的生活照：整張不裁，白邊相片＋細金線、微傾斜 */
 .letter-photo{margin:.4em -6px .2em;padding:7px 7px 9px;background:#fff;border-radius:4px;rotate:var(--tilt,0deg);
   box-shadow:0 0 0 1px rgba(184,149,90,.5),0 16px 28px -18px rgba(74,64,56,.6),0 3px 8px -4px rgba(74,64,56,.25)}
@@ -587,8 +588,8 @@ var LETTER_PHOTOS = {
 (function(){
   var paras = LETTER.split(/\n\s*\n/).map(function(p){ return p.split('\n'); });
   function fmt(l){
-    return esc(l).replace(/\d+(?=[年點條天人])/g, function(n){ return '<span class="num">' + n + '</span>'; })
-      .replace(/\p{Extended_Pictographic}\uFE0F?/gu, function(e){ return '<span class="emo">' + e + '</span>'; });
+    return esc(l).replace(/(?:\d{1,3}(?:,\d{3})+|\d+)(?= ?[年點條天人])/g, function(n){ return '<span class="num">' + n + '</span>'; })
+      .replace(/([^\s<>&;]{0,2})( ?)(\p{Extended_Pictographic}\uFE0F?)/gu, function(m, w, sp, e){ return '<span class="nw">' + w + sp + '<span class="emo">' + e + '</span></span>'; });
   }
   function photo(p){
     var sm = '/wedding/img/' + p.img + '-sm.webp', lg = '/wedding/img/' + p.img + '-lg.webp';
