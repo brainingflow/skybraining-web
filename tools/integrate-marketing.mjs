@@ -551,6 +551,7 @@ li>textarea{margin-top:6px;}
 .lab-hero h1{font-size:clamp(32px,5.6vw,52px);font-weight:800;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin:10px 0 6px;}
 .lab-hero p{font-size:17px;max-width:40em;}
 .lab-hero h1 .nw{display:inline-block;}
+.lab-hero p+p{margin-top:10px;}
 .sec-h{font-size:clamp(24px,3.4vw,30px);font-weight:800;margin:clamp(30px,5vw,50px) 0 16px;}
 .routes{display:grid;gap:18px;}
 @media(min-width:860px){.routes{grid-template-columns:1fr 1fr;}}
@@ -663,6 +664,7 @@ ${labTail(ANS_JS(ch) + '\n')}`;
 function labIndex() {
   const routes = TRACKS.map((t) => `<div class="route"><h3><span class="tk ${t.key}">${t.tag}</span>${esc(t.name)}（${t.chapters.length} 章）</h3><p>${esc(t.who)}</p><ol>${t.chapters.map((n) => `<li><a href="${byNo(n).page}">第 ${n} 章 ${esc(byNo(n).title)}</a></li>`).join('')}</ol></div>`).join('');
   const cards = chapters.map((c) => `<a class="card" href="${c.page}"><img src="${IMGB}/640/${c.diaName}" width="640" height="360" alt="第 ${c.no} 章 ${esc(c.title)} 圖解" loading="lazy" decoding="async"><div class="card-b"><span class="card-no">第 ${c.no} 章</span><h3>${esc(c.title)}</h3><p>${esc(plain(c.sub))}</p></div></a>`).join('');
+  // 「百億」那句與不合作句照法遵 T1423 必改 1、必改 3 通過的字，不改寫
   const from = CFG.from ? `\n<p class="lab-from">${esc(CFG.from.text)}${CFG.from.link ? `<a href="${esc(CFG.from.link)}">${esc(CFG.from.linkText)}</a>` : ''}</p>` : '';
   return `${labHead(`${NAME}｜強腦力`, `${BOOK}12 章：${chapters.map((c) => c.title).join('、')}。每章五段：理論、案例、檢討、反思、舉例。`, `${SITE}/${CFG.out}`)}
 <body>
@@ -671,7 +673,7 @@ ${LAB_OPEN}
 <div class="lab-hero"><div class="wrap wide">
 <span class="ch-no">線上課教室</span>
 <h1>${NAME.includes('：') ? `<span class="nw">《${esc(NAME.split('：')[0])}：</span><span class="nw">${esc(NAME.split('：').slice(1).join('：'))}》</span>` : esc(BOOK)}</h1>
-<p>12 章，每章五段：理論、案例、檢討、反思、舉例。挑一條路線照順序走，也可以直接點你最想學的那一章。作答表寫的答案，會自動存在這台裝置的瀏覽器。</p>${from}
+<p>12 章，每章五段：理論、案例、檢討、反思、舉例。挑一條路線照順序走，也可以直接點你最想學的那一章。作答表寫的答案，會自動存在這台裝置的瀏覽器。</p>${NAME.includes('百億') ? '\n<p>課名的「百億」，說的是課裡拆給你看的 Apple、Costco、Amazon 這些品牌；你學的是它們用過、小店也搬得動的方法。這些品牌跟強腦力沒有合作關係，是拿來當教材拆給你看的。</p>' : ''}${from}
 </div></div>
 <main class="wrap wide">
 <h2 class="sec-h">選一條路線</h2>
