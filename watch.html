@@ -204,7 +204,7 @@
         { title:'示範單元三', type:'html', html_url:'lessons/mindmap-free-7q4k/slides.html', vimeo_id:'', ratio:'16:9', preview:false, duration:'' } ] } ] } };
   if(PV_CONFIRM) LOCAL_PREVIEW = true;
   const courseId = PV_CONFIRM ? 'confirm-demo' : LOCAL_PREVIEW ? 'mindmap-free' : new URLSearchParams(location.search).get('course');
-  // 老闆 12-10：買任何課都一起開通《腦力極限-初階課》；算數的課跟 tools/integrate-brain-limit.mjs 的 GIFT、member.html 的 BL_GIFT 同步
+  // 老闆 12-10：買任何課都一起開通《腦力極限-初階課》；算數的課跟 tools/integrate-brain-limit.mjs 的 GIFT 同步（12-14 起改免費課，這裡只用來顯示下一步）
   const BL_ID = 'brain-limit-basic', BL_GIFT = ['super-memory','super-thinking','strong-thinking-basic','bundle-all','onsite-basic','onsite-advanced'];
 
   (async ()=>{
@@ -501,7 +501,7 @@
       }
       if(BL_GIFT.includes(courseId)){
         const back=document.querySelector('#content .back-dash');
-        if(back) back.insertAdjacentHTML('beforebegin', `<div class="next-step"><p class="ns-h">你已經買過強腦力的課：這門直接幫你開通</p><div class="btns"><a class="btn btn-buy teal" href="/brain-limit/index.html">進入《腦力極限-初階課》 →</a></div></div>`);
+        if(back) back.insertAdjacentHTML('beforebegin', `<div class="next-step"><p class="ns-h">再送你一門免費課，登入就能上</p><div class="btns"><a class="btn btn-buy teal" href="/brain-limit/index.html">進入《腦力極限-初階課》 →</a></div></div>`);
       }
     }else if((course.price||0)===0 && hasHtml && chapters){
       // 免費 HTML 簡報課：登入就直接看，背後自動開通放進「我的課程」（開通失敗也照樣能看）

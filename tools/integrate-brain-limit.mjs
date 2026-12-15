@@ -1,5 +1,5 @@
 // 《腦力極限-初階課》：把課程站的上線版輸出（site-release/）帶進官網 /<目的路徑>/，加官網頁首頁尾、noindex、學員門禁。
-// 用法（在網站根目錄）：node tools/integrate-brain-limit.mjs [課程站輸出資料夾] [--no-videos] [--out=brain-limit] [--course=brain-limit-basic] [--intro=/course-brain-training-basic.html]
+// 用法（在網站根目錄）：node tools/integrate-brain-limit.mjs [課程站輸出資料夾] [--no-videos] [--out=brain-limit] [--course=brain-limit-basic]
 //   本機 mp4 的影片位一律寫成「影片製作中」佔位；只在 localhost 預覽、且 <目的路徑>/videos-local.json 說有帶影片時才換回 <video>。
 //   --no-videos：不帶本機 mp4（本機預覽也顯示佔位）。兩種模式產出的頁面一字不差，都可以 commit。
 //   Vimeo 影片（課程站 videos.json 有 ID 的）是 player.vimeo.com 內嵌，照原樣保留。
@@ -14,18 +14,16 @@ const opt = (k, d) => { const a = ARGS.find((x) => x.startsWith('--' + k + '='))
 const NO_VIDEOS = ARGS.includes('--no-videos');
 const SRC = ARGS.find((a) => !a.startsWith('--')) || process.env.COURSE6_SRC || 'G:/SKY強腦力網頁專案Claude/指揮部/AI群/專案/線上課_六主題/site-release';
 if (!fs.existsSync(path.join(SRC, 'index.html'))) {
-  console.error('用法：node tools/integrate-brain-limit.mjs [課程站輸出資料夾] [--no-videos] [--out=…] [--course=…] [--intro=…]（資料夾要有 index.html）');
+  console.error('用法：node tools/integrate-brain-limit.mjs [課程站輸出資料夾] [--no-videos] [--out=…] [--course=…]（資料夾要有 index.html）');
   process.exit(1);
 }
 const OUT_NAME = opt('out', 'brain-limit');
 if (!/^[a-z0-9-]+$/.test(OUT_NAME)) { console.error('--out 只能用小寫英文、數字、連字號'); process.exit(1); }
 const OUT = path.join(ROOT, OUT_NAME);
 const COURSE_ID = opt('course', 'brain-limit-basic');
-// 介紹頁（T1282 第四輪做好）；要換網址用 --intro= 或改這裡
-const INTRO_URL = opt('intro', '/course-brain-training-basic.html');
-// 誰看得到：本人（會員編號底下）有這門課，或有下面「算數」的任何一門課。
-// 老闆 12-10：「購買任何課程都連結一起開通」「實體班 開通 體驗場不行」。免費課、婦女再就業課程老闆沒提，維持不算。
-// 納入清單＋排除清單（排除優先）；member.html 與 watch.html 有同一份結果清單（BL_GIFT），改這裡要一起改。
+// 誰看得到：老闆 12-14「680的 今天決定全部改成免費課」→ 登入的會員都看得到。
+// 下面的清單只用來判斷要不要補寫一筆免費開通紀錄（已有這門課或算數的課就不寫）。
+// 舊規則（老闆 12-10）：「購買任何課程都連結一起開通」「實體班 開通 體驗場不行」；watch.html 的 BL_GIFT 是同一份結果清單。
 const GIFT_GROUPS = {
   online: ['super-memory', 'super-thinking', 'strong-thinking-basic'], // 付費線上課
   bundle: ['bundle-all'],                                               // 全套大補包
@@ -152,8 +150,6 @@ const unitGate=async(uid)=>{
   open(true);
 };
 const card=(ic,h,p,btns)=>{gate.innerHTML='<div class="sbx-lock"><div class="ic">'+ic+'</div><h2>'+h+'</h2><p>'+p+'</p><div class="sbx-btns">'+btns+'</div></div>';};
-const deny=()=>card('🔒','這是《${COURSE_NAME}》學員內容','開通《${COURSE_NAME}》就能看。',
-  '<a class="sbx-btn main" href="${INTRO_URL}">看《${COURSE_NAME}》介紹 →</a><a class="sbx-btn ghost" href="/member.html">回我的課程</a>');
 const oops=()=>card('⚠️','暫時無法確認觀看權限','網路可能不穩，請重新整理再試一次。','<a class="sbx-btn ghost" href="/member.html">回我的課程</a>');
 document.querySelectorAll('[data-sbx-logout]').forEach(a=>a.addEventListener('click',async e=>{
   e.preventDefault();
@@ -164,7 +160,7 @@ document.querySelectorAll('[data-sbx-logout]').forEach(a=>a.addEventListener('cl
 // 網路卡住時不讓學員一直看轉圈：20 秒還沒結果就先顯示「暫時無法確認」，之後結果回來照樣蓋過去
 setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock')&&!document.querySelector('.cf-ov'))oops();},20000);
 (async()=>{
-  if(TEST){if(TEST==='anon')return toLogin();return TEST==='buy'?unitGate('local-test'):deny();}
+  if(TEST){if(TEST==='anon')return toLogin();return unitGate('local-test');}
   try{
     const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
     sb=createClient('https://gfuqizxzihgydzyqywun.supabase.co','sb_publishable_4OkL-CDoS542x8odCTWbtQ_DzKR7dMv');
@@ -175,12 +171,16 @@ setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock'
     if(!rpcErr&&Array.isArray(rpcIds)){ids=rpcIds.map(x=>(x&&typeof x==='object')?x.member_course_ids:x);}
     else{
       const {data:enroll,error:eErr}=await sb.from('enrollments').select('course_id').eq('user_id',session.user.id);
-      if(eErr)throw eErr;
+      if(eErr)console.warn('[enrollments] 讀取開通紀錄失敗（不影響看課）',eErr.message);
       ids=(enroll||[]).map(e=>e.course_id);
     }
     const hit=(id)=>id===COURSE_ID||GIFT.some(g=>g.endsWith('*')?String(id).startsWith(g.slice(0,-1)):g===id);
-    const owned=ids.some(hit);
-    owned?unitGate(session.user.id):deny();
+    // 免費課：登入就能看；照 watch.html 免費課寫一筆開通紀錄，「我的課程」才列得到，寫入失敗也照樣能看
+    if(!ids.some(hit)){
+      sb.from('enrollments').insert({user_id:session.user.id,course_id:COURSE_ID,source:'free'})
+        .then(({error})=>{if(error&&!/duplicate|unique|conflict/i.test(error.message||''))console.warn('[enrollments] 免費開通紀錄沒寫進去（不影響看課）',error.message);});
+    }
+    unitGate(session.user.id);
   }catch(e){oops();}
 })();
 </script>`;

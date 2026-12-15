@@ -325,10 +325,9 @@
     }
 
     const allCourses = (courses||[]).slice();
-    if(owned.has(BL_ID) || BL_GIFT.some(id=>owned.has(id))){
-      owned.add(BL_ID);
-      if(!allCourses.some(c=>c.id===BL_ID)) allCourses.unshift(BL_FALLBACK);
-    }
+    const noOtherCourse = !allCourses.some(c=>c.id!==BL_ID && owned.has(c.id));
+    owned.add(BL_ID);
+    if(!allCourses.some(c=>c.id===BL_ID)) allCourses.unshift(BL_FALLBACK);
     const ownedCourses = allCourses.filter(c=>owned.has(c.id));
     const otherCourses = allCourses.filter(c=>!owned.has(c.id));
 
@@ -337,10 +336,9 @@
       html += `<div class="merge-note">✓ 你有多種登入方式使用同一個 Email，系統已自動整合成同一個帳號，並補上 ${mergedNow} 筆課程權限。以後用 Email 或 Google 登入，看到的都會一樣。</div>`;
     }
     html += `<div class="section-t"><span class="bar"></span>我的課程（${ownedCourses.length}）</div>`;
-    if(ownedCourses.length){
-      html += '<div class="grid">' + ownedCourses.map(c=>card(c,true)).join('') + '</div>';
-    }else{
-      html += `<div class="foot-note">你目前還沒有已開通的課程。下方是可選購的課程，或先加 LINE 免費試看。<span style="display:block;margin-top:4px;font-size:12px;">如果你之前用 Email 或 Google 買過課，請登出後改用那個方式登入，再到「使用者帳號」按「連結 LINE」。</span></div>`;
+    html += '<div class="grid">' + ownedCourses.map(c=>card(c,true)).join('') + '</div>';
+    if(noOtherCourse){
+      html += `<div class="foot-note">如果你之前用 Email 或 Google 買過課，請登出後改用那個方式登入，再到「使用者帳號」按「連結 LINE」。</div>`;
     }
     if(otherCourses.length){
       html += `<div class="section-t"><span class="bar"></span>探索更多課程</div>`;
@@ -456,10 +454,10 @@
     };
   }
 
-  // 老闆 12-10：買任何課都一起開通《腦力極限-初階課》；算數的課跟 tools/integrate-brain-limit.mjs 的 GIFT、watch.html 的 BL_GIFT 同步
-  const BL_ID = 'brain-limit-basic', BL_GIFT = ['super-memory','super-thinking','strong-thinking-basic','bundle-all','onsite-basic','onsite-advanced'];
+  // 老闆 12-14：《腦力極限-初階課》改成免費課，登入的會員都列在「我的課程」
+  const BL_ID = 'brain-limit-basic';
   const BL_INTRO = 'course-brain-training-basic.html';
-  const BL_FALLBACK = { id:BL_ID, name:'腦力極限-初階課', subtitle:'', description:'', level:1, accent:'teal', price:680 };
+  const BL_FALLBACK = { id:BL_ID, name:'腦力極限-初階課', subtitle:'', description:'', level:1, accent:'teal', price:0 };
   function card(c, owned){
     const ACCENTS = ['amber','teal','violet','indigo','free','rose','gold','grape','crimson','plum','techblue','jade','ember'];
     const color = ACCENTS.includes(c.accent) ? (c.accent==='free'?'violet':c.accent) : 'amber';

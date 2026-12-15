@@ -573,7 +573,7 @@
     const priceHtml = isFree
       ? `<div class="bprice free">免費<small>${priceSub}</small></div>`
       : `<div class="bprice">NT$${Number(c.price).toLocaleString()}<small>${priceSub}</small></div>`;
-    const href = isFree ? (c.intro_url || 'login.html') : (c.intro_url || INTRO[id] || '');
+    const href = isFree ? (c.intro_url || INTRO[id] || 'login.html') : (c.intro_url || INTRO[id] || '');
     const go = sh.go || (isFree ? (c.intro_url ? '免費領取 →' : '免費開通 →') : '看課程內容 →');
     const cover = COVER[id];
     const head = cover
