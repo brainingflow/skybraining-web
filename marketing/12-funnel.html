@@ -159,7 +159,32 @@ li>textarea{margin-top:6px;}
 .vid-soon{display:grid;place-items:center;text-align:center;padding:20px;background:radial-gradient(120% 120% at 15% 0%,#241d10,var(--black) 70%);color:#F3ECDD;}
 .vid-soon .ic{font-size:clamp(30px,6vw,44px);line-height:1;margin-bottom:10px;}
 .vid-soon b{display:block;font-family:var(--round);font-weight:800;font-size:clamp(18px,3vw,24px);color:var(--gold-2);}
-
+.sbx-out{margin-left:auto;flex:none;font-size:14px;color:var(--ink-soft);text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center;}
+.sbx-out:hover{color:var(--indigo);}
+.sbx-gate{max-width:560px;margin:40px auto 70px;padding:0 18px;}
+.sbx-state{padding:70px 0;text-align:center;color:var(--ink-soft);font-size:16px;}
+.sbx-spin{width:34px;height:34px;border:3px solid var(--hair);border-top-color:var(--orange);border-radius:50%;margin:0 auto 16px;animation:sbxsp 1s linear infinite;}
+@keyframes sbxsp{to{transform:rotate(360deg);}}
+.sbx-lock{background:#fff;border:1px solid var(--hair);border-radius:24px;box-shadow:var(--sh-md);padding:40px 30px;text-align:center;}
+.sbx-lock .ic{width:70px;height:70px;border-radius:20px;background:var(--paper-2);display:grid;place-items:center;font-size:32px;margin:0 auto 18px;}
+.sbx-lock h2{font-family:var(--round);font-weight:800;font-size:23px;color:var(--indigo);margin-bottom:10px;}
+.sbx-lock p{color:var(--ink-soft);font-size:15.5px;margin-bottom:24px;}
+.sbx-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.sbx-btn{font-family:var(--round);font-weight:700;font-size:15px;padding:13px 26px;border-radius:40px;display:inline-flex;align-items:center;text-decoration:none;}
+.sbx-btn.main{color:#fff;background:linear-gradient(135deg,#16B0A8,#0d8a83);box-shadow:0 12px 28px rgba(22,176,168,.32);}
+.sbx-btn.ghost{background:var(--paper-2);color:var(--indigo);}
+.sbx-test{position:fixed;left:10px;bottom:10px;z-index:99;background:#b3261e;color:#fff;font-size:12px;padding:4px 10px;border-radius:8px;}
+.cf-ov{position:fixed;inset:0;z-index:9995;background:rgba(21,23,49,.55);display:flex;align-items:center;justify-content:center;padding:20px;animation:cfIn .2s ease;}
+.cf-box{width:min(420px,100%);background:var(--paper);border-radius:24px;padding:34px 24px 22px;text-align:center;box-shadow:0 24px 60px rgba(21,23,49,.3);border-top:6px solid var(--orange);}
+.cf-ch{font-size:14px;color:var(--ink-soft);margin:0 0 6px;overflow-wrap:anywhere;}
+.cf-t{font-family:var(--round);font-weight:800;font-size:clamp(28px,7.4vw,36px);line-height:1.3;color:var(--indigo);margin:0 0 6px;}
+.cf-note{font-size:13.5px;line-height:1.6;color:var(--ink-soft);margin:0 0 20px;}
+.cf-btns{display:flex;flex-direction:column;gap:8px;}
+.cf-go{min-height:56px;font-family:var(--round);font-weight:800;font-size:19px;color:#fff;background:linear-gradient(135deg,#FFB020,#FF8A3D);border:0;border-radius:40px;cursor:pointer;box-shadow:0 12px 28px rgba(255,138,61,.32);}
+.cf-no{min-height:48px;font-family:var(--sans);font-weight:700;font-size:15px;color:var(--ink-soft);background:none;border:0;border-radius:40px;cursor:pointer;}
+.cf-go:focus-visible,.cf-no:focus-visible{outline:3px solid var(--teal);outline-offset:3px;}
+@keyframes cfIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.cf-ov{animation:none}}
 /* ── 社群追蹤按鈕（頁尾）── */
 .sb-social{width:100%;flex-basis:100%;max-width:1180px;margin:0 auto 26px;padding:0 22px 22px;box-sizing:border-box;border-bottom:1px solid rgba(140,140,155,.28);text-align:center;}
 .sb-social.sb-alone{border-bottom:0;border-top:1px solid rgba(140,140,155,.25);margin:34px auto 0;padding:26px 22px 4px;}
@@ -177,8 +202,9 @@ li>textarea{margin-top:6px;}
 </style>
 </head>
 <body data-chapter="ch12">
-<header class="nav"><div class="nav-in"><a class="brand" href="/">強<span class="acc">腦</span>力</a><nav class="crumb" aria-label="你在這裡"><a href="/marketing/index.html">百億品牌成交技術</a><span class="sep">›</span><span aria-current="page">第 12 章</span></nav></div></header>
-<div id="sbx-lab">
+<header class="nav"><div class="nav-in"><a class="brand" href="/">強<span class="acc">腦</span>力</a><nav class="crumb" aria-label="你在這裡"><a href="/member.html">我的課程</a><span class="sep">›</span><a href="/marketing/index.html">百億品牌成交技術</a><span class="sep">›</span><span aria-current="page">第 12 章</span></nav><a class="sbx-out" href="/login.html" data-sbx-logout>登出</a></div></header>
+<div id="sbx-gate" class="sbx-gate"><div class="sbx-state"><div class="sbx-spin"></div>確認觀看權限中…</div><noscript><p class="sbx-state">請開啟瀏覽器的 JavaScript 才能看課。</p></noscript></div>
+<div id="sbx-lab" hidden>
 <div class="ch-hero"><div class="wrap">
 <span class="ch-no">第 12 章</span>
 <h1>行銷漏斗</h1>
@@ -188,7 +214,7 @@ li>textarea{margin-top:6px;}
 </div></div>
 <nav class="toc" aria-label="這一章的段落"><div class="wrap"><a href="#theory">一 理論</a><a href="#case">二 案例</a><a href="#review">三 檢討</a><a href="#reflect">四 反思</a><a href="#example">五 舉例</a><a href="#sources">來源</a></div></nav>
 <main class="wrap">
-<div class="vid"><iframe src="https://player.vimeo.com/video/1255253386?title=0&amp;byline=0&amp;portrait=0" title="第 12 章 行銷漏斗｜影片" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="vid"><iframe data-sbx-src="https://player.vimeo.com/video/1255253386?title=0&amp;byline=0&amp;portrait=0" title="第 12 章 行銷漏斗｜影片" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <section class="sec s-theory" id="theory"><h2><span class="sno">一</span>理論</h2><h3>一句話定義</h3><ul><li>行銷漏斗＝<strong>把客人從「知道你」到「再回來買」拆成幾層，看每一層掉了多少人，先補掉最多的那一層。</strong></li></ul><h3>先講結論</h3><ul><li>生意不好，通常不是「全部都不好」，而是某一層特別漏。</li><li>沒有數字，你只能猜；有數字，你知道下一步該做什麼。</li><li>補漏斗的順序：<strong>先補最下面、最接近錢的那層</strong>，再往上加流量。上面灌再多水，底下破洞還是流光。</li></ul><h3>五層漏斗</h3><ol><li><strong>知道</strong>：看過你的人（觸及、路過、看到貼文）</li><li><strong>有興趣</strong>：主動多看一眼的人（點進主頁、加 LINE、問價）</li><li><strong>試用</strong>：踏出第一步的人（免費課、體驗、試吃、小額商品）</li><li><strong>購買</strong>：付錢的人</li><li><strong>回購／介紹</strong>：再買、或帶朋友來的人</li></ol><h3>三步驟：畫、算、補</h3><ol><li><strong>畫</strong>：把你的五層寫出來，每層寫「客人在這層做了什麼動作」。</li><li><strong>算</strong>：每層填一個最近一個月的數字，算出「下一層 ÷ 這一層」的轉換率。</li><li><strong>補</strong>：找轉換率最低、或掉人最多的那一層，一次只改一件事，下個月再算一次。</li></ol><h3>轉換率怎麼算（示範，數字為虛構）</h3><ul><li>加 LINE 200 人 → 來體驗 40 人：40 ÷ 200 ＝ 20%</li><li>來體驗 40 人 → 報名 4 人：4 ÷ 40 ＝ 10%</li><li>看起來第二段比較低，就先從「體驗後怎麼邀請」下手。</li></ul><figure class="fig"><a href="/marketing/images/1280/skybraining-marketing-12-funnel-diagram.webp" target="_blank" rel="noopener" aria-label="放大看第 12 章圖解"><img src="/marketing/images/1280/skybraining-marketing-12-funnel-diagram.webp" srcset="/marketing/images/640/skybraining-marketing-12-funnel-diagram.webp 640w, /marketing/images/1280/skybraining-marketing-12-funnel-diagram.webp 1280w" sizes="(max-width:820px) 100vw, 780px" width="1280" height="720" alt="第 12 章 行銷漏斗 理論圖解" loading="lazy" decoding="async"></a><figcaption>圖解：行銷漏斗（點圖放大）</figcaption></figure></section>
 <section class="sec s-case" id="case"><h2><span class="sno">二</span>案例</h2><h3>案例 1（真實）：Amazon Prime，用「先用再說」把人帶進會員</h3><ul><li><strong>背景</strong>：Amazon 在 2005 年推出 Prime 會員，當時年費 79 美元，主打美國本土符合資格商品免運、兩天送達。</li><li><strong>他們做了什麼</strong>：<ul><li>把「試用」這一層做得非常好進：依 Amazon 官方說明，符合資格的新會員可以免費試用 30 天，期間享有和付費會員一樣的運送、Prime Video 等權益。</li><li>試用結束時，如果你沒有取消，就會變成付費會員；想取消可以在試用期內自己操作。</li><li>會員權益一路加：影音、音樂、閱讀等，讓「留下來」的理由越來越多（這是在顧「回購」那一層）。</li></ul></li><li><strong>發生了什麼</strong>：<ul><li>據 Variety 2021 年 4 月報導，Prime 全球會員數達 2 億。</li></ul></li><li><strong>漏斗怎麼看</strong>：<ul><li>知道：Amazon 購物網站本身的大量流量</li><li>試用：30 天免費，門檻低</li><li>購買：試用到期轉成付費</li><li>回購：年費制，加上越來越多的權益讓人續約</li></ul></li></ul><h3>案例 2：舉例：高雄一間瑜伽教室，找到漏最兇的那一層（人物、數字皆為虛構）</h3><ul><li><strong>背景</strong>：老師小安每月 IG 貼文觸及不少人，可是新學員一直很少，她以為是「曝光不夠」，準備開始投廣告。</li><li><strong>她先算了一個月的漏斗</strong>：<ul><li>IG 觸及 5,000 人 → 私訊問課 100 人（2%）</li><li>問課 100 人 → 來上體驗課 50 人（50%）</li><li>體驗 50 人 → 報名月卡 3 人（6%）</li></ul></li><li><strong>發現</strong>：問題不在曝光，在「體驗後報名」只有 6%。原來她上完體驗課就說「有興趣再私訊我」，沒有當場介紹方案。</li><li><strong>她改了一件事</strong>：體驗課最後 5 分鐘，介紹兩種方案，讓學員當場選，不選也沒關係。</li><li><strong>下個月（虛構示意）</strong>：體驗 48 人 → 報名 9 人，報名率從 6% 變成約 19%。她把原本要投廣告的錢先留著。</li></ul></section>
 <section class="sec s-review" id="review"><h2><span class="sno">三</span>檢討</h2><h3>做對了什麼</h3><ul><li><strong>Amazon</strong>：把最難的一步「付年費」拆成「先免費用 30 天」，門檻降下來；再用越加越多的權益顧住續約。</li><li><strong>瑜伽教室</strong>：先算數字才花錢，發現該補的是體驗後的邀請，不是曝光。<strong>一次只改一件事，才看得出是哪個改動有效。</strong></li></ul><h3>運氣成分</h3><ul><li>Amazon 本來就有巨大的購物流量與物流網，試用結束時很多人已經習慣了免運，這是一般小生意沒有的底子。</li><li>瑜伽教室的例子是一個月的數字，人數少時，起伏可能只是季節或巧合，要連續看幾個月。</li></ul><h3>換到台灣小生意還適用嗎？</h3><ul><li><strong>適用</strong>：五層漏斗、算轉換率、先補最漏的那層——用一張 Excel 或一本筆記本就能做。</li><li><strong>台灣在地常見的「試用」</strong>：免費體驗課、試吃、首次優惠、免費檢測、小份量商品。</li><li><strong>要小心</strong>：<ul><li>「試用到期自動扣款」在台灣要事先清楚告知，讓客人自己選擇，不要讓人覺得被設計。</li><li>小生意人數少，不要一週算一次就急著改，至少看一個月。</li></ul></li></ul></section>
@@ -244,6 +270,90 @@ li>textarea{margin-top:6px;}
   window.addEventListener('pagehide',function(){if(tm)save();});
 })();
 </script>
-
+<script type="module">
+const COURSE_ID="marketing-basic",MODE="login",PAID_ALSO=[],HOME="/marketing/index.html";
+const gate=document.getElementById('sbx-gate'),lab=document.getElementById('sbx-lab');
+const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+// 本機測試開關（?mk_test=anon／nobuy／buy／off，記在 localStorage mk_lab_test）：hostname 不是 localhost／127.0.0.1 一律無效
+let TEST=null;
+if(LOCAL){try{const q=new URLSearchParams(location.search),v=q.get('mk_test');if(['anon','nobuy','buy'].includes(v))localStorage.setItem('mk_lab_test',v);if(v==='off')localStorage.removeItem('mk_lab_test');if(q.get('mk_reset')==='1')localStorage.removeItem('sb_cf:local-test:'+COURSE_ID);TEST=localStorage.getItem('mk_lab_test');}catch(e){}if(!['anon','nobuy','buy'].includes(TEST))TEST=null;}
+if(TEST){const b=document.createElement('div');b.className='sbx-test';b.textContent='本機測試模式：'+TEST+'（門禁 '+MODE+'）';document.body.appendChild(b);}
+let sb=null;
+const toLogin=()=>location.replace('/login.html?next='+encodeURIComponent(location.href));
+const open=()=>{gate.remove();lab.hidden=false;
+  document.querySelectorAll('iframe[data-sbx-src]').forEach(f=>{f.src=f.getAttribute('data-sbx-src');f.removeAttribute('data-sbx-src');});
+  if(location.hash){const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView();}};
+const UNIT=(()=>{const c=document.body.dataset.chapter||'';return /^ch\d{2}$/.test(c)?c:'';})();
+const UNIT_TITLE=document.title.split('｜')[0];
+const leave=()=>{let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(e){}
+  if(same&&history.length>1)history.back();else location.href=HOME;};
+const ask=()=>new Promise(res=>{
+  const ov=document.createElement('div');ov.className='cf-ov';
+  ov.innerHTML='<div class="cf-box" role="dialog" aria-modal="true" aria-labelledby="cfT" aria-describedby="cfN"><p class="cf-ch"></p><h2 class="cf-t" id="cfT">衝啊！繼續下一章！</h2><p class="cf-note" id="cfN">按確定就算上過這一章</p><div class="cf-btns"><button type="button" class="cf-go">確定</button><button type="button" class="cf-no">先不要</button></div></div>';
+  ov.querySelector('.cf-ch').textContent=UNIT_TITLE;
+  const done=(ok)=>{document.removeEventListener('keydown',key,true);ov.remove();res(ok);};
+  const key=(e)=>{if(e.key==='Escape'){e.preventDefault();done(false);}else if(e.key==='Tab'){const b=[...ov.querySelectorAll('button')],i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?b.length-1:1))%b.length].focus();}};
+  ov.querySelector('.cf-go').onclick=()=>done(true);
+  ov.querySelector('.cf-no').onclick=()=>done(false);
+  document.addEventListener('keydown',key,true);
+  document.body.appendChild(ov);
+  ov.querySelector('.cf-go').focus({preventScroll:true});
+});
+// 寫入失敗也照樣讓學員看課，只在主控台留錯誤；本機記一份，同一台瀏覽器不會一直被問。本機測試模式只記在瀏覽器、不寫資料庫。
+const unitGate=async(uid)=>{
+  if(!UNIT)return open();
+  const store='sb_cf:'+uid+':'+COURSE_ID;let keys=[];
+  try{keys=JSON.parse(localStorage.getItem(store)||'[]');}catch(e){}
+  if(!Array.isArray(keys))keys=[];
+  if(keys.includes(UNIT))return open();
+  if(!TEST){
+    try{
+      const {data,error}=await sb.from('lesson_confirms').select('chapter_key').eq('course_id',COURSE_ID).eq('chapter_key',UNIT);
+      if(error)throw error;
+      if(data&&data.length)return open();
+    }catch(e){console.error('[lesson_confirms] 讀取已確認章節失敗（不影響看課）',e);}
+  }
+  gate.innerHTML='';
+  if(!(await ask()))return leave();
+  keys.push(UNIT);try{localStorage.setItem(store,JSON.stringify(keys));}catch(e){}
+  if(!TEST){
+    sb.from('lesson_confirms').insert({course_id:COURSE_ID,chapter_key:UNIT,chapter_title:UNIT_TITLE.slice(0,200)})
+      .then(({error})=>{if(error&&error.code!=='23505'&&!/duplicate|unique/i.test(error.message||''))console.error('[lesson_confirms] 寫入失敗（不影響看課）',error);})
+      .catch(e=>console.error('[lesson_confirms] 寫入失敗（不影響看課）',e));
+  }
+  open();
+};
+const card=(ic,h,p,btns)=>{gate.innerHTML='<div class="sbx-lock"><div class="ic">'+ic+'</div><h2>'+h+'</h2><p>'+p+'</p><div class="sbx-btns">'+btns+'</div></div>';};
+const deny=()=>card('🔒','這是《百億品牌成交技術：12 堂行銷實戰課》學員內容','開通《百億品牌成交技術：12 堂行銷實戰課》就能看。',
+  '<a class="sbx-btn ghost" href="/member.html">回我的課程</a>');
+const oops=()=>card('⚠️','暫時無法確認觀看權限','網路可能不穩，請重新整理再試一次。','<a class="sbx-btn ghost" href="/member.html">回我的課程</a>');
+document.querySelectorAll('[data-sbx-logout]').forEach(a=>a.addEventListener('click',async e=>{
+  e.preventDefault();
+  if(TEST){try{localStorage.removeItem('mk_lab_test');}catch(x){}}
+  else if(sb){try{await sb.auth.signOut();}catch(x){}}
+  location.href='/login.html';
+}));
+setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock')&&!document.querySelector('.cf-ov'))oops();},20000);
+(async()=>{
+  if(TEST){if(TEST==='anon')return toLogin();if(MODE==='login')return open();return TEST==='buy'?unitGate('local-test'):deny();}
+  try{
+    const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+    sb=createClient('https://gfuqizxzihgydzyqywun.supabase.co','sb_publishable_4OkL-CDoS542x8odCTWbtQ_DzKR7dMv');
+    const {data:{session}}=await sb.auth.getSession();
+    if(!session)return toLogin();
+    if(MODE==='login')return open();
+    let ids=null;
+    const {data:rpcIds,error:rpcErr}=await sb.rpc('member_course_ids');
+    if(!rpcErr&&Array.isArray(rpcIds)){ids=rpcIds.map(x=>(x&&typeof x==='object')?x.member_course_ids:x);}
+    else{
+      const {data:enroll,error:eErr}=await sb.from('enrollments').select('course_id').eq('user_id',session.user.id);
+      if(eErr)throw eErr;
+      ids=(enroll||[]).map(e=>e.course_id);
+    }
+    const hit=(id)=>id===COURSE_ID||PAID_ALSO.some(g=>g.endsWith('*')?String(id).startsWith(g.slice(0,-1)):g===id);
+    ids.some(hit)?unitGate(session.user.id):deny();
+  }catch(e){oops();}
+})();
+</script>
 </body>
 </html>

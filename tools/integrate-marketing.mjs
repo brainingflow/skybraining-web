@@ -14,7 +14,7 @@ const CFG = {
   name: '百億品牌成交技術：12 堂行銷實戰課', // 課名（不含書名號），教室首頁標題、介紹頁、確認窗、門禁字卡用這個
   short: '百億品牌成交技術',         // 短名：麵包屑、分頁標題這類窄的地方
   price: null,                      // 數字＝NT$ 價格（例 3600）；null＝顯示「即將開放」
-  gate: 'free',                     // 'free'＝免登入打開就看（分享網址用）；'login'＝登入就能看；'paid'＝買了才能看
+  gate: 'login',                    // 'free'＝免登入打開就看（分享網址用）；'login'＝登入就能看；'paid'＝買了才能看
   courseId: 'marketing-basic',      // 課程代號：結帳、開通紀錄、確認窗紀錄都用這個
   paidAlso: [],                     // gate='paid' 時另外算數的課（例 'bundle-all'）
   out: 'marketing',                 // 教室資料夾
@@ -352,7 +352,8 @@ const GATE_CSS = `.sbx-out{margin-left:auto;flex:none;font-size:14px;color:var(-
 const GATE_HTML = `<div id="sbx-gate" class="sbx-gate"><div class="sbx-state"><div class="sbx-spin"></div>確認觀看權限中…</div><noscript><p class="sbx-state">請開啟瀏覽器的 JavaScript 才能看課。</p></noscript></div>`;
 
 // 判斷方式同《腦力極限-初階課》教室（tools/integrate-brain-limit.mjs）：沒登入→login.html?next=；
-// login 模式登入就放行；paid 模式看 member_course_ids()，RPC 出錯才退回查自己的 enrollments。
+// login 模式登入就直接打開（免費課不跳確認窗、不寫 lesson_confirms）；Vimeo 寫在 data-sbx-src，放行後才換成 src。
+// paid 模式看 member_course_ids()，RPC 出錯才退回查自己的 enrollments。
 // 確認窗「衝啊！繼續下一章！」：每章第一次打開按確定才顯示並寫 lesson_confirms（退費「上課未超過六分之一」靠這份紀錄算）。
 const GATE_JS = `<script type="module">
 const COURSE_ID=${JSON.stringify(CFG.courseId)},MODE=${JSON.stringify(GATE)},PAID_ALSO=${JSON.stringify(CFG.paidAlso)},HOME=${JSON.stringify(HOME)};
@@ -365,6 +366,7 @@ if(TEST){const b=document.createElement('div');b.className='sbx-test';b.textCont
 let sb=null;
 const toLogin=()=>location.replace('/login.html?next='+encodeURIComponent(location.href));
 const open=()=>{gate.remove();lab.hidden=false;
+  document.querySelectorAll('iframe[data-sbx-src]').forEach(f=>{f.src=f.getAttribute('data-sbx-src');f.removeAttribute('data-sbx-src');});
   if(location.hash){const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView();}};
 const UNIT=(()=>{const c=document.body.dataset.chapter||'';return /^ch\\d{2}$/.test(c)?c:'';})();
 const UNIT_TITLE=document.title.split('｜')[0];
@@ -418,13 +420,13 @@ document.querySelectorAll('[data-sbx-logout]').forEach(a=>a.addEventListener('cl
 }));
 setTimeout(()=>{if(lab.hidden&&gate.isConnected&&!gate.querySelector('.sbx-lock')&&!document.querySelector('.cf-ov'))oops();},20000);
 (async()=>{
-  if(TEST){if(TEST==='anon')return toLogin();return (TEST==='buy'||MODE==='login')?unitGate('local-test'):deny();}
+  if(TEST){if(TEST==='anon')return toLogin();if(MODE==='login')return open();return TEST==='buy'?unitGate('local-test'):deny();}
   try{
     const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
     sb=createClient('https://gfuqizxzihgydzyqywun.supabase.co','sb_publishable_4OkL-CDoS542x8odCTWbtQ_DzKR7dMv');
     const {data:{session}}=await sb.auth.getSession();
     if(!session)return toLogin();
-    if(MODE==='login')return unitGate(session.user.id);
+    if(MODE==='login')return open();
     let ids=null;
     const {data:rpcIds,error:rpcErr}=await sb.rpc('member_course_ids');
     if(!rpcErr&&Array.isArray(rpcIds)){ids=rpcIds.map(x=>(x&&typeof x==='object')?x.member_course_ids:x);}
@@ -639,7 +641,7 @@ function chapterPage(ch) {
   }).join('');
   const src = vimeo((CFG.videos || {})[ch.nn]);
   const video = src
-    ? `<div class="vid"><iframe src="${src}" title="第 ${ch.no} 章 ${esc(ch.title)}｜影片" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
+    ? `<div class="vid"><iframe ${FREE ? 'src' : 'data-sbx-src'}="${src}" title="第 ${ch.no} 章 ${esc(ch.title)}｜影片" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
     : `<div class="vid vid-soon" role="note"><div><div class="ic" aria-hidden="true">🎬</div><b>影片上傳中，稍後回來看</b></div></div>`;
   return `${labHead(`第 ${ch.no} 章　${ch.title}｜${SHORT}｜強腦力`, `${BOOK}第 ${ch.no} 章 ${ch.title}：${plain(ch.sub)}`, SITE + ch.page)}
 <body data-chapter="${ch.key}">

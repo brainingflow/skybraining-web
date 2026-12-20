@@ -94,7 +94,8 @@
     <h1>AI 入門：從看懂到會用 ChatGPT</h1>
   </div>
   <div id="content">
-    <div class="state"><div class="spin"></div>影片載入中…</div>
+    <div class="state"><div class="spin"></div>確認觀看權限中…</div>
+    <noscript><p class="state">請開啟瀏覽器的 JavaScript 才能看課。</p></noscript>
   </div>
 </main>
 
@@ -103,10 +104,20 @@
   <span class="fab-text">LINE諮詢</span>
 </a>
 
-<script>
-(function(){
-  var SUPABASE_URL = 'https://gfuqizxzihgydzyqywun.supabase.co';
-  var SUPABASE_ANON = 'sb_publishable_4OkL-CDoS542x8odCTWbtQ_DzKR7dMv';
+<script type="module">
+// 門禁同《腦力極限-初階課》教室：沒登入就 location.replace 到 login.html?next=（登入後回這一頁），登入就能看、不查訂單；影片清單登入後才抓、才放 iframe
+const SUPABASE_URL = 'https://gfuqizxzihgydzyqywun.supabase.co';
+const SUPABASE_ANON = 'sb_publishable_4OkL-CDoS542x8odCTWbtQ_DzKR7dMv';
+const toLogin = () => location.replace('/login.html?next=' + encodeURIComponent(location.href));
+try{
+  const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+  const { data: { session } } = await createClient(SUPABASE_URL, SUPABASE_ANON).auth.getSession();
+  if(session) start(); else toLogin();
+}catch(e){
+  document.getElementById('content').innerHTML = '<div class="empty"><div class="ic">⚠️</div><div class="big">暫時無法確認觀看權限</div><p style="margin-top:10px;color:var(--ink-soft)">網路可能不穩，請重新整理再試一次。</p></div>';
+}
+
+function start(){
   var COURSE_ID = 'pro-aivideo';
   var LAST_KEY = 'sb_ai_intro_last';
   var box = document.getElementById('content');
@@ -167,7 +178,7 @@
     items.forEach(function(it, i){ if(it.vid===last) start = i; });
     play(start, false);
   }
-})();
+}
 </script>
 </body>
 </html>
