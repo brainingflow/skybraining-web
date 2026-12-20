@@ -89,8 +89,9 @@
       const u = new URL(raw, location.href);
       if(u.protocol !== 'https:' && u.protocol !== 'http:') return null;
       if(u.origin !== location.origin && u.origin !== 'https://skybraining.com') return null;
-      if(/[/](login|line-callback)([.]html)?$/i.test(u.pathname)) return null;
-      return location.origin + u.pathname + u.search + u.hash;
+      const path = '/' + u.pathname.replace(/^[\/\\]+/, '');   // 同 login.html：開頭多個斜線收成一個
+      if(/[/](login|line-callback)([.]html)?$/i.test(path)) return null;
+      return location.origin + path + u.search + u.hash;
     }catch(e){ return null; }
   };
   // 失敗畫面的登入鈕也要帶回原頁（例如掃碼結帳頁）；takeNext 讀完就清掉，所以只讀一次存起來

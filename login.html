@@ -174,9 +174,12 @@
       const raw = new URLSearchParams(location.search).get('next');
       if(!raw) return 'member.html';
       const u = new URL(raw, location.href);
-      if(u.origin !== location.origin) return 'member.html';
-      if(/login\.html$/.test(u.pathname)) return 'member.html';   // 不要繞回自己
-      return u.pathname.replace(/^\//,'') + u.search + u.hash;
+      if(u.protocol !== location.protocol || u.origin !== location.origin) return 'member.html';
+      // /.///example.com 這類寫法解析後 pathname 會是 //example.com，只去掉一個斜線就變成協定相對網址跳站外，
+      // 所以開頭的斜線（反斜線一併算）全部收成一個，輸出一律是單一 / 開頭的站內絕對路徑
+      const path = '/' + u.pathname.replace(/^[\/\\]+/, '');
+      if(/\/login(\.html)?$/i.test(path)) return 'member.html';   // 不要繞回自己
+      return path + u.search + u.hash;
     }catch(e){ return 'member.html'; }
   })();
 
