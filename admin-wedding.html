@@ -70,6 +70,20 @@
   @keyframes sp{to{transform:rotate(360deg);}}
   .empty{padding:26px 0;text-align:center;color:var(--ink-soft);font-size:14px;}
   .demo{background:#FFF6DC;color:#8a6d1a;text-align:center;font-size:13px;padding:8px 14px;border-bottom:1px solid #f0dfa8;}
+  .v-title{font-family:var(--round);font-weight:800;font-size:19px;color:var(--indigo);margin-bottom:4px;}
+  .v-url{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 14px;}
+  .v-url code{font-size:14px;background:var(--paper-2);padding:6px 10px;border-radius:9px;word-break:break-all;color:var(--indigo);}
+  .v-form{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px;}
+  .v-form input{padding:9px 12px;border:1.5px solid var(--hair);border-radius:11px;font-family:var(--sans);font-size:14px;color:var(--ink);background:var(--paper);flex:1 1 220px;min-width:0;}
+  .v-form input:focus{outline:none;border-color:var(--orange);}
+  .btn-primary{color:#fff;background:var(--orange);}
+  .btn-sm{font-size:13px;padding:6px 12px;}
+  .v-list{border:1px solid var(--hair);border-radius:12px;}
+  .v-row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--hair);font-size:14px;}
+  .v-row:last-child{border-bottom:none;}
+  .v-row .e{font-weight:700;word-break:break-all;}
+  .v-row .meta{font-size:12.5px;color:var(--ink-soft);}
+  .v-row .grow{flex:1;min-width:0;}
 </style>
 </head>
 <body>
@@ -105,6 +119,10 @@
   const fmt=(s)=>{ if(!s) return ''; const d=new Date(s); const p=n=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()); };
   // 同一個人改回覆會再送一筆：姓名（去空白）＋手機（只留數字）相同就算同一人，只採最新那筆
   const keyOf=(r)=>String(r.name||'').replace(/\s+/g,'')+'|'+String(r.phone||'').replace(/\D/g,'');
+  const LIST_URL='https://skybraining.com/wedding-list.html';
+  const DEMO_VIEWERS=[
+    { id:'v1', email:'family@example.com', note:'示範：家人', created_at:'2027-01-02T09:00:00+08:00', created_by:'admin@example.com' }
+  ];
 
   (async ()=>{
     if(DEMO){
@@ -139,6 +157,18 @@
           </div>
           <div id="listWrap"><div class="state"><div class="spin"></div>載入名單中…</div></div>
           <div class="msg" id="msg"></div>
+        </div>
+        <div class="card" id="viewersCard">
+          <div class="v-title">可以看名單的人</div>
+          <div class="sub" style="margin-bottom:0;">把下面的網址給對方，請他用這裡登記的 Email、以 Google 或 Email 登入（LINE 登入可能對不到 Email）。他只能看名單，不能修改，也看不到後台其他頁。</div>
+          <div class="v-url"><code id="listUrl">${esc(LIST_URL)}</code><button class="btn btn-ghost btn-sm" type="button" id="copyUrl">複製網址</button></div>
+          <form class="v-form" id="vForm" novalidate>
+            <input type="email" id="vEmail" placeholder="對方登入用的 Email" aria-label="Email" autocomplete="off" maxlength="254">
+            <input type="text" id="vNote" placeholder="備註（例如：婚顧、家人）" aria-label="備註" maxlength="100">
+            <button class="btn btn-primary" type="submit" id="vAdd">新增</button>
+          </form>
+          <div id="vList"><div class="state"><div class="spin"></div>載入中…</div></div>
+          <div class="msg" id="vMsg"></div>
         </div>
       </div>`;
 
@@ -224,6 +254,73 @@
     $('btnReload').addEventListener('click',load);
     $('btnExport').addEventListener('click',exportCsv);
     load();
+
+    let viewers=[];
+    const vMsg=(t,type)=>{ const m=$('vMsg'); m.className='msg show '+type; m.textContent=t; };
+    const vErr=(e)=>{
+      const m=String((e&&e.message)||e||''), c=String((e&&e.code)||'');
+      console.warn('[可以看名單的人] 原始錯誤：',m,e);
+      if(c==='23505'||/duplicate key|wedding_viewers_email_key/i.test(m)) return '這個 Email 已經在名單裡了。';
+      if(c==='42P01'||c==='PGRST205'||/wedding_viewers|schema cache|does not exist/i.test(m)) return '還沒開通：請先在 Supabase SQL Editor 貼上 supabase/sql/2026-12-22_wedding_viewers.sql 再 Run。';
+      if(c==='42501'||/row-level security|permission denied/i.test(m)) return '沒有權限：請確認你是用管理員帳號登入。';
+      if(/Failed to fetch|NetworkError|Load failed/i.test(m)) return '網路好像斷了，請確認連線後再試一次。';
+      return '系統暫時出了點問題，請稍後再試一次。';
+    };
+    function renderViewers(){
+      if(!viewers.length){ $('vList').innerHTML='<div class="empty">還沒有人。新增後對方登入就看得到名單。</div>'; return; }
+      $('vList').innerHTML=`<div class="v-list">${viewers.map(v=>`
+        <div class="v-row" data-vid="${esc(v.id)}">
+          <div class="grow"><div class="e">${esc(v.email)}</div><div class="meta">${v.note?esc(v.note)+'・':''}${esc(fmt(v.created_at))} 新增${v.created_by?'（'+esc(v.created_by)+'）':''}</div></div>
+          <button class="btn btn-ghost btn-sm" type="button" data-del="${esc(v.id)}">移除</button>
+        </div>`).join('')}</div>`;
+    }
+    async function loadViewers(){
+      if(DEMO){ viewers=DEMO_VIEWERS.map(v=>({...v})); renderViewers(); return; }
+      const { data, error }=await supabase.from('wedding_viewers').select('id,email,note,created_at,created_by').order('created_at',{ ascending:true });
+      if(error){ $('vList').innerHTML=`<div class="empty">${esc(vErr(error))}</div>`; return; }
+      viewers=data||[]; renderViewers();
+    }
+    $('copyUrl').addEventListener('click',async ()=>{
+      const b=$('copyUrl');
+      try{ await navigator.clipboard.writeText(LIST_URL); b.textContent='已複製'; }
+      catch(e){
+        const r=document.createRange(); r.selectNodeContents($('listUrl'));
+        const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        b.textContent='已選取，請按 Ctrl+C';
+      }
+      setTimeout(()=>{ if($('copyUrl')) $('copyUrl').textContent='複製網址'; },2500);
+    });
+    $('vForm').addEventListener('submit',async (ev)=>{
+      ev.preventDefault();
+      const email=$('vEmail').value.trim().toLowerCase(), note=$('vNote').value.trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ vMsg('請輸入正確的 Email。','error'); $('vEmail').focus(); return; }
+      if(viewers.some(v=>v.email===email)){ vMsg('這個 Email 已經在名單裡了。','error'); return; }
+      $('vAdd').disabled=true;
+      try{
+        if(DEMO){ viewers.push({ id:'v'+Date.now(), email, note:note||null, created_at:new Date().toISOString(), created_by:'admin@example.com' }); }
+        else{
+          const { data, error }=await supabase.from('wedding_viewers').insert({ email, note:note||null }).select('id,email,note,created_at,created_by').single();
+          if(error){ vMsg(vErr(error),'error'); return; }
+          viewers.push(data);
+        }
+        renderViewers();
+        $('vEmail').value=''; $('vNote').value='';
+        vMsg('已新增 '+email+'。把上面的網址給對方，請他用這個 Email 登入。','ok');
+      }finally{ $('vAdd').disabled=false; }
+    });
+    $('vList').addEventListener('click',async (ev)=>{
+      const b=ev.target.closest('[data-del]'); if(!b) return;
+      const v=viewers.find(x=>String(x.id)===b.getAttribute('data-del')); if(!v) return;
+      if(!confirm('確定移除 '+v.email+'？移除後他就看不到名單了。')) return;
+      b.disabled=true;
+      if(!DEMO){
+        const { data, error }=await supabase.from('wedding_viewers').delete().eq('id',v.id).select('id');
+        if(error||!data||!data.length){ b.disabled=false; vMsg(error?vErr(error):'沒有移除成功，請重新整理後再試一次。','error'); return; }
+      }
+      viewers=viewers.filter(x=>x!==v); renderViewers();
+      vMsg('已移除 '+v.email+'。','ok');
+    });
+    loadViewers();
   })();
 </script>
 </body>
