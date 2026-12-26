@@ -171,6 +171,17 @@ footer p{margin:0 0 6px}
   </div>
 </footer>
 <script>
+/* 從翻頁版點進來（網址帶 #flip）：返回連結改回翻頁版同一頁，「其他主題」繼續帶著 #flip；從首頁進來的走下面原本的邏輯 */
+if(location.hash === '#flip'){
+  document.querySelectorAll('a[href^="../index.html"]').forEach(function(a){
+    a.setAttribute('href', a.getAttribute('href').replace('../index.html', '../flip.html'));
+    if(a.hasAttribute('data-back')) a.addEventListener('click', function(e){
+      if(e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if(/^https?:\/\/[^\/]+\/ulove-family\/flip(\.html)?$/.test(document.referrer) && document.referrer.indexOf(location.origin + '/') === 0 && history.length > 1){ e.preventDefault(); history.back(); }
+    });
+  });
+  document.querySelectorAll('.more-topics a').forEach(function(a){ a.setAttribute('href', a.getAttribute('href') + '#flip'); });
+}
 /* 返回列表：剛從首頁點進來就用上一頁（首頁原樣、位置不動）；直接開這頁才走連結，首頁會把這篇的卡片直接放到畫面中上 */
 document.querySelectorAll('a[data-back]').forEach(function(a){
   a.addEventListener('click', function(e){
