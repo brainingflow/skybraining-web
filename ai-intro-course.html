@@ -69,6 +69,18 @@
   .ep.soon:hover{background:#fff;}
   .ep.soon .no{background:#e5e3da;color:var(--ink-soft);}
   .ep .soon-tag{margin-left:auto;font-size:14px;color:var(--ink-soft);background:var(--paper-2);padding:3px 10px;border-radius:12px;flex:none;}
+  .ep.locked{cursor:default;}
+  .ep.locked:hover{background:#fff;}
+  .ep .lock{margin-left:auto;font-size:15px;flex:none;}
+  .gate{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;box-shadow:var(--shadow-md);display:grid;place-items:center;text-align:center;color:#fff;padding:20px;background:linear-gradient(135deg,#22264f,#0d0f22);}
+  @media(max-width:600px){.gate{aspect-ratio:auto;min-height:260px;border-radius:12px;}}
+  .gate .big{font-family:var(--round);font-weight:800;font-size:clamp(21px,3vw,27px);line-height:1.35;}
+  .gate .sub{margin-top:6px;font-size:16px;color:rgba(255,255,255,.78);}
+  .btn.line{margin-top:18px;background:var(--line-brand);box-shadow:0 10px 24px rgba(6,199,85,.35);}
+  .btn.line:hover{background:var(--line-deep);}
+  .btn.line svg{width:24px;height:24px;fill:#fff;}
+  .gate .msg{margin-top:12px;font-size:15px;color:#ffd7a8;min-height:1em;}
+  .gate .alt{display:inline-block;margin-top:10px;font-size:15px;color:rgba(255,255,255,.78);text-decoration:underline;text-underline-offset:3px;}
   .empty{padding:70px 20px;text-align:center;background:#fff;border:1px solid var(--hair);border-radius:18px;box-shadow:var(--shadow-sm);margin-bottom:110px;}
   .empty .ic{font-size:46px;}
   .empty .big{font-family:var(--round);font-weight:800;font-size:clamp(22px,3.4vw,28px);color:var(--indigo);margin-top:8px;}
@@ -93,6 +105,35 @@
     <span class="tag-top">AI 短影音實戰班・含演練共 8 小時</span>
     <h1>AI 入門：從看懂到會用 ChatGPT</h1>
   </div>
+  <script>
+  // 只開放就業力（婦女再就業）課程；付費腦力課（過目不忘、瘋狂心智圖等）不得加進來，那些要走 watch.html 查購買
+  // 名稱是資料庫還沒有那門課時的備用字，資料庫有就以資料庫的 name／subtitle 為準
+  window.CAREER_COURSES = {
+    'pro-aivideo': 'AI短影音實戰',
+    'pro-sales': '百億成交技術',
+    'pro-style': '整體造型設計',
+    'pro-cupping': '溫罐筋膜調理課程',
+    'pro-bodywork': '牛角筋絡調理課程',
+    'pro-aroma': '芳香精油按摩 技能培訓班',
+    'pro-cooking': '中餐料理實作班',
+    'pro-miaozhu': '妙珠【美容講座】',
+    'pro-rental': '包租代管實戰班',
+    'pro-yuting': '包租代管實戰班・葉毓亭老師',
+    'pro-singingbowl': '頌缽－缽動筋膜調理實務班',
+    'pro-tilin': '初階泰式高床按摩課程'
+  };
+  (function(){
+    var c = new URLSearchParams(location.search).get('c');
+    window.CAREER_CID = c ? c : 'pro-aivideo';
+    // 不帶參數或帶 pro-aivideo：保留原本的 AI 入門標題
+    if(window.CAREER_CID === 'pro-aivideo') return;
+    var h = document.querySelector('.head'), tag = h.querySelector('.tag-top'), h1 = h.querySelector('h1');
+    var name = Object.prototype.hasOwnProperty.call(window.CAREER_COURSES, window.CAREER_CID) ? window.CAREER_COURSES[window.CAREER_CID] : '';
+    tag.textContent = '婦女再就業・線上課程';
+    h1.textContent = name || '找不到這門課';
+    document.title = (name || '找不到這門課') + '｜強腦力 SkyBraining';
+  })();
+  </script>
   <div id="content">
     <div class="state"><div class="spin"></div>確認觀看權限中…</div>
     <noscript><p class="state">請開啟瀏覽器的 JavaScript 才能看課。</p></noscript>
@@ -105,21 +146,26 @@
 </a>
 
 <script type="module">
-// 門禁同《腦力極限-初階課》教室：沒登入就 location.replace 到 login.html?next=（登入後回這一頁），登入就能看、不查訂單；影片清單登入後才抓、才放 iframe
+// 只看有沒有登入、不查訂單（老闆 12-08「只要LINE登入就可以看課程」）；影片清單登入後才抓、才放 iframe
 const SUPABASE_URL = 'https://gfuqizxzihgydzyqywun.supabase.co';
 const SUPABASE_ANON = 'sb_publishable_4OkL-CDoS542x8odCTWbtQ_DzKR7dMv';
-const toLogin = () => location.replace('/login.html?next=' + encodeURIComponent(location.href));
-try{
+const LINE_FN = SUPABASE_URL + '/functions/v1/line-auth';
+const COURSE_ID = window.CAREER_CID;
+const IS_AI = COURSE_ID === 'pro-aivideo';
+// 登入後回同一門課；login.html 與 line-callback.html 都只收站內路徑
+const BACK = location.pathname + (IS_AI ? '' : '?c=' + encodeURIComponent(COURSE_ID)) + location.hash;
+const noCourse = () => { document.getElementById('content').innerHTML = '<div class="empty"><div class="ic">🔍</div><div class="big">找不到這門課</div><p style="margin-top:10px;color:var(--ink-soft)">請確認網址是否完整，還是不行請按右下角 LINE 問我們。</p></div>'; };
+if(!Object.prototype.hasOwnProperty.call(window.CAREER_COURSES, COURSE_ID)) noCourse();
+else try{
   const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
   const { data: { session } } = await createClient(SUPABASE_URL, SUPABASE_ANON).auth.getSession();
-  if(session) start(); else toLogin();
+  start(!!session);
 }catch(e){
   document.getElementById('content').innerHTML = '<div class="empty"><div class="ic">⚠️</div><div class="big">暫時無法確認觀看權限</div><p style="margin-top:10px;color:var(--ink-soft)">網路可能不穩，請重新整理再試一次。</p></div>';
 }
 
-function start(){
-  var COURSE_ID = 'pro-aivideo';
-  var LAST_KEY = 'sb_ai_intro_last';
+function start(loggedIn){
+  var LAST_KEY = IS_AI ? 'sb_ai_intro_last' : 'sb_career_last_' + COURSE_ID;
   var box = document.getElementById('content');
   var esc = function(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
   var vimeoId = function(v){ var m=String(v||'').match(/(\d{6,})/); return m ? m[1] : ''; };
@@ -127,11 +173,23 @@ function start(){
   var setLast = function(v){ try{ localStorage.setItem(LAST_KEY, v); }catch(e){} };
   var empty = function(){ box.innerHTML = '<div class="empty"><div class="ic">🎬</div><div class="big">課程影片製作中，即將上線</div></div>'; };
 
-  // 後台「課程管理」存進 pro-aivideo 的 v2 章節，這頁直接讀，之後加影片不用改網頁
-  var url = SUPABASE_URL + '/rest/v1/courses?select=episodes&id=eq.' + encodeURIComponent(COURSE_ID);
+  // 後台「課程管理」存進該課的 v2 章節，這頁直接讀，之後加影片不用改網頁
+  // 沒登入只取章名：episodes 裡有 Vimeo ID，整包抓會讓沒登入的人從網路請求看到
+  var MAX_CH = 40, cols = 'episodes';
+  if(!loggedIn){ cols = Array.from({ length: MAX_CH }, function(_, i){ return 'ch' + i + ':episodes->chapters->' + i + '->>title'; }).join(','); }
+  var url = SUPABASE_URL + '/rest/v1/courses?select=' + encodeURIComponent('name,subtitle,category,' + cols) + '&id=eq.' + encodeURIComponent(COURSE_ID);
   fetch(url, { headers: { apikey: SUPABASE_ANON, Accept: 'application/json' } })
     .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(function(rows){ render(rows && rows[0] ? rows[0].episodes : null); })
+    .then(function(rows){
+      var row = rows && rows[0];
+      // 白名單擋第一層；資料庫分類不是就業力就不播，防白名單誤加付費課
+      if(row && row.category !== 'career'){ noCourse(); return; }
+      if(row && !IS_AI){
+        if(row.name){ document.querySelector('.head h1').textContent = row.name; document.title = row.name + '｜強腦力 SkyBraining'; }
+        if(row.subtitle) document.querySelector('.head .tag-top').textContent = row.subtitle;
+      }
+      if(loggedIn) render(row ? row.episodes : null); else gate(row);
+    })
     .catch(function(){ box.innerHTML = '<div class="empty"><div class="ic">📶</div><div class="big">影片清單沒有載入成功</div><p style="margin-top:10px;color:var(--ink-soft)">請重新整理一次，還是不行請按右下角 LINE 問我們。</p></div>'; });
 
   function render(ep){
@@ -177,6 +235,42 @@ function start(){
     var last = getLast(), start = 0;
     items.forEach(function(it, i){ if(it.vid===last) start = i; });
     play(start, false);
+  }
+
+  function gate(row){
+    var titles = [];
+    for(var i = 0; i < MAX_CH; i++){ if(row && row['ch' + i] != null) titles.push(row['ch' + i] || ('第 ' + (i+1) + ' 章')); }
+    if(!titles.length){ empty(); return; }
+    var list = '<div class="ep-list-h">課程單元</div>' + titles.map(function(t){
+      return '<div class="ep locked"><span class="et">' + esc(t) + '</span><span class="lock" role="img" aria-label="登入後觀看">🔒</span></div>';
+    }).join('');
+    box.innerHTML =
+      '<div class="layout">' +
+        '<div class="player-col">' +
+          '<div class="gate"><div>' +
+            '<div class="big">用 LINE 登入，就能開始看</div>' +
+            '<div class="sub">按下去、在 LINE 按同意，馬上回到這裡</div>' +
+            '<button type="button" class="btn line" id="lineLogin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 10.3C24 4.9 18.6.6 12 .6S0 4.9 0 10.3c0 4.8 4.3 8.9 10 9.7.4.1.9.3 1.1.6.1.3.1.7.1 1l-.2 1.1c0 .3-.3 1.3 1.1.7 1.4-.6 7.4-4.4 10.1-7.5 1.8-2 2.7-4 2.7-6.2z"/></svg>用 LINE 登入後觀看</button>' +
+            '<div><a class="alt" href="/login.html?next=' + encodeURIComponent(BACK) + '">用其他方式登入</a></div>' +
+            '<div class="msg" id="gateMsg" role="status"></div>' +
+          '</div></div>' +
+        '</div>' +
+        '<aside class="ep-list">' + list + '</aside>' +
+      '</div>';
+    var btn = document.getElementById('lineLogin'), msg = document.getElementById('gateMsg');
+    btn.onclick = function(){
+      btn.disabled = true; msg.textContent = '前往 LINE…';
+      fetch(LINE_FN + '?action=start&mode=login&redirect_uri=' + encodeURIComponent(location.origin + '/line-callback.html'), { headers: { apikey: SUPABASE_ANON } })
+        .then(function(r){ return r.json(); })
+        .then(function(j){
+          if(!(j && j.ok && j.url)) throw new Error('no url');
+          // line-callback.html 登入成功後讀這個鍵帶回本頁（login.html 也用同一個鍵）；localStorage 那份給手機開新分頁回來時用
+          try{ sessionStorage.setItem('sb_after_login', BACK); }catch(e){}
+          try{ localStorage.setItem('sb_after_login', JSON.stringify({ u: BACK, t: Date.now() })); }catch(e){}
+          location.href = j.url;
+        })
+        .catch(function(){ btn.disabled = false; msg.textContent = 'LINE 登入暫時連不上，請再按一次，還是不行請按右下角 LINE 問我們。'; });
+    };
   }
 }
 </script>
