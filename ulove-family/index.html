@@ -591,6 +591,54 @@ a.topic:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-un
 .rb .r-edge{filter:drop-shadow(0 6px 18px rgba(120,180,255,.28))}
 .rb .dna-sky{-webkit-mask-image:linear-gradient(transparent 4%,#000 12%,#000 86%,transparent 97%);mask-image:linear-gradient(transparent 4%,#000 12%,#000 86%,transparent 97%)}
 /*RATIO-CSS-END*/
+.nb{white-space:nowrap}
+.dna-say{margin:20px 0 0;font-size:20px;line-height:1.6;font-weight:800;color:#fff;text-align:left;text-shadow:0 0 14px rgba(1,4,11,.9),0 1px 3px rgba(1,4,11,.9)}
+.dna-say small{display:block;margin-top:6px;font-size:12.5px;font-weight:500;color:rgba(255,255,255,.78)}
+.r-say{margin:14px 0 0;font-size:21px;line-height:1.45;font-weight:900;color:var(--rc)}
+.r-sci .r-say{color:#8A6A1F}
+.r-say span{display:block;white-space:nowrap}
+.bal-n{font-size:34px}
+.bal-say{max-width:820px;margin:18px auto 56px;text-align:center;color:#F7F0DE}
+.bal-say h2{margin:0;font-size:34px;line-height:1.25;font-weight:900;color:#F2CF6E}
+.bal-say h2 b{font-size:1.3em}
+.bs-main{margin:4px 0 0;font-size:28px;line-height:1.4;font-weight:900;color:#fff}
+.bal-say dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 0}
+.bal-say dl div{padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(233,220,192,.28)}
+.bal-say dt{font-family:"Manrope",sans-serif;font-size:20px;font-weight:800;color:#F2CF6E}
+.bal-say .bs-6 dt{color:#9FDCC0}
+.bal-say dd{margin:2px 0 0;font-size:20px;line-height:1.5;font-weight:700}
+.bs-end{margin:14px 0 0;font-size:20px;line-height:1.55;font-weight:700}
+.dose{margin:0 0 18px;padding:12px 16px;border-radius:14px;background:var(--fo-plum);color:#fff;font-size:18px;line-height:1.4;font-weight:800}
+.dose i{font-style:normal;opacity:.55}
+.dose b{font-size:27px;color:#F2CF6E}
+.test-say{margin:-10px 0 24px;font-size:26px;line-height:1.45;font-weight:900;color:var(--fo-plum)}
+.test-day{margin:18px 0;padding:16px 20px;border-radius:20px;background:var(--fo-plum);color:#fff;display:flex;align-items:center;justify-content:center;gap:4px 24px;flex-wrap:wrap;text-align:center;font-size:20px;line-height:1.4;font-weight:800}
+.test-day b{font-size:30px;font-weight:900;color:#F2CF6E;white-space:nowrap}
+.topic .tno{align-self:flex-start;font-size:15px;line-height:1;font-weight:800;letter-spacing:.04em;padding:6px 11px;border-radius:999px;background:var(--fo-plum);color:#fff}
+.topic h3{font-size:22px;line-height:1.35;font-weight:900}
+.topic h3 b{font-size:1.72em;line-height:1;font-weight:800;color:var(--fo-orange-ink);letter-spacing:-.01em}
+.topic .tsc{font-size:17px;line-height:1.45;font-weight:800;color:var(--fo-green-ink)}
+.topic .tcd{font-size:13.5px;line-height:1.6}
+.topic .sg{display:inline-block;text-wrap:balance}
+@media (min-width:960px){.rb .dna-t{right:4%}.rb .dna-t::before{inset:-40px -50px -50px;background:radial-gradient(closest-side,rgba(1,4,11,.9) 60%,rgba(1,4,11,0))}}
+@media (max-width:959px){.dna-say{font-size:17px;text-align:center;margin-top:14px}}
+@media (max-width:600px){
+  .r-say{font-size:clamp(12.5px,3.65vw,17px);margin:12px -6px 0}
+  .bal-say{margin:14px auto 40px}
+  .bal-say h2{font-size:26px}
+  .bs-main{font-size:20px}
+  .bal-say dl{grid-template-columns:1fr;gap:8px;margin-top:12px}
+  .bal-say dl div{padding:8px 12px}
+  .bal-say dt,.bal-say dd{font-size:16.5px}
+  .bs-end{font-size:16px;margin-top:12px}
+  .dose{margin-bottom:12px;padding:9px 13px;font-size:15px}
+  .dose b{font-size:21px}
+  .test-say{font-size:21px;margin-top:-6px;text-align:center}
+  .test-day{padding:12px 14px;font-size:18px}
+  .test-day b{font-size:27px}
+  .topic h3{font-size:25px}
+  .topic .tcd{font-size:14.5px}
+}
 /*VEG-CSS-START*/
 /* 威力秀蔬果清單：依果皮顏色分組上色（只是視覺分組），右邊等號大字 */
 .veg{background:#FDF1DC;padding:88px 0}
@@ -848,6 +896,7 @@ a.topic:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-un
         <svg class="r-beam" viewBox="0 0 300 170" aria-hidden="true"><path class="bs" d="M150 52v104M126 156h48"/><g transform="rotate(0 150 50)"><path class="bb" d="M40 50h220"/><g class="p6"><path d="M40 50v18"/><circle cx="40" cy="78.0" r="9.9"/></g><g class="p3"><path d="M260 50v18"/><circle cx="260" cy="78.0" r="9.9"/></g></g><circle class="bp" cx="150" cy="50" r="6"/></svg>
         <svg class="r-bar" viewBox="0 -2 300 30" preserveAspectRatio="none" aria-hidden="true"><rect class="b6" x="0" y="0" width="150.00" height="26"/><rect class="b3" x="150.00" y="0" width="150.00" height="26"/><g class="bl"></g><path class="bm" d="M150.00 -2v30"/></svg>
         <p class="r-lab"><span>Omega-6</span><span>Omega-3</span></p>
+        <p class="dna-say">研究推估，早期人類的飲食，<span class="nb">Omega-6</span> 和 <span class="nb">Omega-3</span> <span class="nb">大約一比一。</span><small>Simopoulos, Nutrients 2016</small></p>
       </div>
     </div>
     <ul class="ratio-grid">
@@ -855,17 +904,19 @@ a.topic:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-un
         <span class="r-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.5 3.5h5M10.5 3.5v5.2L5.4 17.6A2 2 0 0 0 7.1 20.5h9.8a2 2 0 0 0 1.7-2.9l-5.1-8.9V3.5"/><path d="M7.6 14h8.8"/></svg></span>
         <p class="r-small">科學建議</p>
         <p class="r-big num">3:1</p>
-        <svg class="r-beam" viewBox="0 0 300 170" aria-hidden="true"><path class="bs" d="M150 52v104M126 156h48"/><g transform="rotate(-7 150 50)"><path class="bb" d="M40 50h220"/><g class="p6"><path d="M40 50v18"/><circle cx="40" cy="79.8" r="11.8"/></g><g class="p3"><path d="M260 50v18"/><circle cx="260" cy="78.0" r="9.9"/></g></g><circle class="bp" cx="150" cy="50" r="6"/></svg>
+        <svg class="r-beam" viewBox="0 -18 300 214" aria-hidden="true"><path class="bs" d="M150 52v140M120 192h60"/><g transform="rotate(-7 150 50)"><path class="bb" d="M40 50h220"/><g class="p6" transform="rotate(7 40 50)"><path d="M40 50v18"/><circle cx="40" cy="79.8" r="11.8"/></g><g class="p3" transform="rotate(7 260 50)"><path d="M260 50v18"/><circle cx="260" cy="78.0" r="9.9"/></g></g><circle class="bp" cx="150" cy="50" r="6"/></svg>
         <svg class="r-bar" viewBox="0 -2 300 30" preserveAspectRatio="none" aria-hidden="true"><rect class="b6" x="0" y="0" width="225.00" height="26"/><rect class="b3" x="225.00" y="0" width="75.00" height="26"/><g class="bl"><path d="M75.00 0v26"/><path d="M150.00 0v26"/></g><path class="bm" d="M225.00 -2v30"/></svg>
         <p class="r-lab"><span>Omega-6</span><span>Omega-3</span></p>
+        <p class="r-say"><span>每 3 份 Omega-6，</span><span>配 1 份 Omega-3</span></p>
       </li>
       <li class="r-card r-avg">
         <span class="r-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 10.5C4.5 6.9 7.9 4.5 12 4.5s7.5 2.4 7.5 6Z"/><path d="M4 13.5h16"/><path d="M4.5 16.5h15a0 0 0 0 1 0 0 2.5 2.5 0 0 1-2.5 2.5H7a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M9 7.5h.01M12 6.8h.01M15 7.5h.01"/></svg></span>
         <p class="r-small">但普通人</p>
         <p class="r-big num">20:1</p>
-        <svg class="r-beam" viewBox="0 0 300 170" aria-hidden="true"><path class="bs" d="M150 52v104M126 156h48"/><g transform="rotate(-19 150 50)"><path class="bb" d="M40 50h220"/><g class="p6"><path d="M40 50v18"/><circle cx="40" cy="96.0" r="28.0"/></g><g class="p3"><path d="M260 50v18"/><circle cx="260" cy="78.0" r="9.9"/></g></g><circle class="bp" cx="150" cy="50" r="6"/></svg>
+        <svg class="r-beam" viewBox="0 -18 300 214" aria-hidden="true"><path class="bs" d="M150 52v140M120 192h60"/><g transform="rotate(-34 150 50)"><path class="bb" d="M40 50h220"/><g class="p6" transform="rotate(34 40 50)"><path d="M40 50v18"/><circle cx="40" cy="96.0" r="28.0"/></g><g class="p3" transform="rotate(34 260 50)"><path d="M260 50v18"/><circle cx="260" cy="78.0" r="9.9"/></g></g><circle class="bp" cx="150" cy="50" r="6"/></svg>
         <svg class="r-bar" viewBox="0 -2 300 30" preserveAspectRatio="none" aria-hidden="true"><rect class="b6" x="0" y="0" width="285.71" height="26"/><rect class="b3" x="285.71" y="0" width="14.29" height="26"/><g class="bl"><path d="M14.29 0v26"/><path d="M28.57 0v26"/><path d="M42.86 0v26"/><path d="M57.14 0v26"/><path d="M71.43 0v26"/><path d="M85.71 0v26"/><path d="M100.00 0v26"/><path d="M114.29 0v26"/><path d="M128.57 0v26"/><path d="M142.86 0v26"/><path d="M157.14 0v26"/><path d="M171.43 0v26"/><path d="M185.71 0v26"/><path d="M200.00 0v26"/><path d="M214.29 0v26"/><path d="M228.57 0v26"/><path d="M242.86 0v26"/><path d="M257.14 0v26"/><path d="M271.43 0v26"/></g><path class="bm" d="M285.71 -2v30"/></svg>
         <p class="r-lab"><span>Omega-6</span><span>Omega-3</span></p>
+        <p class="r-say"><span>每 20 份 Omega-6，</span><span>才配到 1 份 Omega-3</span></p>
       </li>
     </ul>
   </div>
@@ -889,18 +940,24 @@ a.topic:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-un
           <rect x="54" y="194" width="148" height="10" rx="5" fill="url(#bal-bar)"/>
           <circle cx="128" cy="148" r="46" fill="url(#bal-gold)"/>
           <ellipse cx="113" cy="130" rx="18" ry="11" fill="#fff" fill-opacity=".45"/>
-          <text x="128" y="164" text-anchor="middle" class="bal-n">6</text>
+          <text x="128" y="164" text-anchor="middle" class="bal-n">ω-6</text>
         </g>
         <g class="bal-pan bal-pan-r">
           <path d="M442 196 L512 98 L582 196" fill="none" stroke="#E9DCC0" stroke-opacity=".55" stroke-width="2.4" stroke-linejoin="round"/>
           <rect x="438" y="194" width="148" height="10" rx="5" fill="url(#bal-bar)"/>
           <circle cx="512" cy="148" r="46" fill="url(#bal-gold)"/>
           <ellipse cx="497" cy="130" rx="18" ry="11" fill="#fff" fill-opacity=".45"/>
-          <text x="512" y="164" text-anchor="middle" class="bal-n">3</text>
+          <text x="512" y="164" text-anchor="middle" class="bal-n">ω-3</text>
         </g>
       </svg>
       <p class="bal-lb bal-lb-l">Omega-6</p>
       <p class="bal-lb bal-lb-r">Omega-3</p>
+    </div>
+    <div class="bal-say">
+    <h2><b class="num">3:1</b> 的意思</h2>
+    <p class="bs-main">每 3 份 <span class="nb">Omega-6</span>，<span class="nb">配 1 份 Omega-3。</span></p>
+    <dl><div class="bs-6"><dt>Omega-6</dt><dd>大豆油、葵花油、炸物、零食</dd></div><div class="bs-3"><dt>Omega-3</dt><dd>鯖魚、秋刀魚、鮭魚、魚油</dd></div></dl>
+    <p class="bs-end">兩種都是身體需要、自己做不出來的脂肪酸。<span class="nb">差別在比例。</span></p>
     </div>
     <div class="bal-fig">
       <div class="bal-man">
@@ -965,6 +1022,7 @@ a.topic:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-un
             <li><b class="num"><small class="pre">完全</small><em>0</em><small>腥味</small></b><span>柳丁、檸檬風味</span></li>
             <li><b class="num">6<small>倍</small></b><span>抗氧化時間</span></li>
           </ul>
+          <p class="dose"><span class="nb">每 10 毫升</span><i aria-hidden="true">｜</i><span class="nb">EPA <b class="num">1,070</b> 毫克</span><span class="nb">＋DHA <b class="num">569</b> 毫克</span></p>
           <ul class="use" aria-label="用途"><li>健康維持</li><li>調節生理機能</li></ul>
           <button class="more-btn" type="button" aria-expanded="false" aria-controls="m1">看成分與吃法<i aria-hidden="true"></i></button>
           <div class="more" id="m1"><div><div class="more-in">
@@ -1397,12 +1455,14 @@ a.topic:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-un
   <div class="wrap test-grid">
     <div class="test-body">
       <div class="sec-head"><h2 id="test-h">2 滴血，看見你的脂肪酸比例</h2><p>在家指尖採血，寄到挪威 Vitas 實驗室分析。</p></div>
+      <p class="test-say">先知道自己的數字，<span class="nb">再決定怎麼吃。</span></p>
       <ol class="tsteps">
         <li><span class="ts-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2c3.2 4 5.6 7.2 5.6 10.4a5.6 5.6 0 0 1-11.2 0c0-3.2 2.4-6.4 5.6-10.4Z"/><path d="M9.4 14.6a2.7 2.7 0 0 0 2.4 2.5"/></svg></span><b class="num">2<small>滴血</small></b><span>在家指尖採血，做成乾血斑</span></li>
         <li><span class="ts-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.5 3.5h5M10.5 3.5v5.2L5.4 17.6A2 2 0 0 0 7.1 20.5h9.8a2 2 0 0 0 1.7-2.9l-5.1-8.9V3.5"/><path d="M7.6 14h8.8"/></svg></span><b class="num">11<small>種</small></b><span>脂肪酸，由挪威奧斯陸 Vitas Analytical Services 分析</span></li>
         <li><span class="ts-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M6.5 20v-6M10.5 20V9M14.5 20v-4M18.5 20V6"/></svg></span><b class="num">6<small>項</small></b><span>指標：Omega-6:3 比例、總結果、Omega-3 WB 指數、脂肪酸平衡指數、細胞膜指數、AA 指數</span></li>
         <li><span class="ts-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="m9.2 14.8 2 2 3.8-3.8"/></svg></span><b class="num">10～21<small>天</small></b><span>出結果，到 BalanceTest 結果網站看</span></li>
       </ol>
+      <p class="test-day"><b>120 天／一天 <span class="num">$33</span></b><span>驗血，看自己的<span class="nb">身體改變多少</span></span></p>
       <p class="test-link"><a href="#membrane">比例就是前面那張圖講的 3:1。</a></p>
       <p class="test-note">這是一項僅供參考的自我篩檢檢測，檢測結果不應用於診斷、治療或治癒疾病。</p>
     </div>
@@ -1415,7 +1475,7 @@ a.topic:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-un
       <img src="/ulove-family/images/test/iceberg-1200.webp" srcset="/ulove-family/images/test/iceberg-640.webp 640w, /ulove-family/images/test/iceberg-1200.webp 1200w, /ulove-family/images/test/iceberg.webp 2000w" sizes="(max-width:1280px) 100vw, 1224px" width="2000" height="1047" alt="Omega-6:3 比例冰山圖：水面上理想 3:1，水面下平均 15:1" loading="lazy" decoding="async">
       <figcaption class="ice-cap">
         <p class="ice-slogan"><b class="num">120 天</b><span>從深海回到水面上</span></p>
-        <p class="ice-sub">建議約 120 天再測一次。</p>
+        <p class="ice-sub">紅血球大約 120 天換一輪，<span class="nb">所以隔 120 天再測一次。</span></p>
       </figcaption>
     </figure>
     <p class="ice-tr">水面上：理想 3:1　水面下：平均 15:1</p>
@@ -1470,151 +1530,145 @@ var TOPICS = [
   "img": "/ulove-family/images/articles/mackerel-sardines-on-ice-golden-oil-cover-800.webp",
   "alt": "冰上的鯖魚與沙丁魚，旁邊一小瓶金黃色的油與柑橘（血中三酸甘油酯主題）",
   "slug": "triglycerides",
-  "fig": {
-   "big": "30%",
-   "small": "每天 4 克處方藥，三酸甘油酯下降 30% 以上"
-  },
   "name": "血中三酸甘油酯",
   "grade": "A",
   "gradeLabel": "證據較一致",
-  "line": "每天約 4 克處方級 EPA+DHA，三酸甘油酯降 30% 以上；一般補充約降 15%。",
-  "n": 2
+  "n": 2,
+  "title": "<span class=\"nb\">降低 <b class=\"num\">30%</b> 血液中</span><wbr><span class=\"nb\">三酸甘油酯</span>",
+  "sub": "<span class=\"nb\">美國心臟協會報告，</span><wbr><span class=\"nb\">每天 4 克處方級魚油</span>",
+  "note": "<span class=\"sg\">對象：三酸甘油酯非常高的人；</span><span class=\"sg\">另一份 16 萬人的<span class=\"nb\">研究回顧</span>平均降約 15%</span>"
  },
  {
   "img": "/ulove-family/images/articles/knitted-baby-booties-salmon-salad-cover-800.webp",
   "alt": "窗邊的毛線嬰兒鞋與一碗鮭魚沙拉（懷孕期間主題）",
   "slug": "pregnancy",
-  "fig": {
-   "big": "11.9%",
-   "small": "未滿 37 週早產：13.4% → 11.9%"
-  },
   "name": "懷孕期間與早產",
   "grade": "A",
   "gradeLabel": "證據較一致",
-  "line": "Cochrane：孕期補充 omega-3，早產（未滿 37 週）風險降低，高品質證據。",
-  "n": 1
+  "n": 1,
+  "title": "<span class=\"nb\">34 週前早產 </span><wbr><span class=\"nb\">降低 <b class=\"num\">42%</b></span>",
+  "sub": "<span class=\"nb\">追蹤：5,204 位孕婦</span><wbr><span class=\"nb\">（9 個試驗）</span>",
+  "note": "<span class=\"sg\">未滿 34 週早產 4.6% → 2.7%；</span><span class=\"sg\">Cochrane 整份回顧共 19,927 位孕婦</span>"
  },
  {
   "img": "/ulove-family/images/articles/grilled-salmon-walnuts-figs-dinner-cover-800.webp",
   "alt": "烤鮭魚、四季豆、核桃與無花果的餐桌（心臟與血管主題）",
   "slug": "heart",
-  "fig": null,
   "name": "心臟與血管",
   "grade": "B",
   "gradeLabel": "有研究支持，結果不一",
-  "line": "高純度 EPA 處方藥的大型試驗（REDUCE-IT）結果正面；一般劑量的研究結果不一。",
-  "n": 3
+  "n": 3,
+  "title": "<span class=\"nb\">心肌梗塞總數</span><wbr><span class=\"nb\">少 <b class=\"num\">28%</b></span>",
+  "sub": "<span class=\"nb\">追蹤：25,871 人、</span><wbr><span class=\"nb\">5.3 年</span>",
+  "note": "<span class=\"sg\">每天 1 克魚油；</span><span class=\"sg\">VITAL 試驗，</span><span class=\"sg\">次要分析</span>"
  },
  {
   "img": "/ulove-family/images/articles/seaside-boardwalk-bench-sunrise-cover-800.webp",
   "alt": "清晨海邊木棧道與長椅的寧靜風景（血壓主題）",
   "slug": "blood-pressure",
-  "fig": {
-   "big": "2.6",
-   "small": "mmHg，收縮壓平均下降"
-  },
   "name": "血壓",
   "grade": "B",
   "gradeLabel": "有研究支持，結果不一",
-  "line": "統合分析：每天 2～3 克，收縮壓平均降約 2.6 mmHg。",
-  "n": 1
+  "n": 1,
+  "title": "<span class=\"nb\">收縮壓平均</span><wbr><span class=\"nb\">降 <b class=\"num\">2.6</b> mmHg</span>",
+  "sub": "<span class=\"nb\">追蹤：4,973 人</span><wbr><span class=\"nb\">（71 個試驗）</span>",
+  "note": "<span class=\"sg\">每天 2～3 克 EPA+DHA</span>"
  },
  {
   "img": "/ulove-family/images/articles/hands-warm-tea-walnuts-flaxseed-cover-800.webp",
   "alt": "雙手捧著一杯熱茶，旁邊是核桃與亞麻籽（類風濕性關節炎主題）",
   "slug": "rheumatoid",
-  "fig": null,
   "name": "類風濕性關節炎",
   "grade": "B",
   "gradeLabel": "有研究支持，結果不一",
-  "line": "研究對象是已確診類風濕性關節炎的病人：統合分析看到疼痛、晨僵、止痛藥用量下降。",
-  "n": 3
+  "n": 3,
+  "title": "<span class=\"nb\">壓痛關節數下降</span>",
+  "sub": "<span class=\"nb\">追蹤：1,018 位患者</span><wbr><span class=\"nb\">（18 個試驗）</span>",
+  "note": "<span class=\"sg\">類風濕性關節炎病人，</span><span class=\"sg\">2024 統合分析</span>"
  },
  {
   "img": "/ulove-family/images/articles/study-desk-blank-notebook-blueberries-cover-800.webp",
   "alt": "窗邊書桌上攤開的筆記本、藍莓與核桃（大腦與認知主題）",
   "slug": "cognition",
-  "fig": null,
   "name": "大腦與認知",
   "grade": "B",
   "gradeLabel": "有研究支持，結果不一",
-  "line": "2025 劑量統合分析：健康成人多項認知分數小幅進步（確定性低～中）。",
-  "n": 1
+  "n": 1,
+  "title": "<span class=\"nb\"><b class=\"num\">6</b> 項認知分數</span><wbr><span class=\"nb\">都進步</span>",
+  "sub": "<span class=\"nb\">追蹤：58 個試驗</span>",
+  "note": "<span class=\"sg\">成人每天多補充 2,000 毫克；</span><span class=\"sg\">進步幅度小，</span><span class=\"sg\">確定性低到中</span>"
  },
  {
   "img": "/ulove-family/images/articles/running-shoes-towel-park-bench-cover-800.webp",
   "alt": "公園長椅上的白色跑鞋、毛巾、水瓶與柳橙（運動恢復主題）",
   "slug": "sport",
-  "fig": {
-   "big": "41",
-   "small": "個隨機試驗的統合分析"
-  },
   "name": "運動恢復",
   "grade": "B",
   "gradeLabel": "有研究支持，結果不一",
-  "line": "2026 統合分析 41 個試驗：運動後肌肉痠痛、發炎指標中度下降。",
-  "n": 2
+  "n": 2,
+  "title": "<span class=\"nb\">運動恢復 </span><wbr><span class=\"nb\">排名第 <b class=\"num\">1</b></span>",
+  "sub": "<span class=\"nb\">追蹤：1,211 位運動員</span><wbr><span class=\"nb\">（35 個試驗）</span>",
+  "note": "<span class=\"sg\">跟蛋白質、肌酸等補充品相比</span>"
  },
  {
   "img": "/ulove-family/images/articles/lab-glassware-green-orange-lavender-cover-800.webp",
   "alt": "實驗桌上裝著綠、橙、紫色液體的玻璃燒杯與試管（發炎指標 CRP 主題）",
   "slug": "crp",
-  "fig": {
-   "big": "40",
-   "small": "個試驗的劑量反應統合分析"
-  },
   "name": "發炎指標 CRP",
   "grade": "B",
   "gradeLabel": "有研究支持，結果不一",
-  "line": "心血管代謝族群的 CRP 隨劑量下降；過重、肥胖族群沒有看到。",
-  "n": 1
+  "n": 1,
+  "title": "<span class=\"nb\">發炎指標 </span><wbr><span class=\"nb\">CRP 下降</span>",
+  "sub": "<span class=\"nb\">追蹤：40 個試驗</span>",
+  "note": "<span class=\"sg\">心血管疾病、<span class=\"nb\">代謝症候群、</span>高血壓的人；</span><span class=\"sg\">過重、肥胖族群沒看到</span>"
  },
  {
   "img": "/ulove-family/images/articles/vegetables-salmon-cutting-board-cover-800.webp",
   "alt": "砧板上的花椰菜、朝鮮薊、甜菜根與鮭魚，旁邊一杯綠茶（肝臟脂肪主題）",
   "slug": "liver",
-  "fig": {
-   "big": "1,615",
-   "small": "位脂肪肝成人、20 個試驗"
-  },
   "name": "肝臟脂肪",
   "grade": "BC",
   "gradeLabel": "有研究支持，部分只有初步",
-  "line": "2025 統合分析：GGT 下降、超音波評估的脂肪肝較輕；MRI 肝脂肪與肝指數沒變。",
-  "n": 1
+  "n": 1,
+  "title": "<span class=\"nb\">超音波看到</span><wbr><span class=\"nb\">脂肪肝改善</span>",
+  "sub": "<span class=\"nb\">追蹤：1,615 人</span><wbr><span class=\"nb\">（20 個試驗）</span>",
+  "note": "<span class=\"sg\">MRI 肝脂肪與肝指數沒有明顯變化</span>"
  },
  {
   "img": "/ulove-family/images/articles/reading-glasses-open-book-window-cover-800.webp",
   "alt": "窗邊翻開的書本上放著一副眼鏡（眼睛與淚液主題）",
   "slug": "eye",
-  "fig": null,
   "name": "眼睛與淚液",
   "grade": "BC",
   "gradeLabel": "有研究支持，部分只有初步",
-  "line": "Cochrane：淚液分泌量「可能」增加（中確定性）。",
-  "n": 1
+  "n": 1,
+  "title": "<span class=\"nb\">淚液分泌量</span><wbr><span class=\"nb\">可能增加</span>",
+  "sub": "<span class=\"nb\">追蹤：4,314 人</span><wbr><span class=\"nb\">（34 個試驗）</span>",
+  "note": "<span class=\"sg\">Cochrane 回顧，</span><span class=\"sg\">中確定性</span>"
  },
  {
   "img": "/ulove-family/images/articles/wooden-comb-silk-avocado-cover-800.webp",
   "alt": "絲綢上的木梳、酪梨與堅果（頭髮主題）",
   "slug": "hair",
-  "fig": null,
   "name": "頭髮",
   "grade": "C",
   "gradeLabel": "初步研究",
-  "line": "只有一個複方產品的小型試驗；2026 文獻回顧說還不能當落髮的單獨解方。",
-  "n": 2
+  "n": 2,
+  "title": "<span class=\"nb\">近 <b class=\"num\">9</b> 成覺得</span><wbr><span class=\"nb\">掉髮變少</span>",
+  "sub": "<span class=\"nb\">追蹤：120 位女性、</span><wbr><span class=\"nb\">6 個月</span>",
+  "note": "<span class=\"sg\">複方營養品，</span><span class=\"sg\">不是單純魚油</span>"
  },
  {
   "img": "/ulove-family/images/articles/straw-hat-beach-towel-orange-cover-800.webp",
   "alt": "沙灘上的草帽、亞麻毛巾與柳橙片（皮膚主題）",
   "slug": "skin",
-  "fig": null,
   "name": "皮膚",
   "grade": "C",
   "gradeLabel": "初步研究",
-  "line": "只有小型試驗：28 位成人補充 EPA 3 個月，比較不容易曬紅。",
-  "n": 1
+  "n": 1,
+  "title": "<span class=\"nb\">比較不容易曬紅</span>",
+  "sub": "<span class=\"nb\">追蹤：28 位成人、</span><wbr><span class=\"nb\">3 個月</span>",
+  "note": "<span class=\"sg\">每天 4 克 EPA，</span><span class=\"sg\">小型試驗</span>"
  }
 ];
 /*TOPICS-END*/
@@ -1630,12 +1684,12 @@ var TOPICS = [
 
   /* 研究文章卡（資料由 tools/build-articles.cjs 寫入） */
   var tw = document.getElementById('topics');
-  TOPICS.forEach(function(t){
+  TOPICS.forEach(function(t, i){
     var a = document.createElement('a');
     a.className = 'topic g-' + t.grade;
     a.id = 'read-' + t.slug;
     a.href = '/ulove-family/articles/' + t.slug + '.html';
-    a.innerHTML = '<span class="timg"><img src="' + t.img + '" alt="' + t.alt + '" loading="lazy" decoding="async" width="800" height="420"></span>' + (t.fig ? '<span class="tfig"><b class="num">' + t.fig.big + '</b><small>' + t.fig.small + '</small></span>' : '') + '<h3>' + t.name + '</h3><p>' + t.line + '</p>'
+    a.innerHTML = '<span class="timg"><img src="' + t.img + '" alt="' + t.alt + '" loading="lazy" decoding="async" width="800" height="420"></span>' + '<span class="tno num" aria-hidden="true">' + ('0' + (i + 1)).slice(-2) + '</span><h3>' + t.title + '</h3><p class="tsc">' + t.sub + '</p><p class="tcd">' + t.note + '</p>'
       + '<span class="go">看這一題<span>' + t.n + ' 份研究</span></span>';
     tw.appendChild(a);
   });
