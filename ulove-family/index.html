@@ -59,7 +59,10 @@ a{color:var(--fo-green-ink)}
 .hero h1 .ln{display:block;white-space:nowrap}
 .hero h1 .hl{font-style:normal;color:#B8913E}
 .hero .lede{font-size:19px;color:var(--fo-ink);max-width:28em;margin:0 0 24px}
-.disclose{font-size:14px;line-height:1.7;color:#3F454B;margin:0 0 28px;max-width:32em;padding:10px 14px;border-left:3px solid var(--fo-gold);background:rgba(255,255,255,.7);border-radius:0 12px 12px 0}
+.hero-lines{width:fit-content;max-width:100%;margin:0 0 30px;padding:12px 20px 12px 16px;border-left:4px solid var(--fo-gold);background:rgba(255,255,255,.78);border-radius:0 16px 16px 0;font-size:clamp(17px,1.6vw,20px);line-height:1.45;font-weight:900;color:var(--fo-plum);letter-spacing:.01em}
+.hero-lines span{display:block;white-space:nowrap}
+.hero-lines span+span{margin-top:4px}
+.hero-lines span:last-child{margin-top:10px;font-family:"Noto Serif TC","Noto Sans TC",serif;font-weight:700;color:#6B4C0C}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 30px;border-radius:999px;font-size:17px;font-weight:700;text-decoration:none;font-family:inherit;cursor:pointer;border:0;transition:background .2s,color .2s}
 .btn-main{background:var(--fo-green);color:#fff}
@@ -94,10 +97,10 @@ a{color:var(--fo-green-ink)}
   .hero-stage .halo{width:auto;height:118%}
 }
 @media (min-width:541px) and (max-width:600px){.hero-stage{width:310px}}
-.hero h1 .ln,.hero .lede,.hero .disclose,.hero .btns{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .8s var(--ease)}
-.ready .hero h1 .ln,.ready .hero .lede,.ready .hero .disclose,.ready .hero .btns{opacity:1;transform:none}
+.hero h1 .ln,.hero .lede,.hero .hero-lines,.hero .btns{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .8s var(--ease)}
+.ready .hero h1 .ln,.ready .hero .lede,.ready .hero .hero-lines,.ready .hero .btns{opacity:1;transform:none}
 .ready .hero h1 .ln:nth-child(2){transition-delay:.1s}
-.ready .hero .lede{transition-delay:.22s}.ready .hero .disclose{transition-delay:.3s}.ready .hero .btns{transition-delay:.38s}
+.ready .hero .lede{transition-delay:.22s}.ready .hero .hero-lines{transition-delay:.3s}.ready .hero .btns{transition-delay:.38s}
 
 /* 首屏重點卡 */
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-52px;position:relative;z-index:3}
@@ -157,9 +160,12 @@ section{scroll-margin-top:64px}
 .kv-hi b small{display:inline;font-size:14px;margin:0 0 0 3px}
 .kv-hi b small.pre{margin:0 3px 0 0}
 .kv-hi b em{font-style:normal;font-size:1.55em;line-height:0}
-.use{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.use li{font-size:14.5px;font-weight:700;color:var(--fo-green-ink);background:var(--fo-green-tint);border-radius:999px;padding:5px 14px 5px 32px;position:relative}
-.use li::before{content:"";position:absolute;left:12px;top:50%;width:10px;height:5px;border-left:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:translateY(-70%) rotate(-45deg)}
+.use{margin:0 0 22px}
+.use-t{margin:0 0 6px;font-size:14px;font-weight:800;color:var(--fo-green-ink)}
+.use ul{list-style:none;margin:0;padding:0}
+.use li{font-size:16px;line-height:1.5;padding:2px 0 2px 24px;position:relative;text-wrap:pretty}
+.use li strong{font-weight:800;color:var(--fo-green-ink)}
+.use li::before{content:"";position:absolute;left:3px;top:.62em;width:11px;height:6px;border-left:2.5px solid var(--fo-green-ink);border-bottom:2.5px solid var(--fo-green-ink);transform:rotate(-45deg)}
 .more-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border-radius:999px;background:#fff;border:1.5px solid var(--fo-plum);color:var(--fo-plum);font:700 16px/1 var(--sans);cursor:pointer}
 .more-btn:hover{background:var(--fo-plum-tint)}
 .more-btn i{display:inline-block;width:12px;height:12px;position:relative}
@@ -696,6 +702,7 @@ a.topic:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-un
   .prod-fig .floor{bottom:9%}
   .prod-fig .pb{position:absolute;left:50%;bottom:11%;height:76%;width:auto;max-width:70%;object-fit:contain;translate:-50% 0;transform:translateX(110%);opacity:0;filter:drop-shadow(0 14px 18px rgba(35,40,43,.18));transition:transform .8s var(--ease),opacity .5s ease}
   .prod.seen .prod-fig .pb{transform:none;opacity:1}
+  .use li{font-size:15px}
   .kv{gap:8px}
   .kv li{background:#fff;padding:10px}
   .kv b{font-size:19px}
@@ -731,7 +738,7 @@ a.topic:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-un
   .hero .btns{order:3;flex-wrap:nowrap;gap:10px;margin:4px 0 18px}
   .hero .btns .btn{flex:1 1 0;width:auto;height:48px;padding:0 10px;font-size:16px}
   .hero .lede{order:4;font-size:16px;margin:0 0 14px}
-  .hero .disclose{order:5;margin:0 0 6px}
+  .hero .hero-lines{order:5;margin:2px 0 6px;padding:9px 11px;border-left-width:3px;font-size:clamp(12px,3.75vw,17px)}
   .fact{padding:14px 14px 12px;border-radius:16px;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(var(--fsh),.12),0 3px 8px rgba(var(--fsh),.10),0 12px 22px -10px rgba(var(--fsh),.30),0 6px 22px -6px rgba(201,162,75,.18)}
   .fact b{font-size:22px}
   .fact span{font-size:13px}
@@ -769,7 +776,7 @@ a.topic:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-un
     <div class="copy">
       <h1 id="hero-h"><span class="ln">食品不再盲吃</span><span class="ln">科學數據證實「<em class="hl">有效</em>」</span></h1>
       <p class="lede">魚油、全素 Omega-3、蔬果濃縮液、膳食纖維。每一樣裝了什麼、一份多少、從哪裡來、怎麼吃，往下滑就看得到。</p>
-      <p class="disclose">我是 Sky，Zinzino（聖希諾）獨立合作夥伴。你從這頁的連結購買，我會有收入。這些都是食品，不是藥。</p>
+      <p class="hero-lines"><span>不再靠「感覺很好」來形容保健品</span><span>在 Zinzino 結果都能科學查驗</span><span>上帝創造美好的你，也必賞賜萬物給你健康</span></p>
       <div class="btns">
         <a class="btn btn-main" href="#products">看產品</a>
         <a class="btn btn-sub" href="#reads">看研究文章</a>
@@ -1023,7 +1030,7 @@ a.topic:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-un
             <li><b class="num">6<small>倍</small></b><span>抗氧化時間</span></li>
           </ul>
           <p class="dose"><span class="nb">每 10 毫升</span><i aria-hidden="true">｜</i><span class="nb">EPA <b class="num">1,070</b> 毫克</span><span class="nb">＋DHA <b class="num">569</b> 毫克</span></p>
-          <ul class="use" aria-label="用途"><li>健康維持</li><li>調節生理機能</li></ul>
+          <div class="use"><p class="use-t">優勢與好處</p><ul><li><strong>重金屬、氧化值都驗過，官網查得到</strong></li><li>野生捕撈小魚，漁區有海洋之友認證</li><li>加西班牙初榨橄欖油，Omega-3、7、9 一次喝到</li><li>維生素 D 有助於維持神經、肌肉的正常生理</li></ul></div>
           <button class="more-btn" type="button" aria-expanded="false" aria-controls="m1">看成分與吃法<i aria-hidden="true"></i></button>
           <div class="more" id="m1"><div><div class="more-in">
             <h4>成分</h4>
@@ -1079,6 +1086,7 @@ a.topic:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-un
             <li><b class="num">95%</b><span>吸收率</span></li>
             <li><b>直通大腦</b><span>橄欖多酚</span></li>
           </ul>
+          <div class="use"><p class="use-t">優勢與好處</p><ul><li><strong>你吃全素，也補得到 EPA、DHA</strong></li><li>DHA 直接取自海洋微藻，不經過魚</li><li>Vegan Society 認證，不含動物成分</li><li>維生素 D 幫助骨骼與牙齒的生長發育</li></ul></div>
           <button class="more-btn" type="button" aria-expanded="false" aria-controls="m2">看成分與吃法<i aria-hidden="true"></i></button>
           <div class="more" id="m2"><div><div class="more-in">
             <h4>成分</h4>
@@ -1127,7 +1135,7 @@ a.topic:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-un
             <li><b class="num">18<small>種</small></b><span style="word-break:keep-all">氨基酸<wbr>酵素</span></li>
             <li><b class="num">43<small>種</small></b><span>蔬果</span></li>
           </ul>
-          <ul class="use" aria-label="用途"><li>營養補給</li><li>調節生理機能</li></ul>
+          <div class="use"><p class="use-t">優勢與好處</p><ul><li><strong>12 種維生素＋6 種礦物質，一包喝到</strong></li><li>整顆山竹，加有機去咖啡因綠茶、蘆薈</li><li>一天一包，你再忙也方便喝</li><li>營養補給，健康維持</li></ul></div>
           <button class="more-btn" type="button" aria-expanded="false" aria-controls="m3">看成分與吃法<i aria-hidden="true"></i></button>
           <div class="more" id="m3"><div><div class="more-in">
             <h4>主要成分</h4>
@@ -1171,7 +1179,7 @@ a.topic:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-un
             <li><b>調整</b><span>腸內好菌</span></li>
             <li><b>有助</b><span>血糖平衡</span></li>
           </ul>
-          <ul class="use" aria-label="用途"><li>使排便順暢</li><li>幫助維持消化道機能</li><li>改變細菌叢生態</li><li>健康維持</li></ul>
+          <div class="use"><p class="use-t">優勢與好處</p><ul><li><strong>一次 9.2 克膳食纖維，超過每日參考值三分之一</strong></li><li>使排便順暢，改變細菌叢生態</li><li>膳食纖維可促進腸道蠕動，增加飽足感</li><li>加進食物，不影響你吃的味道</li></ul></div>
           <button class="more-btn" type="button" aria-expanded="false" aria-controls="m4">看成分與吃法<i aria-hidden="true"></i></button>
           <div class="more" id="m4"><div><div class="more-in">
             <h4>成分（照官方標示比例）</h4>
@@ -1230,7 +1238,7 @@ a.topic:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-un
             <li><b class="num">D3</b><span>曬太陽產生</span></li>
             <li><b>一天</b><span>10 元</span></li>
           </ul>
-          <ul class="use" aria-label="用途"><li>營養補給</li><li>調節生理機能</li></ul>
+          <div class="use"><p class="use-t">優勢與好處</p><ul><li><strong>鎂有助於心臟、肌肉及神經的正常功能</strong></li><li>調節生理機能，幫助入睡</li><li>一錠就有每日參考值 125% 的維生素 D</li><li>維生素 D 增進鈣吸收</li></ul></div>
           <button class="more-btn" type="button" aria-expanded="false" aria-controls="m5">看成分與吃法<i aria-hidden="true"></i></button>
           <div class="more" id="m5"><div><div class="more-in">
             <h4>每錠含量</h4>
@@ -1268,7 +1276,7 @@ a.topic:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-un
             <li><b class="num">28<small>毫克</small></b><span>番紅花柱頭萃取</span></li>
             <li><b>幫助入睡</b></li>
           </ul>
-          <ul class="use" aria-label="用途"><li>調節生理機能</li><li>幫助入睡</li><li>健康維持</li></ul>
+          <div class="use"><p class="use-t">優勢與好處</p><ul><li><strong>西班牙專利番紅花萃取 affron®</strong></li><li>幫助入睡，調節生理機能</li><li>碘有助於維持正常基礎代謝</li><li>鎂取自海水，維生素 C 取自西印度櫻桃</li></ul></div>
           <button class="more-btn" type="button" aria-expanded="false" aria-controls="m6">看成分與吃法<i aria-hidden="true"></i></button>
           <div class="more" id="m6"><div><div class="more-in">
             <h4>每 2 錠含量</h4>
@@ -1312,6 +1320,7 @@ a.topic:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-un
             <li><b>含玻尿酸</b><span>加維生素 C、生物素、鋅</span></li>
             <li><b class="num">1<small>瓶</small></b><span>一天，莓果風味</span></li>
           </ul>
+          <div class="use"><p class="use-t">優勢與好處</p><ul><li><strong>一瓶 8,000 毫克膠原蛋白胜肽，養顏美容</strong></li><li>維生素 C 有助於維持牙齦與皮膚的正常功能</li><li>鋅增進皮膚健康</li><li>綜合莓果風味，冰過更好喝</li></ul></div>
           <button class="more-btn" type="button" aria-expanded="false" aria-controls="m7">看成分與吃法<i aria-hidden="true"></i></button>
           <div class="more" id="m7"><div><div class="more-in">
             <h4>每瓶 50 毫升含量</h4>
