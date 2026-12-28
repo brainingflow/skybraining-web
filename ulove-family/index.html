@@ -182,6 +182,24 @@ section{scroll-margin-top:64px}
   .om-one b{font-size:30px}
   .om p{margin-top:9px;font-size:12px}
 }
+.eqv{margin:0 0 18px;padding:14px 16px 12px;border-radius:20px;background:var(--fo-plum);color:#fff;text-align:center}
+.eqv p{margin:0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;white-space:nowrap}
+.eqv span{font-size:16px;line-height:1.35;font-weight:800}
+.eqv b{display:block;font-family:"Manrope","Noto Sans TC",sans-serif;font-size:32px;line-height:1.2;font-weight:800;color:#F2CF6E}
+.eqv i{font-style:normal;font-family:"Manrope",sans-serif;font-size:28px;line-height:1;font-weight:800;color:#F2CF6E}
+.eqv small{display:block;margin-top:9px;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.86);text-wrap:balance}
+@media (max-width:600px){
+  .eqv{padding:11px 8px 10px;border-radius:16px;margin-bottom:14px}
+  .eqv span{font-size:14px}
+  .eqv b{font-size:22px}
+  .eqv i{font-size:19px}
+  .eqv small{margin-top:7px;font-size:12px}
+  html:not(.flip) .p-collagen .kv-hi b{font-size:clamp(16px,4.7vw,21px)}
+  html:not(.flip) .p-collagen .kv-hi{gap:5px}
+  html:not(.flip) .p-collagen .kv-hi li{padding-left:6px;padding-right:3px}
+  html:not(.flip) .p-collagen .kv-hi span{font-size:11.5px}
+}
+@media (max-width:380px){html:not(.flip) .p-collagen .kv-hi b{font-size:15px}html:not(.flip) .p-collagen .kv-hi b small{font-size:11px}html:not(.flip) .p-collagen .kv-hi li{padding-left:5px}}
 .use{margin:0 0 22px}
 .use-t{margin:0 0 6px;font-size:14px;font-weight:800;color:var(--fo-green-ink)}
 .use ul{list-style:none;margin:0;padding:0}
@@ -1202,6 +1220,7 @@ a.topic:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-un
             <li><b>養菌</b><span>腸內好菌</span></li>
             <li><b>有助</b><span>血糖平衡</span></li>
           </ul>
+          <div class="eqv"><p><span><b>1 顆</b>高麗菜</span><i>≈</i><span><b>約 10g</b> 膳食纖維</span><i>≈</i><span><b>2 匙</b>益生元</span></p><small>高麗菜以約 1 公斤一顆計；益生元 2 匙含膳食纖維 9.2 克（官方營養標示）</small></div>
           <div class="use"><p class="use-t">優勢與好處</p><ul><li><strong>一次 9.2 克膳食纖維，超過每日參考值三分之一</strong></li><li>使排便順暢，改變細菌叢生態</li><li>膳食纖維可促進腸道蠕動，增加飽足感</li><li>加進食物，不影響你吃的味道</li></ul></div>
           <button class="more-btn" type="button" aria-expanded="false" aria-controls="m4">看成分與吃法<i aria-hidden="true"></i></button>
           <div class="more" id="m4"><div><div class="more-in">
@@ -1296,8 +1315,8 @@ a.topic:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-un
           <h3 id="p6-h">Viva+</h3>
           <p class="sub">番紅花萃取、鎂、碘、維生素 C 一錠裝。60 錠，每份 2 錠、30 份。</p>
           <ul class="kv kv-hi">
-            <li><b>西班牙</b><span>番紅花萃取 affron®</span></li>
-            <li><b class="num">28<small>毫克</small></b><span>番紅花柱頭萃取</span></li>
+            <li><b>調節</b><span>生理機能</span></li>
+            <li><b>放鬆</b><span>心情</span></li>
             <li><b>幫助入睡</b></li>
           </ul>
           <div class="use"><p class="use-t">優勢與好處</p><ul><li><strong>西班牙專利番紅花萃取 affron®</strong></li><li>幫助入睡，調節生理機能</li><li>碘有助於維持正常基礎代謝</li><li>鎂取自海水，維生素 C 取自西印度櫻桃</li></ul></div>
@@ -1341,8 +1360,8 @@ a.topic:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-un
           <p class="sub">一瓶魚膠原蛋白胜肽 8,000 毫克。一盒 10 瓶、每瓶 50 毫升，綜合莓果風味。</p>
           <ul class="kv kv-hi">
             <li><b class="num">8,000<small>毫克</small></b><span>魚膠原蛋白胜肽</span></li>
-            <li><b>含玻尿酸</b><span>加維生素 C、生物素、鋅</span></li>
-            <li><b class="num">1<small>瓶</small></b><span>一天，莓果風味</span></li>
+            <li><b>玻尿酸</b><span style="word-break:keep-all">發酵物 80&nbsp;毫克<br>加維生素&nbsp;C、<wbr>生物素、鋅</span></li>
+            <li><b>養顏美容</b><span style="word-break:keep-all">鋅增進<wbr>皮膚健康</span></li>
           </ul>
           <div class="use"><p class="use-t">優勢與好處</p><ul><li><strong>一瓶 8,000 毫克膠原蛋白胜肽，養顏美容</strong></li><li>維生素 C 有助於維持牙齦與皮膚的正常功能</li><li>鋅增進皮膚健康</li><li>綜合莓果風味，冰過更好喝</li></ul></div>
           <button class="more-btn" type="button" aria-expanded="false" aria-controls="m7">看成分與吃法<i aria-hidden="true"></i></button>
