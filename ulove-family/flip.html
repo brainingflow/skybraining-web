@@ -637,6 +637,28 @@ a.topic:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-un
 .rb .r-edge{filter:drop-shadow(0 6px 18px rgba(120,180,255,.28))}
 .rb .dna-sky{-webkit-mask-image:linear-gradient(transparent 4%,#000 12%,#000 86%,transparent 97%);mask-image:linear-gradient(transparent 4%,#000 12%,#000 86%,transparent 97%)}
 /*RATIO-CSS-END*/
+/*SAY-CSS-START*/
+/* 演說逐字稿：預設收合，展開後兩種長度切換 */
+.saysec{background:var(--fo-plum-tint)}
+.saysec .sec-head{margin-bottom:24px}
+.saysec .more-btn{white-space:nowrap}
+.say-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.say-tabs button{appearance:none;min-height:44px;padding:8px 20px;border-radius:999px;border:1.5px solid var(--fo-plum);background:#fff;color:var(--fo-plum);font:700 16px/1.3 var(--sans);cursor:pointer}
+.say-tabs button[aria-selected="true"]{background:var(--fo-plum);color:#fff}
+.say-doc{max-width:760px;padding:14px 36px 34px;border-radius:24px;background:#fff}
+.say-doc h3{margin:34px 0 10px;font-size:22px;line-height:1.4;font-weight:900;color:var(--fo-plum)}
+.say-doc h3:first-child{margin-top:18px}
+.more .say-doc h4{margin:26px 0 6px;font-size:18px;color:var(--fo-green-ink)}
+.more .say-doc p{margin:0 0 12px;font-size:17px;line-height:1.85}
+.more .say-doc .mk{width:fit-content;margin:18px 0 10px;padding:3px 12px;border-radius:8px;background:var(--fo-orange-tint);color:var(--fo-orange-ink);font-size:14.5px;line-height:1.6;font-weight:700}
+.say-close{appearance:none;height:46px;margin-top:18px;padding:0 24px;border-radius:999px;border:1.5px solid var(--fo-plum);background:#fff;color:var(--fo-plum);font:700 16px/1 var(--sans);cursor:pointer}
+.say-close:hover{background:var(--fo-plum-tint)}
+@media (max-width:600px){
+  .say-doc{padding:6px 20px 24px;border-radius:20px}
+  .say-doc h3{font-size:20px}
+  .say-tabs button{flex:1 1 auto;padding:8px 14px;font-size:15px}
+}
+/*SAY-CSS-END*/
 /*VEG-CSS-START*/
 /* 威力秀蔬果清單：依果皮顏色分組上色（只是視覺分組），右邊等號大字 */
 .veg{background:#FDF1DC;padding:88px 0}
@@ -2176,6 +2198,298 @@ html:not(.flip) .more-below{display:none}
       <div class="member fx fx-l" style="--i:0"><img class="pic" src="/ulove-family/images/team/team-sky-portrait-600.webp" srcset="/ulove-family/images/team/team-sky-portrait-600.webp 600w, /ulove-family/images/team/team-sky-portrait.webp 1200w" sizes="(max-width:600px) 300px, 330px" width="1200" height="1200" loading="lazy" decoding="async" alt="Sky 黃麟翔"><b>SKY黃麟翔</b><span class="role">強腦力創辦人、AI工程師</span><p class="tz"><span>本身體質：</span>鼻子過敏、眼睛乾澀、皮膚紅腫、皮膚乾裂、牙齦流血</p></div>
       <div class="member fx fx-r" style="--i:1"><img class="pic" src="/ulove-family/images/team/team-joyce-portrait-600.webp" srcset="/ulove-family/images/team/team-joyce-portrait-600.webp 600w, /ulove-family/images/team/team-joyce-portrait.webp 1200w" sizes="(max-width:600px) 300px, 330px" width="1200" height="1200" loading="lazy" decoding="async" alt="Joyce 吳亭儀"><b>JOYCE吳亭儀</b><span class="role">活動企劃、行銷團隊長</span><p class="tz"><span>本身體質：</span>皮膚過敏、粉刺、便秘、經期失調</p></div>
     </div>
+  </div>
+</div></div></div>
+<div class="more-below" aria-hidden="true"></div><div class="shade shade-lo" aria-hidden="true"></div><div class="shade shade-hi" aria-hidden="true"></div>
+</section>
+
+<section class="page saysec" data-slug="script" data-title="演說逐字稿" data-fx="book" data-dc="#4A2C6E" data-ch="" id="script" aria-labelledby="say-h">
+<div class="scroller"><div class="fit"><div class="fz">
+<div class="wrap">
+    <div class="sec-head">
+      <h2 id="say-h">演說逐字稿</h2>
+    </div>
+    <button class="more-btn" type="button" aria-expanded="false" aria-controls="sayBox">看逐字稿<i aria-hidden="true"></i></button>
+    <div class="more" id="sayBox"><div><div class="more-in">
+      <div class="say-tabs" role="tablist" aria-label="演說逐字稿">
+        <button type="button" role="tab" id="sayT1" aria-controls="sayFull" aria-selected="true">完整版（約 18 分鐘）</button>
+        <button type="button" role="tab" id="sayT2" aria-controls="sayShort" aria-selected="false">5 分鐘版</button>
+      </div>
+      <div class="say-doc" id="sayFull" role="tabpanel" aria-labelledby="sayT1">
+<h3>開場</h3>
+<p>嗨，我是 Sky。</p>
+<p>開始之前，先講我是誰。</p>
+<p>我是 Zinzino 的獨立合作夥伴。Zinzino，中文叫聖希諾。</p>
+<p>你從我給你的連結買，我會有收入。這件事我放在最前面講，不想讓你聽到最後才發現。</p>
+<p>所以今天，你不用急著相信我。</p>
+<p>每一樣東西的成分、含量、來源、吃法，我一樣一樣攤開。你自己判斷。</p>
+<p>還有一句。今天看到的全部是食品，不是藥。</p>
+<p>你有在看醫生、吃藥、懷孕，或是在餵母乳，要吃之前先問你的醫師。</p>
+<p>大概十幾二十分鐘。中間有問題，隨時打斷我。</p>
+<h3>食品不再盲吃</h3>
+<p>你家裡現在，有沒有在吃什麼保健食品？魚油、維他命、益生菌，都算。</p>
+<p>那我再問一句。你怎麼知道它有沒有用？</p>
+<p>這題很多人會愣住。</p>
+<p>然後說，感覺還不錯啦。朋友說很好。吃了也沒怎樣，就繼續吃。</p>
+<p>你看畫面上這六個字：食品不再盲吃。</p>
+<p>吃了，錢也花了，可是你說不出自己吃進去的是什麼、有多少。這就叫盲吃。</p>
+<p>所以今天我不跟你講感覺。我講的數字，你想知道是哪裡來的，都可以問我。</p>
+<p>先看最主要的這一瓶，平衡油。</p>
+<p>一天喝一次，一次 10 毫升，就是一個小量杯。</p>
+<p>每 10 毫升，Omega-3 有 2,065.3 毫克。</p>
+<p>三種小魚做的。鯷魚、鯖魚、沙丁魚。</p>
+<p>一瓶 300 毫升，剛好喝 30 天。</p>
+<p>一天，一小杯。就這樣。</p>
+<h3>先看這五件事</h3>
+<p>這一排，我挑兩件講。</p>
+<p>第一件。這瓶油標示冰島製造，魚油是在冰島一家叫 LYSI 的廠精煉的。</p>
+<p>第二件。Zinzino 的股票在瑞典公開掛牌，市場叫 Nasdaq First North。公開掛牌的意思是，財報要攤在陽光下給人看。</p>
+<p>這兩件，你回家都查得到。</p>
+<p>接下來這張圖，是今天最重要的一個觀念。</p>
+<h3>細胞膜</h3>
+<p>你身體裡每一個細胞，外面都包著一層膜，叫細胞膜。</p>
+<p>這張是型錄上的示意圖。標題講的是 Omega-6 跟 Omega-3，3 比 1 的平衡比例。</p>
+<p>Omega-6、Omega-3，聽起來很像化學課。</p>
+<p>沒關係，它們就是兩種脂肪酸。你只要記兩個字：比例。</p>
+<p>今天我會一直講這兩個字。</p>
+<p>那比例是多少？往下看。</p>
+<h3>Omega-6：Omega-3 的比例</h3>
+<p>三個數字，一個一個看。</p>
+<p>第一個，1 比 1。</p>
+<p>研究推估，早期人類的飲食，Omega-6 和 Omega-3 大約一比一。</p>
+<p>出處寫在下面。Simopoulos，2016 年，期刊叫 Nutrients。</p>
+<p>第二個，3 比 1。</p>
+<p>每 3 份 Omega-6，配 1 份 Omega-3。這個品牌的檢測，就是拿 3 比 1 當理想的參考值。</p>
+<p>第三個，20 比 1。</p>
+<p>每 20 份 Omega-6，才配到 1 份 Omega-3。</p>
+<p>這個數字每個地方不一樣。官方說明書列的平均是這樣：沒吃 Omega-3 補充品的人，北歐 12 比 1，歐洲 15 比 1，美國 25 比 1。台灣沒有官方數字。</p>
+<p>你看那個天平，歪成那樣。</p>
+<p>你猜，你自己是幾比幾？</p>
+<p>老實講，我也猜不到。每個人吃的不一樣，用猜的不準。</p>
+<p>這個數字量得出來。怎麼量，後面講。</p>
+<p>3 比 1 還是很抽象。下面這張，把它翻成你每天在吃的東西。</p>
+<h3>3:1 的意思</h3>
+<p>3 比 1，畫面寫得很白。每 3 份 Omega-6，配 1 份 Omega-3。</p>
+<p>Omega-6 在哪裡？</p>
+<p>大豆油、葵花油、炸物、零食。</p>
+<p>Omega-3 呢？</p>
+<p>鯖魚、秋刀魚、鮭魚、魚油。</p>
+<p>你回想這個禮拜。左邊這排，吃了幾次？右邊這排，幾次？</p>
+<p>早餐店的蛋餅、中午的便當、下午的餅乾，多半在左邊。右邊，通常要想很久。</p>
+<p>畫面上有一句話，我念給你聽：兩種都是身體需要、自己做不出來的脂肪酸。差別在比例。</p>
+<p>所以我沒有要你戒炸物，也沒有要你不吃零食。Omega-6 沒有錯。</p>
+<p>要做的事只有一件，把右邊補上來。</p>
+<p>多吃魚當然可以。吃不到那麼多魚的日子，看下面這瓶油。</p>
+<h3>七樣產品，一樣一樣看</h3>
+<p>這裡有七樣。</p>
+<p>前面兩瓶油，我講細一點。後面五樣快快帶過，你對哪一樣有興趣，再問我。</p>
+<p>每一樣下面都有一顆按鈕，「看成分與吃法」。按開就是完整的標示，你回家可以一個字一個字對。</p>
+<h4>BalanceOil+ 平衡油</h4>
+<p>第一樣，BalanceOil+，平衡油。就是剛剛四張小卡那一瓶。</p>
+<p>魚油加冷壓橄欖油，一瓶 300 毫升。口味兩種，橘子檸檬薄荷，跟檸檬。</p>
+<p>數字在紫色這一條。每 10 毫升，EPA 1,070 毫克，加 DHA 569 毫克。</p>
+<p>下面四行，我念給你聽。</p>
+<p>重金屬、氧化值都驗過，官網查得到。這一句我最在意。入口的東西，驗過、查得到，我才敢拿給你看。</p>
+<p>野生捕撈的小魚，漁區有海洋之友認證。</p>
+<p>加西班牙初榨橄欖油，Omega-3、7、9，一次喝到。</p>
+<p>還有維生素 D。維生素 D 有助於維持神經、肌肉的正常生理。</p>
+<p>成分、營養標示、原料從哪裡來，都在這裡。</p>
+<p>兩句話先講。</p>
+<p>它含魚，對魚過敏的人不適合。</p>
+<p>正在吃血液稀釋的藥，先問你的醫師。</p>
+<h4>BalanceOil+ Vegan</h4>
+<p>第二樣，BalanceOil+ Vegan。</p>
+<p>你吃全素，或家裡有人吃全素，看這瓶。</p>
+<p>海洋微藻油加橄欖油，不含魚。檸檬口味，一樣 300 毫升。</p>
+<p>每 10 毫升，Omega-3 有 1,449 毫克。</p>
+<p>吃素的人最常問的一題：不吃魚，EPA、DHA 從哪裡來？</p>
+<p>這瓶的 DHA 直接取自海洋微藻，不經過魚。你吃全素，也補得到。</p>
+<p>它有 Vegan Society 認證，不含動物成分。</p>
+<p>裡面的維生素 D，幫助骨骼與牙齒的生長發育。</p>
+<p>一樣那一句。正在吃血液稀釋藥物，先問你的醫師。</p>
+<h4>Velixir 威力秀</h4>
+<p>第三樣，Velixir。盒子上的中文叫威力秀。</p>
+<p>蔬果濃縮液，主角是山竹、綠茶、蘆薈。一盒 30 包，每包 50 毫升，熱帶風味。</p>
+<p>一包裡有 12 種維生素，加 6 種礦物質。</p>
+<p>一天一包，撕開就喝。早上趕著出門也來得及。</p>
+<p>頁面給它八個字：營養補給，健康維持。</p>
+<p>它含大豆，對大豆過敏的人不適合。</p>
+<h4>ZinoBiotic+ 益生元纖維粉</h4>
+<p>第四樣，ZinoBiotic+，益生元纖維粉。</p>
+<p>你一天吃多少青菜，自己有數嗎？</p>
+<p>看中間這一條。1 顆高麗菜，大約 10 克膳食纖維，大約等於這個纖維粉 2 匙。</p>
+<p>小字有寫怎麼算。高麗菜用一顆 1 公斤算，纖維粉 2 匙是 9.2 克膳食纖維。</p>
+<p>一顆高麗菜，你一天吃不完。2 匙，可以。</p>
+<p>8 種天然膳食纖維，全素，不含賦形劑。2 匙 9.2 克，超過每日參考值的三分之一。</p>
+<p>頁面寫的好處：使排便順暢，改變細菌叢生態。膳食纖維可促進腸道蠕動，增加飽足感。</p>
+<p>吃法很簡單。2 匙加 200 毫升的水，攪一攪。加進果昔也行，不影響味道。</p>
+<p>記得多喝水。</p>
+<p>它含燕麥、洋車前子殼，對這兩樣過敏的人不適合。</p>
+<h4>ZinoShine+ 維D鎂</h4>
+<p>第五樣，ZinoShine+，維D鎂。</p>
+<p>維生素 D3，加四種鎂。一天一錠，一盒 60 錠。</p>
+<p>畫面上最大的四個字：幫助入睡。</p>
+<p>頁面寫的是這幾句。鎂有助於心臟、肌肉及神經的正常功能。調節生理機能，幫助入睡。</p>
+<p>一錠就有每日參考值 125% 的維生素 D。維生素 D 增進鈣吸收。</p>
+<p>每天最多一錠，不要多吃。</p>
+<h4>Viva+</h4>
+<p>第六樣，Viva+。</p>
+<p>番紅花萃取、鎂、碘、維生素 C，做成一錠。一天 2 錠，不超過 2 錠。</p>
+<p>番紅花用的是西班牙的專利萃取，名字叫 affron。</p>
+<p>頁面寫的好處：幫助入睡，調節生理機能。碘有助於維持正常基礎代謝。</p>
+<p>你有疾病或正在吃藥，先問醫師。</p>
+<h4>Collagen Boozt X</h4>
+<p>第七樣，Collagen Boozt X。</p>
+<p>液態的膠原蛋白。一瓶 50 毫升，魚膠原蛋白胜肽 8,000 毫克。一盒 10 瓶，綜合莓果風味。</p>
+<p>四個字：養顏美容。</p>
+<p>裡面的維生素 C，有助於維持牙齦與皮膚的正常功能。鋅增進皮膚健康。</p>
+<p>成人一天一瓶。冰過更好喝。</p>
+<p>它含魚，對魚過敏的人不適合。懷孕、哺乳，先問你的醫師。</p>
+<p>七樣講完了。你不用都記。</p>
+<p>先看最前面那瓶油。前面說要把 Omega-3 補上來，補的就是它。</p>
+<h3>威力秀裡的 43 種蔬果</h3>
+<p>這一格是威力秀的補充。它用到的 43 種蔬果，名字全部列在這裡。</p>
+<p>番茄、草莓、藍莓、石榴、青花菜、蘆筍、山竹，後面還有一長串。</p>
+<p>有興趣可以截圖，回家一個一個對。</p>
+<p>回到那兩瓶油，講怎麼喝。</p>
+<h3>兩瓶油的吃法：一天一次，開了就冰</h3>
+<p>吃法，標題就講完了。一天一次，開了就冰。</p>
+<p>三個步驟。</p>
+<p>第一步，用量杯量 10 毫升。不要憑感覺倒。</p>
+<p>第二步，用餐的時候或飯後喝。一天一次，不要超過建議量。</p>
+<p>可以直接喝。不習慣的話，拌在沙拉裡也可以。</p>
+<p>第三步，開封之後放冰箱，45 天內喝完。</p>
+<p>冰過它會變得霧霧的。那是正常的，放回室溫就恢復。</p>
+<p>這一行我念一次。有疾病、正在吃藥、懷孕或哺乳，先問你的醫師。</p>
+<p>怎麼喝，你知道了。接下來，講這個品牌最特別的一個做法。</p>
+<h3>檢測：先驗再吃</h3>
+<p>科學檢測。不盲吃。不靠感覺。數據說話。</p>
+<p>你知道自己的體重。大概也知道自己的血壓。</p>
+<p>那你知道自己 Omega-6 跟 Omega-3 的比例嗎？</p>
+<p>前面我請你猜幾比幾。你用猜的，我也用猜的。</p>
+<p>這個品牌的做法是不要猜。先驗，再吃。</p>
+<p>它有一個檢測，叫 BalanceTest，平衡測試。五件事。</p>
+<p>第一件，驗兩次。</p>
+<p>開始之前驗一次，知道自己的起點。大約 120 天後，再驗一次。</p>
+<p>為什麼是 120 天？官方的說法是血球的壽命。所以報告看的是你這四個月整體的飲食，你吃的每一樣都算在裡面。</p>
+<p>兩份報告，你自己擺在一起看。數字會怎麼走，我不替它保證。</p>
+<p>說明書上還有一句很老實的話。第一次驗出來已經是 3 比 1，或更好，你不需要 Balance 產品。</p>
+<p>賣油的說明書，自己寫你可能不需要。這一句，我看了很放心。</p>
+<p>第二件，驗的人不是我。</p>
+<p>樣本寄到挪威奧斯陸，一間叫 Vitas 的實驗室。</p>
+<p>Vitas 1994 年成立，從奧斯陸大學的營養研究所出來的。它是外部的獨立實驗室，Zinzino 是它的客戶，它只負責分析。</p>
+<p>樣本上只有編號，沒有你的名字。實驗室不需要知道你是誰。</p>
+<p>第三件，在家就能做。</p>
+<p>指尖採血，把濾紙上的兩個圓圈滴滿。平放晾乾，至少 10 分鐘。然後自己貼郵票，寄出去。</p>
+<p>卡片上有一組編號，記得拍下來。之後看結果，全靠它。</p>
+<p>大約兩三個禮拜，上網看結果。</p>
+<p>第四件，你拿到的是自己的數字。</p>
+<p>它量血液裡的 11 種脂肪酸。報告上有一項，就是 Omega-6 比 Omega-3。</p>
+<p>你是幾比 1，那是你的。跟平均沒關係，跟別人也沒關係。</p>
+<p>第五件，做過的不只你一個。</p>
+<p>官方網站顯示，這個檢測做了大約 199 萬次。</p>
+<p>Vitas 收過的乾血斑樣本，累積 300 萬份，來自 50 多個國家。</p>
+<p>畫面上這一條是換算。檢測盒 3,995 元，用 120 天來算，一天大約 33 元。</p>
+<p>有兩件事，我要講清楚。</p>
+<p>第一。這份報告只提供資訊，不能用來診斷或治療。它看的是脂肪酸，沒有在幫你看病。我也不會替你解讀報告，身體的事找醫師。</p>
+<p>第二。這個檢測盒不是單買的。目前的做法是搭配套組，由我幫你跟公司申請。</p>
+<p>這一段，我只送你一句話。</p>
+<p>不用相信我，相信你自己的血。</p>
+<h3>研究文章：研究怎麼說，一題一頁</h3>
+<p>想看更深的，下面還有一區，給愛查資料的人。</p>
+<p>一題一頁。最上面一張快速結論圖，下面是研究一筆一筆列出來，附原始來源。</p>
+<p>這裡我要講清楚。</p>
+<p>這一區整理的是公開發表的研究。講的是 Omega-3 這個營養素本身，跟這裡任何一樣產品無關。</p>
+<p>所以我不會拿這裡的數字，跟你說喝了會怎樣。</p>
+<p>有興趣，回家自己點進去看。有疾病或正在吃藥，問你的醫師。</p>
+<h3>這是我們幾個人</h3>
+<p>跟你介紹一下我們。</p>
+<p>這是我們幾個人。每個人都是 Zinzino 獨立合作夥伴。</p>
+<p>之後怎麼喝、怎麼冰，有問題直接找我。找得到人，這件事很重要。</p>
+<h3>想買，或想先問一句</h3>
+<p>最後，講怎麼買。</p>
+<p>下單、付款、退貨，都是你跟官方網店直接來。錢不經過我。</p>
+<p>下單之前，先確認你按的是哪一種價格。看不懂就問我，我陪你看一次。</p>
+<p>開頭那兩句，我再講一次。</p>
+<p>我是 Zinzino 的獨立合作夥伴，你從我的連結買，我會有收入。</p>
+<p>這些都是食品，不是藥。</p>
+<p>今天講了很多。你帶走三個東西就好。</p>
+<p>一個數字。3 比 1。</p>
+<p>一個動作。一天一量杯，10 毫升，配著飯喝。</p>
+<p>一個順序。先驗再吃。</p>
+<p>我今天講的，你聽聽就好。</p>
+<p>不用相信我，相信你自己的血。</p>
+<p>你有哪一樣想再看一次，還是想先問我什麼？</p>
+      </div>
+      <div class="say-doc" id="sayShort" role="tabpanel" aria-labelledby="sayT2">
+<h3>開場</h3>
+<p>嗨，我是 Sky。</p>
+<p>先講我是誰。我是 Zinzino 的獨立合作夥伴，中文叫聖希諾。你從我給你的連結買，我會有收入。</p>
+<p>今天看到的都是食品，不是藥。你有在看醫生、吃藥、懷孕或哺乳，要吃之前先問你的醫師。</p>
+<p>跟你借五分鐘。</p>
+<h3>食品不再盲吃</h3>
+<p>你家裡現在有沒有在吃保健食品？</p>
+<p>那你怎麼知道它有沒有用？</p>
+<p>大部分人的答案是，感覺還不錯。</p>
+<p>畫面上這六個字：食品不再盲吃。吃了，錢也花了，卻說不出自己吃進去的是什麼、有多少，這就叫盲吃。</p>
+<p>所以接下來我不講感覺。我講的數字，你想知道是哪裡來的，都可以問我。</p>
+<h3>Omega-6：Omega-3 的比例</h3>
+<p>三個數字。</p>
+<p>1 比 1。研究推估，早期人類的飲食，Omega-6 和 Omega-3 大約一比一，出處寫在畫面上。</p>
+<p>3 比 1。這個品牌的檢測，拿它當理想的參考值。</p>
+<p>20 比 1。每 20 份 Omega-6，才配到 1 份 Omega-3。實際多少每個人不一樣，官方說明書列的平均，沒吃 Omega-3 補充品的人，歐洲 15 比 1，美國 25 比 1。</p>
+<p>Omega-6 在大豆油、葵花油、炸物、零食裡。Omega-3 在鯖魚、秋刀魚、鮭魚、魚油裡。</p>
+<p>兩種身體都需要，差別在比例。我們只做一件事，把 Omega-3 補上來。</p>
+<h3>BalanceOil+ 平衡油</h3>
+<p>怎麼補？這瓶，BalanceOil+，平衡油。</p>
+<p>魚油加冷壓橄欖油。一天一次，一次 10 毫升，就是一個小量杯。</p>
+<p>每 10 毫升，EPA 1,070 毫克，加 DHA 569 毫克。</p>
+<p>鯷魚、鯖魚、沙丁魚，三種小魚做的。重金屬、氧化值都驗過，官網查得到。</p>
+<p>用餐的時候或飯後喝。開了就放冰箱，45 天內喝完。</p>
+<p>它含魚，對魚過敏的人不適合。正在吃血液稀釋的藥，先問你的醫師。</p>
+<p>吃全素有另一瓶，海洋微藻做的，不含魚。其他幾樣頁面上都有，你回家慢慢看。</p>
+<h3>檢測：先驗再吃</h3>
+<p>最後講這個品牌最特別的做法。先驗，再吃。</p>
+<p>你知道自己的體重，大概也知道血壓。那你的 Omega 比例呢？</p>
+<p>它有一個檢測，叫 BalanceTest。五件事，很快。</p>
+<p>一，驗兩次。開始前驗一次，大約 120 天後再驗一次，兩份報告你自己擺在一起看。</p>
+<p>二，驗的人不是我。樣本寄到挪威奧斯陸的 Vitas 實驗室，上面只有編號，沒有你的名字。</p>
+<p>三，在家就能做。指尖採血，滴在濾紙上，晾乾寄出。大約兩三個禮拜，上網看結果。</p>
+<p>四，你拿到的是自己的數字。你的 Omega-6 比 Omega-3。</p>
+<p>五，做過的不只你一個。官方網站顯示，大約 199 萬次。</p>
+<p>這份報告只提供資訊，不能用來診斷或治療。</p>
+<p>還有，這個檢測盒不是單買的。目前的做法是搭配套組，由我幫你跟公司申請。</p>
+<h3>收尾</h3>
+<p>要買，是你跟官方網店直接下單，錢不經過我。</p>
+<p>你帶走三個東西就好。</p>
+<p>一個數字，3 比 1。</p>
+<p>一個動作，一天一量杯。</p>
+<p>一個順序，先驗再吃。</p>
+<p>我講的，你聽聽就好。</p>
+<p>不用相信我，相信你自己的血。</p>
+      </div>
+      <button class="say-close" type="button">收起來</button>
+    </div></div></div>
+    <script>
+/* 逐字稿兩個版本的切換與底部收合；index 與 flip 共用 */
+(function(){
+  var r = document.currentScript.parentNode, tabs = [].slice.call(r.querySelectorAll('[role=tab]')), box = r.querySelector('.more'), btn = r.querySelector('.more-btn');
+  function nudge(){ var s = r.closest && document.querySelector('.flip') && btn.closest('.scroller'); if(s) s.dispatchEvent(new Event('scroll')); }
+  function pick(i, focus){
+    tabs.forEach(function(t, j){ var on = i === j; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')).hidden = !on; });
+    if(focus) tabs[i].focus(); nudge();
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ pick(i); });
+    t.addEventListener('keydown', function(e){
+      var k = e.key, n = k === 'ArrowRight' ? i + 1 : k === 'ArrowLeft' ? i - 1 : k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : null;
+      if(n === null) return; e.preventDefault(); pick((n + tabs.length) % tabs.length, true);
+    });
+  });
+  r.querySelector('.say-close').addEventListener('click', function(){ btn.click(); btn.focus({preventScroll: true}); btn.scrollIntoView({block: 'center', behavior: 'auto'}); });
+  pick(0);
+})();
+</script>
   </div>
 </div></div></div>
 <div class="more-below" aria-hidden="true"></div><div class="shade shade-lo" aria-hidden="true"></div><div class="shade shade-hi" aria-hidden="true"></div>
