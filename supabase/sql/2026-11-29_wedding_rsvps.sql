@@ -43,10 +43,10 @@ alter table public.wedding_rsvps drop constraint if exists wedding_rsvps_relatio
 alter table public.wedding_rsvps add  constraint wedding_rsvps_relation_chk
   check ( relation is null or relation in ('麟翔親友','亭儀親友','共同好友','教會好友') );
 
--- 不克出席一律 0 人；要來的 1～6 人（含自己）
+-- 不克出席一律 0 人；要來的 1～12 人（含自己）
 alter table public.wedding_rsvps drop constraint if exists wedding_rsvps_guests_chk;
 alter table public.wedding_rsvps add  constraint wedding_rsvps_guests_chk
-  check ( (attend = 'no' and guests = 0) or (attend <> 'no' and guests between 1 and 6) );
+  check ( (attend = 'no' and guests = 0) or (attend <> 'no' and guests between 1 and 12) );
 
 alter table public.wedding_rsvps drop constraint if exists wedding_rsvps_phone_chk;
 alter table public.wedding_rsvps add  constraint wedding_rsvps_phone_chk

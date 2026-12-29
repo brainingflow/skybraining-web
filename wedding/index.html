@@ -471,7 +471,7 @@ footer .script{font-size:38px;color:var(--gold);margin-top:16px}
         <div class="row" id="row-guests">
           <div class="f">
             <label class="lab" for="f-guests">出席人數<span class="opt">含自己</span></label>
-            <select id="f-guests" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+            <select id="f-guests" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select>
           </div>
           <div class="f">
             <label class="lab" for="f-phone">手機</label>
@@ -713,7 +713,7 @@ function validate(d){
   if (!d.relation) { setErr('relation', '請選一下你是誰的親友'); first = first || form.querySelector('[name=relation]'); }
   if (d.veg > d.guests && (d.attend === 'both' || d.attend === 'reception')) { setErr('veg', '素食人數不能多於出席人數'); first = first || document.getElementById('f-veg'); }
   var going = d.attend && d.attend !== 'decline', inR = function(n, a, b){ return n === Math.floor(n) && n >= a && n <= b; };
-  if (d.attend && !first && (!(going ? inR(d.guests, 1, 6) : d.guests === 0) || !inR(d.veg, 0, 4) || !inR(d.chair, 0, 2) || d.name.length > 40 || d.phone.length > 30 || d.message.length > 500)) {
+  if (d.attend && !first && (!(going ? inR(d.guests, 1, 12) : d.guests === 0) || !inR(d.veg, 0, 4) || !inR(d.chair, 0, 2) || d.name.length > 40 || d.phone.length > 30 || d.message.length > 500)) {
     setErr('submit', '有欄位的內容超出範圍，請再確認一次'); first = document.getElementById('rsvpSubmit');
   }
   if (first) { first.focus({preventScroll: true}); first.closest('fieldset, .f-full, .row').scrollIntoView({block: 'center', behavior: reduce ? 'auto' : 'smooth'}); }
